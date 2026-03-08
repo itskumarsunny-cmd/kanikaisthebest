@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pricing — FrameUp Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600;1,700&family=Syne:wght@400;500;600;700;800&family=Syne+Mono&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--ink:#06050A;--deep:#09080E;--panel:#0D0B14;--card:#11101A;--card2:#15131F;--am:#FFB900;--em:#00C896;--am-dim:rgba(255,185,0,.07);--am-border:rgba(255,185,0,.15);--am-bh:rgba(255,185,0,.45);--am-grad:linear-gradient(135deg,#CC9500 0%,#FFB900 60%,#FFD060 100%);--am-g2:linear-gradient(135deg,rgba(255,185,0,.09) 0%,rgba(255,208,96,.04) 50%,transparent 100%);--text:#F2EFF8;--muted:#6A6278;--muted2:#9A96AD;--white:#FAF8FF}
+html{scroll-behavior:smooth}body{background:var(--ink);color:var(--text);font-family:'Syne',sans-serif;overflow-x:hidden;cursor:none}
+body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at center,transparent 50%,rgba(6,5,10,.7) 100%);pointer-events:none;z-index:990}
+.noise{position:fixed;inset:0;pointer-events:none;z-index:989;opacity:.022;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")}
+.gb{position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(rgba(255,185,0,.013) 1px,transparent 1px),linear-gradient(90deg,rgba(255,185,0,.013) 1px,transparent 1px);background-size:80px 80px}
+.cur{width:8px;height:8px;background:var(--am);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transition:transform .12s;mix-blend-mode:screen;top:0;left:0}
+.curO{width:36px;height:36px;border:1px solid rgba(255,185,0,.4);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transition:width .3s,height .3s,border-color .3s;top:0;left:0}
+nav{position:fixed;top:0;left:0;right:0;z-index:800;padding:1.5rem 5%;display:flex;align-items:center;justify-content:space-between;transition:all .5s}
+nav.sc{padding:1rem 5%;background:rgba(6,5,10,.96);border-bottom:1px solid var(--am-border);backdrop-filter:blur(14px)}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;letter-spacing:.25em;color:var(--white);text-decoration:none}
+.logo b{font-weight:700;color:var(--am)}
+.nl{display:flex;gap:2.2rem}
+.nl a{font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);text-decoration:none;font-weight:600;transition:color .3s}
+.nl a:hover,.nl a.act{color:var(--text)}
+.nr{display:flex;align-items:center;gap:1rem}
+.nb{font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-decoration:none;font-weight:600;transition:color .3s}
+.nb:hover{color:var(--am)}
+.nc{padding:.6rem 1.4rem;font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;font-weight:800;text-decoration:none;background:var(--am-grad);color:var(--ink);font-family:'Syne',sans-serif;transition:all .3s}
+.nc:hover{transform:translateY(-1px);box-shadow:0 8px 30px rgba(255,185,0,.35)}
+.bur{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none}
+.bur span{width:22px;height:2px;background:var(--muted2);display:block}
+.mm{display:none;position:fixed;inset:0;background:rgba(6,5,10,.98);z-index:700;flex-direction:column;align-items:center;justify-content:center;gap:2.5rem}
+.mm.op{display:flex}
+.mm a{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:700;font-style:italic;color:var(--muted2);text-decoration:none;transition:color .3s}
+.mm a:hover{color:var(--am)}
+.mmX{position:absolute;top:2rem;right:2rem;font-size:1.5rem;color:var(--muted);cursor:pointer;background:none;border:none;font-family:'Syne',sans-serif}
+.ph{padding:11rem 5% 5rem;text-align:center;position:relative;z-index:5;overflow:hidden}
+.phG{position:absolute;width:700px;height:500px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,185,0,.06) 0%,transparent 70%);top:-150px;left:50%;transform:translateX(-50%);pointer-events:none}
+.phLabel{font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--am);font-weight:700;margin-bottom:1rem;display:block;animation:fu .8s ease both}
+.phH1{font-family:'Cormorant Garamond',serif;font-size:clamp(3.5rem,8vw,8rem);font-weight:700;font-style:italic;line-height:.9;color:var(--white);animation:fu .8s .15s ease both}
+.phH1 em{font-style:normal;color:var(--am)}
+.phSub{font-size:.9rem;color:var(--muted);max-width:460px;line-height:1.85;margin:1.8rem auto 0;animation:fu .8s .3s ease both}
+.billToggle{display:flex;align-items:center;justify-content:center;gap:1.5rem;margin:3.5rem auto 0;animation:fu .8s .45s ease both}
+.btL{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;transition:color .3s}
+.btL.act{color:var(--text)}
+.btSw{width:52px;height:28px;background:var(--card);border:1px solid var(--am-border);border-radius:14px;position:relative;cursor:pointer;transition:all .3s}
+.btSw.yr{background:var(--am-dim);border-color:rgba(255,185,0,.4)}
+.btTh{width:20px;height:20px;background:var(--am);border-radius:50%;position:absolute;top:3px;left:3px;transition:all .3s}
+.btSw.yr .btTh{left:29px}
+.btSave{font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--em);background:rgba(0,200,150,.1);border:1px solid rgba(0,200,150,.2);padding:.3rem .7rem;font-weight:700}
+.gbar{display:flex;justify-content:center;gap:3rem;flex-wrap:wrap;padding:2.5rem 5%;border-top:1px solid var(--am-border);border-bottom:1px solid var(--am-border);background:var(--deep);position:relative;z-index:5}
+.gi{display:flex;align-items:center;gap:.7rem;font-size:.72rem;color:var(--muted2);font-weight:600}
+.gi span{font-size:1.1rem}
+.planSec{padding:7rem 5%;position:relative;z-index:5}
+.planSec+.planSec{padding-top:0}
+.psH{display:flex;align-items:center;gap:1.5rem;margin-bottom:2.5rem;flex-wrap:wrap}
+.psI{font-size:2rem}
+.psT{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;font-style:italic}
+.psT em{font-style:normal;color:var(--am)}
+.psL{font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--am);text-decoration:none;font-weight:700;margin-left:auto;transition:opacity .3s}
+.psL:hover{opacity:.7}
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.pc{background:var(--panel);border:1px solid var(--am-border);overflow:hidden;position:relative;transition:all .4s;display:flex;flex-direction:column}
+.pc:hover,.pc.feat{border-color:rgba(255,185,0,.45)}
+.pc:hover{transform:translateY(-6px)}
+.pc.feat{background:var(--card2)}
+.pc::before{content:'';position:absolute;inset:0;background:var(--am-g2);opacity:0;transition:opacity .4s;pointer-events:none}
+.pc.feat::before,.pc:hover::before{opacity:1}
+.pcH{padding:2.5rem;border-bottom:1px solid var(--am-border);position:relative;z-index:1}
+.pcPop{position:absolute;top:1.8rem;right:1.8rem;font-size:.5rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;padding:.3rem .7rem;background:var(--am-grad);color:var(--ink)}
+.pcN{font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--am);font-weight:700;margin-bottom:1rem}
+.pcPR{display:flex;align-items:flex-end;gap:.25rem;margin-bottom:.2rem}
+.pcC{font-size:1.4rem;font-weight:700;color:var(--text);line-height:2}
+.pcA{font-family:'Cormorant Garamond',serif;font-size:4rem;font-weight:700;color:var(--white);line-height:1}
+.pcPer{font-size:.72rem;color:var(--muted);margin-bottom:.3rem}
+.pcAnn{font-size:.68rem;color:var(--em);margin-bottom:.5rem;min-height:1.2em}
+.pcD{font-size:.8rem;color:var(--muted);line-height:1.7}
+.pcBd{padding:2rem 2.5rem;flex:1;display:flex;flex-direction:column;position:relative;z-index:1}
+.pcF{list-style:none;display:flex;flex-direction:column;gap:.75rem;margin-bottom:2rem;flex:1}
+.pcF li{display:flex;align-items:flex-start;gap:.8rem;font-size:.8rem;color:var(--text);line-height:1.4}
+.pcF li::before{content:'✓';color:var(--am);font-weight:800;font-size:.75rem;flex:0 0 auto;margin-top:.1rem}
+.pcF li.d{color:var(--muted2)}
+.pcF li.d::before{content:'—';color:var(--muted);font-weight:400}
+.pcCta{display:block;padding:1rem;text-align:center;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;font-weight:800;text-decoration:none;transition:all .3s;font-family:'Syne',sans-serif;border:1px solid var(--am-border);color:var(--text)}
+.pc.feat .pcCta,.pcCta:hover{background:var(--am-grad);color:var(--ink);border-color:transparent}
+.div{height:1px;background:linear-gradient(to right,transparent,rgba(255,185,0,.18),transparent);margin:0 5%}
+.cmpW{background:var(--deep);padding:9rem 5%;position:relative;z-index:5}
+.ct{width:100%;border-collapse:collapse}
+.ct th,.ct td{padding:1.1rem 1.5rem;text-align:left;border-bottom:1px solid rgba(255,185,0,.07)}
+.ct thead th{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:700;border-bottom:1px solid var(--am-border)}
+.ct thead th:not(:first-child){text-align:center}
+.ct td:not(:first-child){text-align:center}
+.ct .fl{font-size:.82rem;color:var(--muted2)}
+.ct .pl{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700}
+.ct tr:hover td{background:rgba(255,185,0,.025)}
+.ct .y{color:var(--am);font-weight:700}
+.ct .n{color:var(--muted)}
+.ct td.hi{background:rgba(255,185,0,.03)}
+.faqW{padding:9rem 5%;position:relative;z-index:5}
+.faqG{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:4rem}
+.fi{background:var(--panel);border:1px solid var(--am-border);overflow:hidden;transition:border-color .3s}
+.fi.op{border-color:rgba(255,185,0,.4)}
+.fq{padding:1.8rem 2rem;display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:1rem}
+.fi.op .fq{background:var(--am-dim)}
+.fqt{font-size:.88rem;font-weight:700;line-height:1.4}
+.fIcon{width:28px;height:28px;border:1px solid var(--am-border);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--am);font-size:.8rem;flex:0 0 28px;transition:all .3s}
+.fi.op .fIcon{background:var(--am-grad);color:var(--ink);border-color:transparent;transform:rotate(45deg)}
+.fa{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.16,1,.3,1)}
+.fi.op .fa{max-height:300px}
+.faI{padding:0 2rem 1.8rem;font-size:.84rem;color:var(--muted);line-height:1.85}
+.cta{padding:10rem 5%;text-align:center;position:relative;z-index:5;overflow:hidden}
+.ctaG{position:absolute;width:700px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(255,185,0,.07) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.ctaH2{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,5vw,5.5rem);font-weight:700;line-height:1;margin-bottom:1.5rem;position:relative;z-index:1;font-style:italic}
+.ctaH2 em{font-style:normal;color:var(--am)}
+.ctaP{color:var(--muted);font-size:.9rem;margin-bottom:3.5rem;position:relative;z-index:1;max-width:420px;margin-left:auto;margin-right:auto;line-height:1.85}
+.ctaA{display:flex;justify-content:center;gap:1.5rem;position:relative;z-index:1;flex-wrap:wrap}
+.btnA{padding:1.1rem 2.8rem;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:800;text-decoration:none;background:var(--am-grad);color:var(--ink);display:inline-flex;align-items:center;gap:.8rem;transition:all .3s;font-family:'Syne',sans-serif}
+.btnA:hover{transform:translateY(-3px);box-shadow:0 20px 50px rgba(255,185,0,.35)}
+.btnO{padding:1.1rem 2.5rem;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:800;text-decoration:none;border:1px solid var(--am-bh);color:var(--am);transition:all .3s;font-family:'Syne',sans-serif}
+.btnO:hover{background:var(--am-dim)}
+footer{background:var(--deep);border-top:1px solid var(--am-border);padding:4.5rem 5% 2.5rem}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:4rem;padding-bottom:3rem;border-bottom:1px solid var(--am-border)}
+.fLogo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;letter-spacing:.25em;color:var(--white);margin-bottom:1rem}
+.fLogo b{font-weight:700;color:var(--am)}
+.fBrand p{font-size:.8rem;color:var(--muted);line-height:1.8;max-width:240px}
+.fCol h5{font-size:.58rem;letter-spacing:.25em;text-transform:uppercase;color:var(--am);font-weight:700;margin-bottom:1.5rem}
+.fCol ul{list-style:none;display:flex;flex-direction:column;gap:.8rem}
+.fCol ul a{font-size:.8rem;color:var(--muted);text-decoration:none;transition:color .3s}
+.fCol ul a:hover{color:var(--text)}
+.fBot{display:flex;justify-content:space-between;align-items:center;padding-top:2rem;flex-wrap:wrap;gap:1rem}
+.fBot p,.fBot a{font-size:.7rem;color:var(--muted);text-decoration:none}
+.fBot a:hover{color:var(--am)}
+.sh2c{display:flex;align-items:center;gap:1rem;justify-content:center;margin-bottom:1rem}
+.shn{height:1px;width:28px;background:linear-gradient(135deg,#CC9500,#FFD060);opacity:.7}
+.sht{font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:var(--am);font-weight:700}
+.sh2{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,4vw,3.8rem);font-weight:700;font-style:italic;text-align:center}
+.sh2 em{font-style:normal;color:var(--am)}
+.r{opacity:0;transform:translateY(40px);transition:all .8s cubic-bezier(.16,1,.3,1)}.r.on{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+@keyframes fu{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:1100px){nav,nav.sc{padding:1.2rem 4%}.ph,.planSec,.cmpW,.faqW,.cta{padding-left:4%;padding-right:4%}.div{margin:0 4%}.pg{grid-template-columns:1fr;max-width:400px;margin-left:auto;margin-right:auto}.faqG{grid-template-columns:1fr}.fg{grid-template-columns:1fr 1fr;gap:2.5rem}footer{padding:3.5rem 4% 2rem}.gbar{gap:1.5rem;padding:2rem 4%}}
+@media(max-width:768px){.nl{display:none}.bur{display:flex}.fg{grid-template-columns:1fr}.ctaA{flex-direction:column;align-items:center}.nr .nc{display:none}.gbar{flex-direction:column;align-items:center;gap:1rem}}
+</style>
+</head>
+<body>
+<div class="noise"></div><div class="gb"></div>
+<div class="cur" id="cur"></div><div class="curO" id="curO"></div>
+<nav id="nav">
+  <a href="frameup-website.html" class="logo"><b>FRAME</b>UP</a>
+  <div class="nl"><a href="about.html">About</a><a href="portfolio.html">Portfolio</a><a href="pricing.html" class="act">Pricing</a><a href="blog.html">Blog</a><a href="careers.html">Careers</a><a href="contact.html">Contact</a></div>
+  <div class="nr"><a href="frameup-website.html" class="nb">← Home</a><a href="contact.html" class="nc">Get a Quote</a><button class="bur" onclick="document.getElementById('mm').classList.add('op')"><span></span><span></span><span></span></button></div>
+</nav>
+<div class="mm" id="mm"><button class="mmX" onclick="document.getElementById('mm').classList.remove('op')">✕</button><a href="about.html" onclick="document.getElementById('mm').classList.remove('op')">About</a><a href="portfolio.html" onclick="document.getElementById('mm').classList.remove('op')">Portfolio</a><a href="pricing.html" onclick="document.getElementById('mm').classList.remove('op')">Pricing</a><a href="blog.html" onclick="document.getElementById('mm').classList.remove('op')">Blog</a><a href="careers.html" onclick="document.getElementById('mm').classList.remove('op')">Careers</a><a href="contact.html" onclick="document.getElementById('mm').classList.remove('op')">Contact</a></div>
+<div class="ph"><div class="phG"></div><span class="phLabel">Transparent Pricing</span><h1 class="phH1">Simple Plans,<br><em>Real Results.</em></h1><p class="phSub">No hidden fees. No long-term contracts. Every plan includes a free strategy call and a 30-day money-back guarantee.</p><div class="billToggle"><span class="btL act" id="ml">Monthly</span><div class="btSw" id="toggle" onclick="toggleBilling()"><div class="btTh"></div></div><span class="btL" id="yl">Yearly</span><span class="btSave">Save 25%</span></div></div>
+<div class="gbar"><div class="gi"><span>🛡️</span>30-Day Money-Back</div><div class="gi"><span>⚡</span>No Setup Fees</div><div class="gi"><span>🔄</span>Cancel Anytime</div><div class="gi"><span>📞</span>Free Strategy Call</div><div class="gi"><span>🤝</span>No Long-Term Contracts</div></div>
+<div class="planSec"><div class="psH r"><span class="psI">📅</span><div class="psT">Monthly <em>Content Packages</em></div><a href="monthly-packages.html" class="psL">Full details →</a></div>
+<div class="pg r">
+  <div class="pc"><div class="pcH"><div class="pcN">Starter</div><div class="pcPR"><span class="pcC">₹</span><span class="pcA" data-m="19,999" data-y="14,999">19,999</span></div><div class="pcPer">/month</div><div class="pcAnn" id="pa0"></div><div class="pcD">4 Reels + 4 Shorts. Perfect for businesses building their first consistent content presence.</div></div><div class="pcBd"><ul class="pcF"><li>4 Instagram Reels / month</li><li>4 YouTube Shorts / month</li><li>Monthly content calendar</li><li>Scripts + captions</li><li>2 revision rounds</li><li>7-day turnaround</li><li class="d">Dedicated creative director</li><li class="d">Analytics report</li></ul><a href="contact.html" class="pcCta">Get Started →</a></div></div>
+  <div class="pc feat"><div class="pcH"><div class="pcPop">Most Popular</div><div class="pcN">Growth</div><div class="pcPR"><span class="pcC">₹</span><span class="pcA" data-m="39,999" data-y="29,999">39,999</span></div><div class="pcPer">/month</div><div class="pcAnn" id="pa1"></div><div class="pcD">12 Reels + 12 Shorts. Dedicated creative director and monthly analytics included.</div></div><div class="pcBd"><ul class="pcF"><li>12 Instagram Reels / month</li><li>12 YouTube Shorts / month</li><li>Full content calendar</li><li>Scripts, captions, hashtag packs</li><li>Unlimited revisions</li><li>5-day turnaround</li><li>Dedicated creative director</li><li>Monthly analytics report</li></ul><a href="contact.html" class="pcCta">Get Started →</a></div></div>
+  <div class="pc"><div class="pcH"><div class="pcN">Elite</div><div class="pcPR"><span class="pcC">₹</span><span class="pcA" data-m="74,999" data-y="56,249">74,999</span></div><div class="pcPer">/month</div><div class="pcAnn" id="pa2"></div><div class="pcD">20 Reels + 20 Shorts + 2 Brand Films. Maximum output with weekly strategy calls.</div></div><div class="pcBd"><ul class="pcF"><li>20 Instagram Reels / month</li><li>20 YouTube Shorts / month</li><li>2 short brand films / month</li><li>Full content strategy</li><li>Unlimited revisions</li><li>3-day turnaround</li><li>Senior creative director</li><li>Weekly analytics + strategy call</li></ul><a href="contact.html" class="pcCta">Get Started →</a></div></div>
+</div></div>
+<div class="div"></div>
+<div class="planSec"><div class="psH r"><span class="psI">🎬</span><div class="psT">Brand <em>Films</em></div><a href="brand-films.html" class="psL">Full details →</a></div>
+<div class="pg r">
+  <div class="pc"><div class="pcH"><div class="pcN">Essentials</div><div class="pcPR"><span class="pcC">₹</span><span class="pcA">59,999</span></div><div class="pcPer">starting from · one-time</div><div class="pcAnn"></div><div class="pcD">A powerful brand film for small businesses. Half-day shoot, 2–3 min film in 4K.</div></div><div class="pcBd"><ul class="pcF"><li>Half-day shoot</li><li>2–3 minute film</li><li>4K production</li><li>Colour grading</li><li>Licensed music</li><li>2 platform versions</li><li>2 revision rounds</li><li class="d">Drone</li><li class="d">Original score</li></ul><a href="contact.html" class="pcCta">Get a Quote →</a></div></div>
+  <div class="pc feat"><div class="pcH"><div class="pcPop">Most Requested</div><div class="pcN">Signature</div><div class="pcPR"><span class="pcC">₹</span><span class="pcA">1,29,999</span></div><div class="pcPer">starting from · one-time</div><div class="pcAnn"></div><div class="pcD">The full experience. Full-crew, 3–5 min, drone, unlimited revisions, voice over.</div></div><div class="pcBd"><ul class="pcF"><li>1–2 day full crew shoot</li><li>3–5 minute film</li><li>4K cinema-grade</li><li>DaVinci Resolve grade</li><li>Drone cinematography</li><li>5+ platform versions</li><li>Unlimited revisions</li><li>Professional voice over</li></ul><a href="contact.html" class="pcCta">Get a Quote →</a></div></div>
+  <div class="pc"><div class="pcH"><div class="pcN">Prestige</div><div class="pcPR"><span class="pcC">₹</span><span class="pcA">2,49,999</span></div><div class="pcPer">starting from · one-time</div><div class="pcAnn"></div><div class="pcD">No-compromise cinema. Multi-day, original score, Dolby audio, broadcast master.</div></div><div class="pcBd"><ul class="pcF"><li>Multi-day shoot</li><li>4–8 minute epic film</li><li>Dolby Atmos audio</li><li>Drone + motion control</li><li>Original score</li><li>Broadcast master</li><li>Professional cast</li><li>Full distribution guide</li></ul><a href="contact.html" class="pcCta">Get a Quote →</a></div></div>
+</div></div>
+<section class="cmpW"><div class="r" style="text-align:center"><div class="sh2c"><div class="shn"></div><div class="sht">Compare Plans</div><div class="shn"></div></div><h2 class="sh2">Monthly Package <em>Comparison</em></h2></div>
+<div style="overflow-x:auto;margin-top:3rem" class="r"><table class="ct"><thead><tr><th style="min-width:180px">Feature</th><th class="pl">Starter</th><th class="pl" style="color:var(--am)">Growth</th><th class="pl">Elite</th></tr></thead><tbody>
+<tr><td class="fl">Reels / month</td><td>4</td><td class="hi">12</td><td>20</td></tr>
+<tr><td class="fl">Shorts / month</td><td>4</td><td class="hi">12</td><td>20</td></tr>
+<tr><td class="fl">Brand Films / month</td><td class="n">—</td><td class="hi n">—</td><td>2</td></tr>
+<tr><td class="fl">Content calendar</td><td class="y">✓</td><td class="hi y">✓</td><td class="y">✓</td></tr>
+<tr><td class="fl">Script + captions</td><td class="y">✓</td><td class="hi y">✓</td><td class="y">✓</td></tr>
+<tr><td class="fl">Revision rounds</td><td>2 rounds</td><td class="hi y">Unlimited</td><td class="y">Unlimited</td></tr>
+<tr><td class="fl">Turnaround</td><td>7 days</td><td class="hi">5 days</td><td>3 days</td></tr>
+<tr><td class="fl">Dedicated director</td><td class="n">—</td><td class="hi y">✓</td><td class="y">Senior</td></tr>
+<tr><td class="fl">Analytics report</td><td class="n">—</td><td class="hi y">Monthly</td><td class="y">Weekly</td></tr>
+<tr><td class="fl">Strategy call</td><td class="n">—</td><td class="hi n">—</td><td class="y">Weekly</td></tr>
+<tr><td class="fl">Priority support</td><td class="n">—</td><td class="hi n">—</td><td class="y">24/7</td></tr>
+</tbody></table><p style="font-size:.72rem;color:var(--muted);margin-top:1.5rem;line-height:1.7">All plans month-to-month. No setup fees. No cancellation penalty. Yearly billing saves 25%.</p></div></section>
+<section class="faqW"><div class="r" style="text-align:center"><div class="sh2c"><div class="shn"></div><div class="sht">FAQ</div><div class="shn"></div></div><h2 class="sh2">Pricing <em>Questions</em></h2></div>
+<div class="faqG r">
+  <div class="fi"><div class="fq" onclick="tF(this)"><span class="fqt">Is there a free trial?</span><span class="fIcon">+</span></div><div class="fa"><div class="faI">We don't offer a free trial, but every plan has a 30-day money-back guarantee. Not happy with your first month's content? We'll refund you, no questions asked. In 4 years we've had just 2 refund requests.</div></div></div>
+  <div class="fi"><div class="fq" onclick="tF(this)"><span class="fqt">Do Reels and Shorts come together?</span><span class="fIcon">+</span></div><div class="fa"><div class="faI">Yes — all monthly packages include both Instagram Reels and YouTube Shorts. The best results come from running both platforms simultaneously with a cohesive strategy, so we don't separate them.</div></div></div>
+  <div class="fi"><div class="fq" onclick="tF(this)"><span class="fqt">How does yearly billing work?</span><span class="fIcon">+</span></div><div class="fa"><div class="faI">Yearly billing is charged as a single upfront payment at the discounted annual rate — saving you 25%. The discount applies to all three monthly packages. Brand Film projects are always quoted per-project.</div></div></div>
+  <div class="fi"><div class="fq" onclick="tF(this)"><span class="fqt">Can I upgrade or downgrade?</span><span class="fIcon">+</span></div><div class="fa"><div class="faI">Yes, anytime with no penalty. Upgrades take effect from the next billing cycle. Clients who upgrade within the first 3 months get a 35% upgrade discount. Downgrades also take effect next billing cycle.</div></div></div>
+  <div class="fi"><div class="fq" onclick="tF(this)"><span class="fqt">What payment methods are accepted?</span><span class="fIcon">+</span></div><div class="fa"><div class="faI">Bank transfers (NEFT/RTGS/IMPS), all major credit/debit cards, Razorpay UPI, and net banking. Monthly packages are auto-debited. Brand Film projects require 50% advance before production begins.</div></div></div>
+  <div class="fi"><div class="fq" onclick="tF(this)"><span class="fqt">Do you offer enterprise / custom pricing?</span><span class="fIcon">+</span></div><div class="fa"><div class="faI">Yes. For clients needing 30+ content pieces per month, multi-city coverage, white-label production, or dedicated team arrangements, we build custom retainer proposals. We respond within 48 hours.</div></div></div>
+</div></section>
+<section class="cta"><div class="ctaG"></div><div class="sh2c r"><div class="shn"></div><div class="sht">Not Sure?</div><div class="shn"></div></div><h2 class="ctaH2 r">Start With a Free<br><em>Strategy Call</em></h2><p class="ctaP r">Talk to a FrameUp creative director for 30 minutes. We'll tell you exactly which plan makes sense and what results you can realistically expect.</p><div class="ctaA r"><a href="contact.html" class="btnA">Book Free Call →</a><a href="portfolio.html" class="btnO">See Our Work →</a></div></section>
+<footer><div class="fg"><div class="fBrand"><div class="fLogo"><b>FRAME</b>UP</div><p>Simple pricing. No contracts. Cancel anytime. Real results every month.</p></div><div class="fCol"><h5>Company</h5><ul><li><a href="about.html">About Us</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="careers.html">Careers</a></li><li><a href="contact.html">Contact</a></li></ul></div><div class="fCol"><h5>Services</h5><ul><li><a href="instagram-reels.html">Instagram Reels</a></li><li><a href="youtube-shorts.html">YouTube Shorts</a></li><li><a href="brand-films.html">Brand Films</a></li><li><a href="monthly-packages.html">Monthly Packages</a></li></ul></div><div class="fCol"><h5>Connect</h5><ul><li><a href="blog.html">Blog</a></li><li><a href="frameup-website.html">← Home</a></li></ul></div></div><div class="fBot"><p>© 2024 FrameUp Studio. All rights reserved.</p><a href="frameup-website.html">← Back to Home</a></div></footer>
+<script>
+let mx=0,my=0,ox=0,oy=0;const cur=document.getElementById('cur'),curO=document.getElementById('curO');
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=(mx-4)+'px';cur.style.top=(my-4)+'px'});
+setInterval(()=>{ox+=(mx-ox)*.1;oy+=(my-oy)*.1;curO.style.left=(ox-18)+'px';curO.style.top=(oy-18)+'px'},10);
+document.querySelectorAll('a,button,.pc,.fi').forEach(el=>{el.addEventListener('mouseenter',()=>{cur.style.transform='scale(2.5)';curO.style.width='52px';curO.style.height='52px';curO.style.borderColor='var(--am)'});el.addEventListener('mouseleave',()=>{cur.style.transform='scale(1)';curO.style.width='36px';curO.style.height='36px';curO.style.borderColor='rgba(255,185,0,.4)'})});
+const nav=document.getElementById('nav');window.addEventListener('scroll',()=>nav.classList.toggle('sc',scrollY>60));
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');obs.unobserve(e.target)}}),{threshold:.07,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.r').forEach(el=>obs.observe(el));
+function tF(el){const item=el.parentElement;const was=item.classList.contains('op');document.querySelectorAll('.fi.op').forEach(i=>i.classList.remove('op'));if(!was)item.classList.add('op')}
+let yearly=false;
+function toggleBilling(){yearly=!yearly;document.getElementById('toggle').classList.toggle('yr',yearly);document.getElementById('ml').classList.toggle('act',!yearly);document.getElementById('yl').classList.toggle('act',yearly);document.querySelectorAll('.pcA').forEach(el=>{if(el.dataset.y)el.textContent=yearly?el.dataset.y:el.dataset.m});const yp=['Billed yearly: ₹1,79,988 (save ₹60,000)','Billed yearly: ₹3,59,988 (save ₹1,20,000)','Billed yearly: ₹6,74,988 (save ₹2,25,000)'];['pa0','pa1','pa2'].forEach((id,i)=>{const el=document.getElementById(id);if(el)el.textContent=yearly?yp[i]:''});}
+</script>
+</body>
+</html>

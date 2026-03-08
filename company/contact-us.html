@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us — AdeadMedia.in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600;1,700&family=Syne:wght@400;500;600;700;800&family=Syne+Mono&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ink:#06050A;--deep:#0A0910;--panel:#0E0C16;--card:#12101A;--card2:#15131E;
+  --border:rgba(255,185,0,.12);--border-h:rgba(255,185,0,.35);
+  --amber:#FFB900;--amber2:#FFCF4D;--amber-glow:rgba(255,185,0,.18);--amber-dim:rgba(255,185,0,.08);
+  --text:#F2EFE8;--muted:#7A7490;--muted2:#9E99B5;--white:#FAF9F7;--red:#FF4757;
+}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--text);font-family:'Syne',sans-serif;overflow-x:hidden;cursor:none}
+body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at center,transparent 50%,rgba(6,5,10,.6) 100%);pointer-events:none;z-index:999}
+#noise{position:fixed;inset:0;pointer-events:none;z-index:998;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E")}
+.grid-bg{position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(rgba(255,185,0,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,185,0,.022) 1px,transparent 1px);background-size:80px 80px}
+
+/* CURSOR */
+.cur{width:8px;height:8px;background:var(--amber);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transition:transform .1s;mix-blend-mode:screen}
+.cur-o{width:36px;height:36px;border:1px solid rgba(255,185,0,.4);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transition:all .3s}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:800;padding:1.6rem 5rem;display:flex;align-items:center;justify-content:space-between;transition:all .5s}
+nav.stuck{padding:1rem 5rem;background:rgba(6,5,10,.96);border-bottom:1px solid var(--border);backdrop-filter:blur(12px)}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;letter-spacing:.25em;color:var(--white);text-decoration:none}
+.nav-logo b{font-weight:700;color:var(--amber)}
+.nav-center{display:flex;gap:3rem}
+.nav-center a{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-decoration:none;font-weight:600;transition:color .3s}
+.nav-center a:hover{color:var(--amber)}
+.nav-right{display:flex;align-items:center;gap:1.5rem}
+.nav-phone{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-decoration:none;font-weight:600;transition:color .3s}
+.nav-phone:hover{color:var(--text)}
+.nav-btn{background:var(--amber);color:var(--ink);padding:.6rem 1.5rem;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;font-weight:800;text-decoration:none;transition:all .3s;font-family:'Syne',sans-serif}
+.nav-btn:hover{background:var(--amber2);transform:translateY(-1px)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:.5rem;z-index:900}
+.hamburger span{width:24px;height:1.5px;background:var(--text);transition:all .3s;display:block}
+.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+
+/* MOB NAV */
+.mob-nav{position:fixed;inset:0;background:rgba(6,5,10,.97);z-index:850;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;opacity:0;pointer-events:none;transition:opacity .4s;backdrop-filter:blur(16px)}
+.mob-nav.open{opacity:1;pointer-events:all}
+.mob-nav a{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-style:italic;color:var(--text);text-decoration:none;transition:color .3s}
+.mob-nav a:hover{color:var(--amber)}
+.mob-nav .mob-cta-btn{font-family:'Syne',sans-serif;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-style:normal;background:var(--amber);color:var(--ink);padding:1rem 2.5rem;font-weight:800;margin-top:.5rem}
+
+/* HERO */
+.hero{min-height:60vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;padding:12rem 5rem 6rem}
+.hero-glow{position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(255,185,0,.07) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;animation:glow 8s ease-in-out infinite}
+@keyframes glow{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.12)}}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:.75rem;margin-bottom:2rem;animation:fadeUp .7s ease both}
+.hero-dot{width:5px;height:5px;border-radius:50%;background:var(--amber);animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.hero-line{width:40px;height:1px;background:var(--amber);opacity:.5}
+.hero-tag{font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:var(--amber);font-weight:700}
+.hero-h1{font-family:'Cormorant Garamond',serif;line-height:1;margin-bottom:1.5rem;animation:fadeUp .7s .12s ease both}
+.hero-h1 .l1{display:block;font-size:clamp(1.4rem,3vw,2.5rem);font-weight:300;color:var(--muted2);margin-bottom:.4rem}
+.hero-h1 .l2{display:block;font-size:clamp(3.5rem,7.5vw,7.5rem);font-weight:700;font-style:italic}
+.hero-h1 .l2 em{color:var(--amber);font-style:normal}
+.hero-sub{font-size:.95rem;color:var(--muted);max-width:480px;line-height:1.85;animation:fadeUp .7s .25s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+
+/* DIVIDER */
+.divider{height:1px;background:linear-gradient(to right,transparent,rgba(255,185,0,.2),transparent)}
+
+/* CONTACT MAIN */
+.contact-main{padding:7rem 5rem;display:grid;grid-template-columns:1fr 1.4fr;gap:6rem;position:relative;z-index:5}
+
+/* LEFT PANEL */
+.contact-left{}
+.s-label{display:flex;align-items:center;gap:1rem;margin-bottom:1rem}
+.s-line{height:1px;width:32px;background:var(--amber);opacity:.6}
+.s-tag{font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;color:var(--amber);font-weight:700}
+.s-h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,3.5vw,3.2rem);font-weight:700;line-height:1.1;font-style:italic;margin-bottom:1.5rem}
+.s-h2 em{color:var(--amber);font-style:normal}
+.contact-intro{font-size:.9rem;color:var(--muted);line-height:1.9;margin-bottom:3rem}
+
+/* CONTACT CARDS */
+.contact-cards{display:flex;flex-direction:column;gap:1px;background:var(--border);margin-bottom:2.5rem}
+.cc-card{background:var(--panel);padding:1.4rem 1.8rem;display:flex;align-items:center;gap:1.3rem;transition:all .3s;text-decoration:none;position:relative;overflow:hidden}
+.cc-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--amber);transform:scaleY(0);transform-origin:top;transition:transform .4s}
+.cc-card:hover{background:var(--card2)}
+.cc-card:hover::before{transform:scaleY(1)}
+.cc-ico{width:44px;height:44px;background:var(--amber-dim);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex:0 0 44px;transition:all .3s}
+.cc-card:hover .cc-ico{background:var(--amber-glow);border-color:rgba(255,185,0,.4)}
+.cc-body{}
+.cc-label{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:.2rem}
+.cc-val{font-size:.9rem;font-weight:600;color:var(--text)}
+.cc-sub{font-size:.7rem;color:var(--muted);margin-top:.1rem}
+
+/* SOCIAL */
+.social-label{font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:1rem}
+.social-row{display:flex;gap:.75rem;flex-wrap:wrap}
+.soc-btn{display:flex;align-items:center;gap:.6rem;padding:.6rem 1rem;border:1px solid var(--border);color:var(--muted);text-decoration:none;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;transition:all .3s;font-weight:600}
+.soc-btn:hover{border-color:var(--amber);color:var(--amber);background:var(--amber-dim)}
+.soc-btn-ico{font-size:.9rem}
+
+/* OFFICES */
+.offices{margin-top:2.5rem}
+.offices-title{font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:1.2rem}
+.office-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border)}
+.office-card{background:var(--panel);padding:1.3rem 1.5rem;transition:background .3s}
+.office-card:hover{background:var(--card2)}
+.oc-city{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);font-weight:700;margin-bottom:.4rem}
+.oc-addr{font-size:.78rem;color:var(--muted);line-height:1.6}
+
+/* FORM PANEL */
+.contact-right{}
+.form-panel{background:var(--panel);border:1px solid var(--border);padding:3rem;position:relative;overflow:hidden}
+.form-panel::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--amber),var(--amber2),var(--amber))}
+.form-header{margin-bottom:2.5rem}
+.form-title{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;font-style:italic;margin-bottom:.5rem}
+.form-title em{color:var(--amber);font-style:normal}
+.form-subtitle{font-size:.8rem;color:var(--muted);line-height:1.7}
+.form-free-tag{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,185,0,.12);border:1px solid rgba(255,185,0,.2);color:var(--amber);font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;padding:.35rem .8rem;font-weight:700;margin-top:.8rem}
+
+/* FORM */
+.form{display:flex;flex-direction:column;gap:1.2rem}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.fg{display:flex;flex-direction:column}
+.fl{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:.45rem;font-weight:600}
+.fi,.fs,.fta{background:var(--card);border:1px solid var(--border);color:var(--text);padding:.9rem 1.2rem;font-family:'Syne',sans-serif;font-size:.85rem;outline:none;transition:border-color .3s;-webkit-appearance:none;width:100%}
+.fi:focus,.fs:focus,.fta:focus{border-color:rgba(255,185,0,.5);background:var(--card2)}
+.fi::placeholder,.fta::placeholder{color:var(--muted)}
+.fs option{background:var(--card)}
+.fta{resize:vertical;min-height:120px}
+.f-budget{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:.2rem}
+.fb-opt{position:relative}
+.fb-opt input{position:absolute;opacity:0;width:0;height:0}
+.fb-label{display:block;padding:.65rem .5rem;border:1px solid var(--border);text-align:center;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);cursor:pointer;transition:all .3s;font-weight:600}
+.fb-opt input:checked+.fb-label,.fb-label:hover{border-color:var(--amber);color:var(--amber);background:var(--amber-dim)}
+.fsub{background:var(--amber);color:var(--ink);border:none;padding:1.2rem;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:800;cursor:pointer;font-family:'Syne',sans-serif;display:flex;align-items:center;justify-content:center;gap:1rem;transition:all .3s;width:100%;position:relative;overflow:hidden}
+.fsub::before{content:'';position:absolute;inset:0;background:rgba(255,255,255,.15);transform:translateX(-100%);transition:transform .4s}
+.fsub:hover::before{transform:translateX(0)}
+.fsub:hover{background:var(--amber2);transform:translateY(-2px);box-shadow:0 12px 35px rgba(255,185,0,.35)}
+.form-note{font-size:.72rem;color:var(--muted);text-align:center;margin-top:.5rem}
+/* Success state */
+.form-success{display:none;text-align:center;padding:3rem 2rem}
+.fs-ico{font-size:3.5rem;margin-bottom:1.5rem;animation:popIn .5s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes popIn{from{transform:scale(0)}to{transform:scale(1)}}
+.fs-title{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;font-style:italic;color:var(--amber);margin-bottom:.8rem}
+.fs-sub{font-size:.85rem;color:var(--muted);line-height:1.8}
+
+/* PROCESS STRIP */
+.process-strip{background:var(--deep);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:5rem;position:relative;z-index:5}
+.ps-label{text-align:center;margin-bottom:3.5rem}
+.ps-label-tag{font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;color:var(--amber);font-weight:700}
+.ps-label h3{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3.5vw,3rem);font-weight:700;font-style:italic;margin-top:.5rem}
+.ps-label h3 em{color:var(--amber);font-style:normal}
+.ps-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;position:relative}
+.ps-steps::before{content:'';position:absolute;top:28px;left:10%;right:10%;height:1px;background:linear-gradient(to right,transparent,var(--border),var(--border),transparent)}
+.ps-step{text-align:center;position:relative;z-index:1}
+.ps-num{width:56px;height:56px;border-radius:50%;border:1px solid var(--border);background:var(--panel);display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;font-size:1.3rem;transition:all .4s}
+.ps-step:hover .ps-num{border-color:var(--amber);background:var(--amber-dim);box-shadow:0 0 30px rgba(255,185,0,.15)}
+.ps-t{font-size:.82rem;font-weight:700;margin-bottom:.5rem;transition:color .3s}
+.ps-step:hover .ps-t{color:var(--amber)}
+.ps-d{font-size:.75rem;color:var(--muted);line-height:1.7}
+
+/* FAQ */
+.faq{padding:7rem 5rem;position:relative;z-index:5}
+.faq-split{display:grid;grid-template-columns:1fr 1.5fr;gap:6rem;align-items:start}
+.faq-left{}
+.faq-left p{font-size:.88rem;color:var(--muted);line-height:1.85;margin-top:1.5rem}
+.faq-cta{margin-top:2.5rem;display:inline-flex;align-items:center;gap:.8rem;background:var(--amber);color:var(--ink);padding:.9rem 2rem;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;font-weight:800;text-decoration:none;transition:all .3s;font-family:'Syne',sans-serif}
+.faq-cta:hover{background:var(--amber2);transform:translateY(-2px)}
+.faq-list{display:flex;flex-direction:column;gap:.8rem}
+.faq-item{background:var(--panel);border:1px solid var(--border);overflow:hidden;transition:border-color .3s}
+.faq-item.open{border-color:var(--border-h)}
+.faq-q{padding:1.5rem 2rem;display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:1rem;transition:background .3s}
+.faq-item.open .faq-q{background:var(--amber-dim)}
+.faq-qt{font-size:.88rem;font-weight:700;line-height:1.4}
+.faq-ico{width:28px;height:28px;border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--amber);font-size:.85rem;flex:0 0 28px;transition:all .3s;font-family:'Syne Mono',monospace}
+.faq-item.open .faq-ico{background:var(--amber);color:var(--ink);border-color:transparent;transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.16,1,.3,1)}
+.faq-item.open .faq-a{max-height:300px}
+.faq-at{padding:0 2rem 1.5rem;font-size:.83rem;color:var(--muted);line-height:1.85}
+
+/* MAP SECTION */
+.map-section{position:relative;z-index:5;background:var(--deep)}
+.map-inner{display:grid;grid-template-columns:1fr 2fr;align-items:stretch}
+.map-info{padding:4rem 3.5rem;background:var(--panel);display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--border)}
+.map-info-tag{font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;color:var(--amber);font-weight:700;margin-bottom:1rem}
+.map-info h3{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;font-style:italic;margin-bottom:2rem}
+.map-info h3 em{color:var(--amber);font-style:normal}
+.map-addr-list{display:flex;flex-direction:column;gap:1.5rem}
+.mal{display:flex;gap:1rem;align-items:flex-start}
+.mal-ico{font-size:1.2rem;flex:0 0 auto;margin-top:.1rem}
+.mal-body{}
+.mal-city{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--amber);font-weight:700;margin-bottom:.3rem}
+.mal-addr{font-size:.83rem;color:var(--muted);line-height:1.6}
+.mal-phone{font-size:.78rem;color:var(--muted2);margin-top:.3rem;font-family:'Syne Mono',monospace}
+.map-embed{position:relative;background:var(--card);min-height:420px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.map-embed iframe{width:100%;height:100%;border:none;position:absolute;inset:0;filter:grayscale(1) invert(1) hue-rotate(180deg) brightness(.8) contrast(1.1);opacity:.7}
+.map-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(6,5,10,.3),transparent);pointer-events:none;z-index:2}
+.map-pin{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:3;text-align:center;pointer-events:none}
+.map-pin-dot{width:20px;height:20px;border-radius:50%;background:var(--amber);margin:0 auto .5rem;box-shadow:0 0 0 6px rgba(255,185,0,.2),0 0 0 12px rgba(255,185,0,.1);animation:pinPulse 2s ease infinite}
+@keyframes pinPulse{0%,100%{box-shadow:0 0 0 6px rgba(255,185,0,.2),0 0 0 12px rgba(255,185,0,.1)}50%{box-shadow:0 0 0 10px rgba(255,185,0,.3),0 0 0 20px rgba(255,185,0,.05)}}
+.map-pin-label{background:var(--amber);color:var(--ink);font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;padding:.35rem .8rem;font-weight:800;white-space:nowrap;box-shadow:0 4px 20px rgba(255,185,0,.4)}
+
+/* FOOTER */
+footer{background:var(--deep);border-top:1px solid var(--border);padding:5rem 5rem 2.5rem;position:relative;z-index:5}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:4rem;padding-bottom:3.5rem;border-bottom:1px solid var(--border)}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;letter-spacing:.25em;color:var(--white);margin-bottom:1.2rem}
+.footer-logo b{font-weight:700;color:var(--amber)}
+.footer-brand p{font-size:.8rem;color:var(--muted);line-height:1.8;max-width:250px;margin-bottom:1.5rem}
+.footer-pill{font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,185,0,.5);padding:.4rem .8rem;border:1px solid rgba(255,185,0,.12);display:inline-block;font-weight:600}
+.footer-col h5{font-size:.62rem;letter-spacing:.25em;text-transform:uppercase;color:var(--amber);font-weight:700;margin-bottom:1.5rem}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.8rem}
+.footer-col ul a{font-size:.8rem;color:var(--muted);text-decoration:none;transition:color .3s;display:flex;align-items:center;gap:.5rem}
+.footer-col ul a::before{content:'';width:12px;height:1px;background:rgba(255,185,0,.3);flex:0 0 auto;transition:all .3s}
+.footer-col ul a:hover{color:var(--text)}
+.footer-col ul a:hover::before{width:18px;background:var(--amber)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:2rem;flex-wrap:wrap;gap:1rem}
+.footer-bottom p,.footer-back{font-size:.7rem;color:var(--muted)}
+.footer-back{text-decoration:none;transition:color .3s}
+.footer-back:hover{color:var(--amber)}
+
+/* REVEAL */
+.r{opacity:0;transform:translateY(45px);transition:all .9s cubic-bezier(.16,1,.3,1)}
+.r.on{opacity:1;transform:translateY(0)}
+.rl{opacity:0;transform:translateX(-50px);transition:all .9s cubic-bezier(.16,1,.3,1)}
+.rl.on{opacity:1;transform:translateX(0)}
+.rr{opacity:0;transform:translateX(50px);transition:all .9s cubic-bezier(.16,1,.3,1)}
+.rr.on{opacity:1;transform:translateX(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+  nav,nav.stuck{padding:1.2rem 3rem}
+  .hero{padding:9rem 3rem 5rem}
+  .contact-main{padding:5rem 3rem;gap:3.5rem}
+  .process-strip,.faq{padding:5rem 3rem}
+  footer{padding:4rem 3rem 2rem}
+  .footer-top{grid-template-columns:1fr 1fr;gap:3rem}
+  .contact-main{grid-template-columns:1fr}
+  .map-inner{grid-template-columns:1fr}
+  .map-info{border-right:none;border-bottom:1px solid var(--border)}
+  .map-embed{min-height:320px}
+  .faq-split{grid-template-columns:1fr;gap:3rem}
+  .ps-steps{grid-template-columns:repeat(2,1fr)}
+  .ps-steps::before{display:none}
+  .office-grid{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  nav,nav.stuck{padding:1rem 1.5rem}
+  .nav-center,.nav-phone{display:none}
+  .hamburger{display:flex}
+  .hero{padding:7rem 1.5rem 3.5rem}
+  .contact-main{padding:4rem 1.5rem;gap:3rem}
+  .process-strip,.faq{padding:4rem 1.5rem}
+  footer{padding:3rem 1.5rem 1.5rem}
+  .form-panel{padding:2rem}
+  .f-row{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr 1fr;gap:2rem}
+  .footer-bottom{flex-direction:column;align-items:flex-start;gap:.5rem}
+  .map-addr-list{gap:1.2rem}
+  .f-budget{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:480px){
+  .hero{padding:6rem 1.2rem 3rem}
+  .contact-main{padding:3.5rem 1.2rem}
+  .process-strip,.faq{padding:3.5rem 1.2rem}
+  footer{padding:2.5rem 1.2rem 1.2rem}
+  .ps-steps{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr}
+  .social-row{flex-direction:column}
+  .f-budget{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div id="noise"></div>
+<div class="grid-bg"></div>
+<div class="cur" id="cur"></div>
+<div class="cur-o" id="curO"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="frameup-website.html" class="nav-logo"><b>FRAME</b>UP</a>
+  <div class="nav-center">
+    <a href="frameup-website.html#about">Studio</a>
+    <a href="frameup-website.html#categories">Services</a>
+    <a href="frameup-website.html#work">Work</a>
+    <a href="frameup-website.html#pricing">Pricing</a>
+    <a href="about-us.html">About</a>
+  </div>
+  <div class="nav-right">
+    <a href="tel:+919876543210" class="nav-phone">+91 98765 43210</a>
+    <a href="#form" class="nav-btn">Start Project</a>
+    <div class="hamburger" id="ham"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+<div class="mob-nav" id="mobNav">
+  <a href="frameup-website.html" onclick="closeMob()">Home</a>
+  <a href="frameup-website.html#categories" onclick="closeMob()">Services</a>
+  <a href="about-us.html" onclick="closeMob()">About</a>
+  <a href="frameup-website.html#work" onclick="closeMob()">Work</a>
+  <a href="frameup-website.html#pricing" onclick="closeMob()">Pricing</a>
+  <a href="#form" class="mob-cta-btn" onclick="closeMob()">Start Project →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-eyebrow">
+    <span class="hero-dot"></span>
+    <span class="hero-line"></span>
+    <span class="hero-tag">Get in Touch</span>
+    <span class="hero-line"></span>
+    <span class="hero-dot"></span>
+  </div>
+  <h1 class="hero-h1">
+    <span class="l1">Let's Build Something</span>
+    <span class="l2">Extra<em>ordinary</em></span>
+  </h1>
+  <p class="hero-sub">Tell us about your brand and we'll show you exactly how we'd make it grow. Free 30-minute strategy call included — no obligation, no hard sell.</p>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT MAIN -->
+<section class="contact-main" id="form">
+
+  <!-- LEFT: INFO -->
+  <div class="contact-left rl">
+    <div class="s-label"><div class="s-line"></div><div class="s-tag">Reach Us</div></div>
+    <h2 class="s-h2">We'd Love to <em>Hear</em> From You</h2>
+    <p class="contact-intro">Whether you're ready to start a project or just exploring your options — drop us a message. We respond to every inquiry within 4 business hours, guaranteed.</p>
+
+    <div class="contact-cards">
+      <a href="tel:+918809575556" class="cc-card">
+        <div class="cc-ico">📞</div>
+        <div class="cc-body">
+          <div class="cc-label">Phone — Call or WhatsApp</div>
+          <div class="cc-val">+91 88095 75556</div>
+          <div class="cc-sub">Mon–Sat, 9 AM – 7 PM IST</div>
+        </div>
+      </a>
+      <a href="mailto:agency@adeadmedia.in" class="cc-card">
+        <div class="cc-ico">✉️</div>
+        <div class="cc-body">
+          <div class="cc-label">Email — Projects & Enquiries</div>
+          <div class="cc-val">agency@adeadmedia.in</div>
+          <div class="cc-sub">Response within 4 business hours</div>
+        </div>
+      </a>
+      <a href="mailto:agency@adeadmedia.in" class="cc-card">
+        <div class="cc-ico">🎬</div>
+        <div class="cc-body">
+          <div class="cc-label">Careers — Join the Team</div>
+          <div class="cc-val">agency@adeadmedia.in</div>
+          <div class="cc-sub">Always looking for creative talent</div>
+        </div>
+      </a>
+    </div>
+
+    <div class="social-label">Follow Our Work</div>
+    <div class="social-row">
+      <a href="#" class="soc-btn"><span class="soc-btn-ico">📷</span> Instagram</a>
+      <a href="#" class="soc-btn"><span class="soc-btn-ico">▶</span> YouTube</a>
+      <a href="#" class="soc-btn"><span class="soc-btn-ico">💼</span> LinkedIn</a>
+    </div>
+
+    <div class="offices">
+      <div class="offices-title">Our Studios</div>
+      <div class="office-grid">
+        <div class="office-card">
+          <div class="oc-city">New Delhi</div>
+          <div class="oc-addr">14B Creative Lanes,<br>Bandra West, Mumbai 400050</div>
+        </div>
+        <div class="office-card">
+          <div class="oc-city">Delhi Studio</div>
+          <div class="oc-addr">Sector 62, Noida,<br>Delhi NCR 201301</div>
+        </div>
+        <div class="office-card">
+          <div class="oc-city">Bangalore</div>
+          <div class="oc-addr">Indiranagar 12th Main,<br>Bangalore 560038</div>
+        </div>
+        <div class="office-card">
+          <div class="oc-city">Remote Clients</div>
+          <div class="oc-addr">We work with brands<br>across all of India</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: FORM -->
+  <div class="contact-right rr">
+    <div class="form-panel">
+      <div class="form-header">
+        <div class="form-title">Book Your Free<br><em>Strategy Call</em></div>
+        <div class="form-subtitle">Tell us about your brand and goals. We'll come prepared with platform insights, a competitor audit, and a content plan tailored to your budget.</div>
+        <div class="form-free-tag">✓ &nbsp;100% Free — No Strings Attached</div>
+      </div>
+
+      <form class="form" id="contactForm" onsubmit="handleSubmit(event)">
+        <div class="f-row">
+          <div class="fg">
+            <label class="fl">Your Name *</label>
+            <input type="text" class="fi" placeholder="Rajesh Mehta" required>
+          </div>
+          <div class="fg">
+            <label class="fl">Business Name *</label>
+            <input type="text" class="fi" placeholder="Spice Garden" required>
+          </div>
+        </div>
+        <div class="f-row">
+          <div class="fg">
+            <label class="fl">Email Address *</label>
+            <input type="email" class="fi" placeholder="rajesh@spicegarden.in" required>
+          </div>
+          <div class="fg">
+            <label class="fl">WhatsApp Number *</label>
+            <input type="tel" class="fi" placeholder="+91 98765 43210" required>
+          </div>
+        </div>
+        <div class="fg">
+          <label class="fl">What service are you interested in? *</label>
+          <select class="fs" required>
+            <option value="" disabled selected>Select a service...</option>
+            <option>Instagram Reels</option>
+            <option>YouTube Shorts</option>
+            <option>Brand Films</option>
+            <option>Monthly Content Package</option>
+            <option>Not sure — tell me what I need</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label class="fl">What's your industry?</label>
+          <select class="fs">
+            <option value="" disabled selected>Select your industry...</option>
+            <option>Restaurant / F&B</option>
+            <option>Jewellery / Fashion</option>
+            <option>Real Estate</option>
+            <option>Fitness / Wellness</option>
+            <option>Beauty / Salon</option>
+            <option>Technology / SaaS</option>
+            <option>Retail / E-commerce</option>
+            <option>Healthcare</option>
+            <option>Education</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label class="fl">Monthly Budget (INR)</label>
+          <div class="f-budget">
+            <div class="fb-opt"><input type="radio" name="budget" id="b1"><label class="fb-label" for="b1">Under ₹15K</label></div>
+            <div class="fb-opt"><input type="radio" name="budget" id="b2"><label class="fb-label" for="b2">₹15K–₹40K</label></div>
+            <div class="fb-opt"><input type="radio" name="budget" id="b3"><label class="fb-label" for="b3">₹40K–₹1L</label></div>
+            <div class="fb-opt"><input type="radio" name="budget" id="b4"><label class="fb-label" for="b4">₹1L–₹3L</label></div>
+            <div class="fb-opt"><input type="radio" name="budget" id="b5"><label class="fb-label" for="b5">₹3L+</label></div>
+            <div class="fb-opt"><input type="radio" name="budget" id="b6"><label class="fb-label" for="b6">Let's Discuss</label></div>
+          </div>
+        </div>
+        <div class="fg">
+          <label class="fl">Tell us about your goals</label>
+          <textarea class="fta" placeholder="What are you trying to achieve? More followers, more sales, more walk-ins? The more detail you share, the better prepared we'll be for our call..."></textarea>
+        </div>
+        <button type="submit" class="fsub">Book My Free Strategy Call &nbsp;→</button>
+        <p class="form-note">⚡ We respond within 4 hours · 📅 Call booked within 48 hrs</p>
+      </form>
+
+      <div class="form-success" id="formSuccess">
+        <div class="fs-ico">🎉</div>
+        <div class="fs-title">You're booked in!</div>
+        <div class="fs-sub">We'll reach out within 4 hours to confirm your strategy call slot. In the meantime, follow us on Instagram to see what we've been making for brands just like yours.</div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<div class="divider"></div>
+
+<!-- PROCESS STRIP -->
+<div class="process-strip">
+  <div class="ps-label r">
+    <div class="ps-label-tag">What Happens Next</div>
+    <h3>Your Journey with <em>FrameUp</em></h3>
+  </div>
+  <div class="ps-steps">
+    <div class="ps-step r"><div class="ps-num">📞</div><div class="ps-t">Free Strategy Call</div><div class="ps-d">30 minutes. We audit your social presence, study your competitors, and build a content plan for your goals.</div></div>
+    <div class="ps-step r d1"><div class="ps-num">📋</div><div class="ps-t">Custom Proposal</div><div class="ps-d">Within 24 hours of our call, you receive a detailed proposal with pricing, timelines, and deliverables.</div></div>
+    <div class="ps-step r d2"><div class="ps-num">🎬</div><div class="ps-t">Onboarding & Creative Brief</div><div class="ps-d">We learn your brand inside out — visual style, tone, audience, competitors. Your dedicated team gets to work.</div></div>
+    <div class="ps-step r d3"><div class="ps-num">🚀</div><div class="ps-t">First Content Delivered</div><div class="ps-d">Your first video is in your inbox within 7 days of onboarding. Reviewed, approved, ready to post.</div></div>
+  </div>
+</div>
+
+<!-- MAP SECTION -->
+<div class="map-section">
+  <div class="map-inner">
+    <div class="map-info r">
+      <div class="map-info-tag">Find Us</div>
+      <h3>Our <em>Studios</em></h3>
+      <div class="map-addr-list">
+        <div class="mal">
+          <div class="mal-ico">📍</div>
+          <div class="mal-body">
+            <div class="mal-city">Mumbai HQ</div>
+            <div class="mal-addr">14B Creative Lanes, Bandra West<br>Mumbai, Maharashtra 400050</div>
+            <div class="mal-phone">+91 98765 43210</div>
+          </div>
+        </div>
+        <div class="mal">
+          <div class="mal-ico">📍</div>
+          <div class="mal-body">
+            <div class="mal-city">Delhi Studio</div>
+            <div class="mal-addr">Sector 62, Noida<br>Delhi NCR, 201301</div>
+            <div class="mal-phone">+91 98765 43211</div>
+          </div>
+        </div>
+        <div class="mal">
+          <div class="mal-ico">📍</div>
+          <div class="mal-body">
+            <div class="mal-city">Bangalore</div>
+            <div class="mal-addr">Indiranagar 12th Main<br>Bangalore, Karnataka 560038</div>
+            <div class="mal-phone">+91 98765 43212</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="map-embed">
+      <!-- Replace with your actual Google Maps embed URL -->
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3771.5799178764!2d72.82850897590337!3d19.059984982136937!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c8d4b6e5e2f7%3A0x123456!2sBandra+West%2C+Mumbai!5e0!3m2!1sen!2sin!4v1234567890" allowfullscreen="" loading="lazy"></iframe>
+      <div class="map-overlay"></div>
+      <div class="map-pin">
+        <div class="map-pin-dot"></div>
+        <div class="map-pin-label">FrameUp HQ</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="faq-split">
+    <div class="faq-left rl">
+      <div class="s-label"><div class="s-line"></div><div class="s-tag">FAQ</div></div>
+      <h2 class="s-h2">Got <em>Questions?</em></h2>
+      <p>We've answered the most common ones below. Still not sure? Just call or message us — we promise, no pressure.</p>
+      <a href="tel:+919876543210" class="faq-cta">Call Us Now →</a>
+    </div>
+    <div class="faq-list rr">
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-qt">How quickly can you start on my project?</span><span class="faq-ico">+</span></div><div class="faq-a"><div class="faq-at">For one-off projects, we can begin within 48–72 hours of agreement and payment. For monthly packages, onboarding takes 3–5 days and your first content batch is delivered within 7 days of onboarding completion.</div></div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-qt">Do I need to provide footage or come to your studio?</span><span class="faq-ico">+</span></div><div class="faq-a"><div class="faq-at">Neither is required. We can work with footage you shoot yourself (we'll guide you), footage we shoot at your location, or we can produce motion-graphic-led content entirely from assets you send us. We adapt to what works best for your situation and budget.</div></div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-qt">What cities do you work in?</span><span class="faq-ico">+</span></div><div class="faq-a"><div class="faq-at">We have studios in Mumbai, Delhi, and Bangalore, and we work with brands across all of India. For clients outside these cities, we handle production remotely — many of our best-performing campaigns were created entirely remotely.</div></div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-qt">What happens on the free strategy call?</span><span class="faq-ico">+</span></div><div class="faq-a"><div class="faq-at">Before the call, our team audits your current social profiles and your top 3 competitors. On the call (30 minutes via Zoom or phone), we share our findings, walk you through a content strategy designed for your goals, and answer any questions. You'll leave with a clear action plan regardless of whether you work with us.</div></div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-qt">Are there any long-term contracts?</span><span class="faq-ico">+</span></div><div class="faq-a"><div class="faq-at">No contracts on monthly billing. Cancel with 15 days' notice before your next billing date. Annual billing (which saves you 25%) requires a 12-month commitment. We recommend starting monthly to build trust, and most clients switch to annual after seeing the results.</div></div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-qt">How do I send you my brand assets?</span><span class="faq-ico">+</span></div><div class="faq-a"><div class="faq-at">After onboarding, you'll get access to a shared Google Drive folder. Upload your logo, brand guidelines, product photos, and any existing footage there. For monthly clients, we maintain a running asset library for your brand that grows over time.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo"><b>FRAME</b>UP</div>
+      <p>India's most trusted short-form video studio. Making brands impossible to scroll past — since 2019.</p>
+      <div class="footer-pill">📍 Mumbai · Delhi · Bangalore</div>
+    </div>
+    <div class="footer-col"><h5>Services</h5><ul>
+      <li><a href="instagram-reels.html">Instagram Reels</a></li>
+      <li><a href="youtube-shorts.html">YouTube Shorts</a></li>
+      <li><a href="brand-films.html">Brand Films</a></li>
+      <li><a href="monthly-packages.html">Monthly Packages</a></li>
+    </ul></div>
+    <div class="footer-col"><h5>Company</h5><ul>
+      <li><a href="about-us.html">About Us</a></li>
+      <li><a href="frameup-website.html#work">Portfolio</a></li>
+      <li><a href="frameup-website.html#pricing">Pricing</a></li>
+      <li><a href="contact-us.html">Contact</a></li>
+    </ul></div>
+    <div class="footer-col"><h5>Connect</h5><ul>
+      <li><a href="#">Instagram</a></li>
+      <li><a href="#">YouTube</a></li>
+      <li><a href="#">LinkedIn</a></li>
+      <li><a href="tel:+919876543210">+91 98765 43210</a></li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 FrameUp Studio — All rights reserved.</p>
+    <a href="frameup-website.html" class="footer-back">← Back to Home</a>
+  </div>
+</footer>
+
+<script>
+// Cursor
+let mx=0,my=0,ox=0,oy=0;
+const cur=document.getElementById('cur'),curO=document.getElementById('curO');
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.cssText=`left:${mx-4}px;top:${my-4}px`});
+setInterval(()=>{ox+=(mx-ox)*.1;oy+=(my-oy)*.1;curO.style.cssText=`left:${ox-18}px;top:${oy-18}px`},10);
+document.querySelectorAll('a,button,.cc-card,.faq-item,.ps-step').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.transform='scale(2.5)';curO.style.width='50px';curO.style.height='50px';curO.style.borderColor='var(--amber)'});
+  el.addEventListener('mouseleave',()=>{cur.style.transform='scale(1)';curO.style.width='36px';curO.style.height='36px';curO.style.borderColor='rgba(255,185,0,.4)'});
+});
+// Nav
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('stuck',scrollY>80));
+// Reveal
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');obs.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.r,.rl,.rr').forEach(el=>obs.observe(el));
+// Hamburger
+const ham=document.getElementById('ham'),mobNav=document.getElementById('mobNav');
+ham.addEventListener('click',()=>{
+  ham.classList.toggle('open');mobNav.classList.toggle('open');
+  document.body.style.overflow=mobNav.classList.contains('open')?'hidden':'';
+});
+function closeMob(){ham.classList.remove('open');mobNav.classList.remove('open');document.body.style.overflow='';}
+// FAQ
+function toggleFaq(el){
+  const item=el.parentElement,was=item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));
+  if(!was)item.classList.add('open');
+}
+// Form submit
+function handleSubmit(e){
+  e.preventDefault();
+  document.getElementById('contactForm').style.display='none';
+  document.getElementById('formSuccess').style.display='block';
+}
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();closeMob();t.scrollIntoView({behavior:'smooth'})}
+  });
+});
+</script>
+</body>
+</html>

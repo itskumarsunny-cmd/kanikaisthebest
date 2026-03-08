@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — FrameUp Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600;1,700&family=Syne:wght@400;500;600;700;800&family=Syne+Mono&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--ink:#06050A;--deep:#09080E;--panel:#0D0B14;--card:#11101A;--am:#FFB900;--am2:#FFD060;--am3:#CC9500;--am-dim:rgba(255,185,0,.07);--am-border:rgba(255,185,0,.15);--am-bh:rgba(255,185,0,.45);--am-grad:linear-gradient(135deg,#CC9500 0%,#FFB900 60%,#FFD060 100%);--am-g2:linear-gradient(135deg,rgba(255,185,0,.09) 0%,rgba(255,208,96,.04) 50%,transparent 100%);--text:#F2EFF8;--muted:#6A6278;--muted2:#9A96AD;--white:#FAF8FF}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--text);font-family:'Syne',sans-serif;overflow-x:hidden;cursor:none}
+body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at center,transparent 50%,rgba(6,5,10,.7) 100%);pointer-events:none;z-index:990}
+.noise{position:fixed;inset:0;pointer-events:none;z-index:989;opacity:.022;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")}
+.gb{position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(rgba(255,185,0,.014) 1px,transparent 1px),linear-gradient(90deg,rgba(255,185,0,.014) 1px,transparent 1px);background-size:80px 80px}
+.cur{width:8px;height:8px;background:var(--am);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transition:transform .12s;mix-blend-mode:screen;top:0;left:0}
+.curO{width:36px;height:36px;border:1px solid rgba(255,185,0,.4);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transition:width .3s,height .3s,border-color .3s;top:0;left:0}
+nav{position:fixed;top:0;left:0;right:0;z-index:800;padding:1.5rem 5%;display:flex;align-items:center;justify-content:space-between;transition:all .5s}
+nav.sc{padding:1rem 5%;background:rgba(6,5,10,.96);border-bottom:1px solid var(--am-border);backdrop-filter:blur(14px)}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;letter-spacing:.25em;color:var(--white);text-decoration:none}
+.logo b{font-weight:700;color:var(--am)}
+.nl{display:flex;gap:2.2rem}
+.nl a{font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);text-decoration:none;font-weight:600;transition:color .3s}
+.nl a:hover,.nl a.act{color:var(--text)}
+.nr{display:flex;align-items:center;gap:1rem}
+.nb{font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-decoration:none;font-weight:600;transition:color .3s}
+.nb:hover{color:var(--am)}
+.nc{padding:.6rem 1.4rem;font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;font-weight:800;text-decoration:none;background:var(--am-grad);color:var(--ink);font-family:'Syne',sans-serif;transition:all .3s}
+.nc:hover{transform:translateY(-1px);box-shadow:0 8px 30px rgba(255,185,0,.35)}
+.bur{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none}
+.bur span{width:22px;height:2px;background:var(--muted2);display:block}
+.mm{display:none;position:fixed;inset:0;background:rgba(6,5,10,.98);z-index:700;flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;backdrop-filter:blur(20px)}
+.mm.op{display:flex}
+.mm a{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:700;font-style:italic;color:var(--muted2);text-decoration:none;transition:color .3s}
+.mm a:hover{color:var(--am)}
+.mmX{position:absolute;top:2rem;right:2rem;font-size:1.5rem;color:var(--muted);cursor:pointer;background:none;border:none;font-family:'Syne',sans-serif}
+
+/* PAGE HEADER */
+.ph{padding:12rem 5% 5rem;position:relative;overflow:hidden}
+.phGlow{position:absolute;width:700px;height:500px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,185,0,.06) 0%,transparent 70%);top:-150px;right:-100px;pointer-events:none}
+.phLabel{font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--am);font-weight:700;margin-bottom:1rem;display:flex;align-items:center;gap:.8rem;animation:fu .8s ease both}
+.phLabel::before{content:'';width:28px;height:1px;background:var(--am-grad);opacity:.8}
+.phH1{font-family:'Cormorant Garamond',serif;font-size:clamp(4rem,9vw,9.5rem);font-weight:700;font-style:italic;line-height:.88;color:var(--white);animation:fu .8s .15s ease both}
+.phH1 em{font-style:normal;color:var(--am)}
+.phDesc{font-size:.9rem;color:var(--muted);max-width:440px;line-height:1.85;margin-top:2rem;animation:fu .8s .3s ease both}
+
+/* STATS BAR */
+.statsBar{display:flex;border-top:1px solid var(--am-border);border-bottom:1px solid var(--am-border);position:relative;z-index:5}
+.sbItem{flex:1;padding:2.5rem 2rem;text-align:center;border-right:1px solid var(--am-border);position:relative;overflow:hidden;transition:all .4s}
+.sbItem:last-child{border-right:none}
+.sbItem:hover{background:var(--am-dim)}
+.sbV{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:700;color:var(--am);line-height:1;margin-bottom:.3rem}
+.sbL{font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600}
+
+/* FILTER */
+.filterBar{padding:2.5rem 5%;display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;position:sticky;top:68px;background:rgba(6,5,10,.94);border-bottom:1px solid var(--am-border);z-index:100;backdrop-filter:blur(14px)}
+.fbLabel{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-right:.4rem}
+.fbBtn{font-size:.6rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;padding:.5rem 1.1rem;background:transparent;border:1px solid var(--am-border);color:var(--muted);cursor:pointer;transition:all .3s;font-family:'Syne',sans-serif}
+.fbBtn.on,.fbBtn:hover{background:var(--am-grad);color:var(--ink);border-color:transparent}
+.fbSep{flex:1}
+.fbCount{font-family:'Syne Mono',monospace;font-size:.62rem;color:var(--muted);letter-spacing:.1em}
+.fbCount span{color:var(--am);font-weight:700}
+
+/* MASONRY GRID */
+.portMain{padding:5rem 5% 9rem;position:relative;z-index:5}
+.portGrid{columns:3;gap:1.5rem;column-fill:balance}
+@media(max-width:900px){.portGrid{columns:2}}
+@media(max-width:580px){.portGrid{columns:1}}
+.pi{break-inside:avoid;margin-bottom:1.5rem;background:var(--card);border:1px solid rgba(255,185,0,.06);position:relative;overflow:hidden;cursor:pointer;transition:all .4s;display:block}
+.pi:hover{border-color:var(--am-bh);transform:translateY(-5px);box-shadow:0 25px 60px rgba(0,0,0,.5)}
+.piInner{position:relative;width:100%;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.piEm{font-size:3.5rem;position:relative;z-index:1;padding:3rem 2.5rem;transition:transform .5s;filter:drop-shadow(0 0 15px rgba(255,185,0,.2))}
+.piBg{position:absolute;inset:0;transition:transform .6s}
+.pi:hover .piBg{transform:scale(1.07)}
+.pi:hover .piEm{transform:scale(1.08)}
+.piTypeBadge{position:absolute;top:1rem;left:1rem;font-size:.5rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:.3rem .7rem;z-index:5;background:rgba(6,5,10,.82);border:1px solid var(--am-border);color:var(--am);backdrop-filter:blur(4px)}
+.piPlay{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;background:rgba(255,185,0,.18);border:1px solid rgba(255,185,0,.5);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.9rem;z-index:5;opacity:0;transition:all .4s;backdrop-filter:blur(4px)}
+.pi:hover .piPlay{opacity:1}
+.piOverlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(6,5,10,.97) 0%,rgba(6,5,10,.15) 50%,transparent 70%);opacity:0;transition:opacity .4s;z-index:4;display:flex;flex-direction:column;justify-content:flex-end;padding:1.5rem}
+.pi:hover .piOverlay{opacity:1}
+.piOCat{font-size:.5rem;letter-spacing:.18em;text-transform:uppercase;color:var(--am);margin-bottom:.3rem;font-weight:700}
+.piOTitle{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700;line-height:1.3;margin-bottom:.25rem}
+.piOMeta{font-family:'Syne Mono',monospace;font-size:.52rem;color:var(--muted);display:flex;gap:.8rem}
+.piFooter{padding:.9rem 1.2rem;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,185,0,.07)}
+.piTitle{font-size:.78rem;font-weight:700;transition:color .3s}
+.pi:hover .piTitle{color:var(--am)}
+.piStat{font-family:'Syne Mono',monospace;font-size:.56rem;color:var(--am);letter-spacing:.06em}
+
+/* bg colors */
+.bg1{background:linear-gradient(135deg,#1a0819,#0d0410)}
+.bg2{background:linear-gradient(135deg,#1a0900,#2d1500)}
+.bg3{background:linear-gradient(135deg,#100d00,#1c1900)}
+.bg4{background:linear-gradient(135deg,#001018,#002030)}
+.bg5{background:linear-gradient(135deg,#1a0010,#2d0020)}
+.bg6{background:linear-gradient(135deg,#000d1a,#001830)}
+.bg7{background:linear-gradient(135deg,#031200,#052200)}
+.bg8{background:linear-gradient(135deg,#080614,#120e24)}
+.bg9{background:linear-gradient(135deg,#001418,#002530)}
+
+/* CASE STUDIES */
+.caseSection{background:var(--deep);padding:9rem 5%}
+.csGrid{display:flex;flex-direction:column;gap:1px;background:var(--am-border);margin-top:4rem}
+.csRow{background:var(--panel);padding:2.5rem 3rem;display:grid;grid-template-columns:80px 1fr 1fr 1fr;gap:3rem;align-items:center;cursor:pointer;transition:all .4s;position:relative;overflow:hidden}
+.csRow::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--am-grad);transform:scaleY(0);transform-origin:top;transition:transform .4s}
+.csRow:hover{background:var(--card)}
+.csRow:hover::before{transform:scaleY(1)}
+.csNum{font-family:'Cormorant Garamond',serif;font-size:3.5rem;font-weight:700;color:rgba(255,185,0,.1);line-height:1;transition:color .3s}
+.csRow:hover .csNum{color:rgba(255,185,0,.22)}
+.csCat{font-size:.53rem;letter-spacing:.2em;text-transform:uppercase;color:var(--am);margin-bottom:.3rem;font-weight:700}
+.csName{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;margin-bottom:.25rem;transition:color .3s}
+.csRow:hover .csName{color:var(--am)}
+.csBiz{font-size:.72rem;color:var(--muted)}
+.csResult{text-align:center}
+.csRV{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:700;color:var(--am);line-height:1}
+.csRL{font-size:.56rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+.csDesc{font-size:.78rem;color:var(--muted);line-height:1.7}
+.csArr{font-size:1.2rem;color:var(--am);opacity:0;transition:all .3s;justify-self:end}
+.csRow:hover .csArr{opacity:1;transform:translateX(5px)}
+
+/* CTA */
+.cta{padding:10rem 5%;text-align:center;position:relative;overflow:hidden}
+.ctaG{position:absolute;width:700px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(255,185,0,.07) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.ctaH2{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,5vw,5rem);font-weight:700;line-height:1;margin-bottom:1.5rem;position:relative;z-index:1;font-style:italic}
+.ctaH2 em{font-style:normal;color:var(--am)}
+.ctaP{color:var(--muted);font-size:.9rem;margin-bottom:3.5rem;position:relative;z-index:1;max-width:400px;margin-left:auto;margin-right:auto;line-height:1.85}
+.ctaAct{display:flex;justify-content:center;gap:1.5rem;position:relative;z-index:1;flex-wrap:wrap}
+.btnA{padding:1.1rem 2.8rem;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:800;text-decoration:none;background:var(--am-grad);color:var(--ink);display:inline-flex;align-items:center;gap:.8rem;transition:all .3s;font-family:'Syne',sans-serif}
+.btnA:hover{transform:translateY(-3px);box-shadow:0 20px 50px rgba(255,185,0,.35)}
+.btnO{padding:1.1rem 2.5rem;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:800;text-decoration:none;border:1px solid var(--am-bh);color:var(--am);transition:all .3s;font-family:'Syne',sans-serif}
+.btnO:hover{background:var(--am-dim)}
+
+footer{background:var(--deep);border-top:1px solid var(--am-border);padding:4.5rem 5% 2.5rem}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:4rem;padding-bottom:3rem;border-bottom:1px solid var(--am-border)}
+.fLogo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;letter-spacing:.25em;color:var(--white);margin-bottom:1rem}
+.fLogo b{font-weight:700;color:var(--am)}
+.fBrand p{font-size:.8rem;color:var(--muted);line-height:1.8;max-width:240px}
+.fCol h5{font-size:.58rem;letter-spacing:.25em;text-transform:uppercase;color:var(--am);font-weight:700;margin-bottom:1.5rem}
+.fCol ul{list-style:none;display:flex;flex-direction:column;gap:.8rem}
+.fCol ul a{font-size:.8rem;color:var(--muted);text-decoration:none;transition:color .3s;display:flex;align-items:center;gap:.5rem}
+.fCol ul a::before{content:'';width:10px;height:1px;background:rgba(255,185,0,.22);flex:0 0 auto;transition:all .3s}
+.fCol ul a:hover{color:var(--text)}
+.fCol ul a:hover::before{width:16px;background:var(--am)}
+.fBot{display:flex;justify-content:space-between;align-items:center;padding-top:2rem;flex-wrap:wrap;gap:1rem}
+.fBot p,.fBot a{font-size:.7rem;color:var(--muted);text-decoration:none;transition:color .3s}
+.fBot a:hover{color:var(--am)}
+
+.r{opacity:0;transform:translateY(40px);transition:all .8s cubic-bezier(.16,1,.3,1)}.r.on{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+@keyframes fu{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+
+@media(max-width:1100px){
+  nav,nav.sc{padding:1.2rem 4%}
+  .ph,.portMain,.caseSection,.cta{padding-left:4%;padding-right:4%}
+  .filterBar{padding:2rem 4%;top:60px}
+  .statsBar .sbItem{padding:2rem 1.5rem}
+  .fg{grid-template-columns:1fr 1fr;gap:2.5rem}
+  footer{padding:3.5rem 4% 2rem}
+  .csRow{grid-template-columns:60px 1fr 1fr;gap:2rem}
+  .csDesc{display:none}
+}
+@media(max-width:768px){
+  .nl{display:none}.bur{display:flex}
+  .statsBar{flex-wrap:wrap}
+  .sbItem{min-width:50%;border-bottom:1px solid var(--am-border)}
+  .csRow{grid-template-columns:1fr}.csNum,.csResult{display:none}
+  .fg{grid-template-columns:1fr}
+  .ctaAct{flex-direction:column;align-items:center}
+  .nr .nc{display:none}
+  .fbLabel,.fbSep,.fbCount{display:none}
+}
+</style>
+</head>
+<body>
+<div class="noise"></div><div class="gb"></div>
+<div class="cur" id="cur"></div><div class="curO" id="curO"></div>
+
+<nav id="nav">
+  <a href="frameup-website.html" class="logo"><b>FRAME</b>UP</a>
+  <div class="nl"><a href="about.html">About</a><a href="portfolio.html" class="act">Portfolio</a><a href="pricing.html">Pricing</a><a href="blog.html">Blog</a><a href="careers.html">Careers</a><a href="contact.html">Contact</a></div>
+  <div class="nr"><a href="frameup-website.html" class="nb">← Home</a><a href="contact.html" class="nc">Start a Project</a><button class="bur" onclick="document.getElementById('mm').classList.add('op')"><span></span><span></span><span></span></button></div>
+</nav>
+<div class="mm" id="mm">
+  <button class="mmX" onclick="document.getElementById('mm').classList.remove('op')">✕</button>
+  <a href="about.html" onclick="document.getElementById('mm').classList.remove('op')">About</a>
+  <a href="portfolio.html" onclick="document.getElementById('mm').classList.remove('op')">Portfolio</a>
+  <a href="pricing.html" onclick="document.getElementById('mm').classList.remove('op')">Pricing</a>
+  <a href="blog.html" onclick="document.getElementById('mm').classList.remove('op')">Blog</a>
+  <a href="careers.html" onclick="document.getElementById('mm').classList.remove('op')">Careers</a>
+  <a href="contact.html" onclick="document.getElementById('mm').classList.remove('op')">Contact</a>
+</div>
+
+<div class="ph">
+  <div class="phGlow"></div>
+  <div class="phLabel">Our Work</div>
+  <h1 class="phH1">5,000+ Videos.<br><em>One Standard.</em></h1>
+  <p class="phDesc">From ₹5,000 salon reels to ₹2.5L brand films — every single piece of content we deliver meets the same uncompromising standard of excellence.</p>
+</div>
+
+<div class="statsBar">
+  <div class="sbItem r"><div class="sbV">5,000+</div><div class="sbL">Videos Produced</div></div>
+  <div class="sbItem r d1"><div class="sbV">1B+</div><div class="sbL">Total Views</div></div>
+  <div class="sbItem r d2"><div class="sbV">500+</div><div class="sbL">Clients Served</div></div>
+  <div class="sbItem r d3"><div class="sbV">4.9★</div><div class="sbL">Avg Client Rating</div></div>
+</div>
+
+<div class="filterBar">
+  <span class="fbLabel">Filter:</span>
+  <button class="fbBtn on" onclick="pFilter('all',this)">All Work</button>
+  <button class="fbBtn" onclick="pFilter('reel',this)">Reels</button>
+  <button class="fbBtn" onclick="pFilter('short',this)">Shorts</button>
+  <button class="fbBtn" onclick="pFilter('film',this)">Brand Films</button>
+  <button class="fbBtn" onclick="pFilter('salon',this)">Salon</button>
+  <button class="fbBtn" onclick="pFilter('food',this)">Food</button>
+  <button class="fbBtn" onclick="pFilter('jewel',this)">Jewellery</button>
+  <button class="fbBtn" onclick="pFilter('reale',this)">Real Estate</button>
+  <button class="fbBtn" onclick="pFilter('tech',this)">Tech</button>
+  <span class="fbSep"></span>
+  <span class="fbCount"><span id="cnt">15</span> results</span>
+</div>
+
+<main class="portMain">
+  <div class="portGrid" id="pg">
+
+    <div class="pi" data-t="film jewel"><div class="piInner" style="height:460px"><div class="piBg bg3" style="position:absolute;inset:0"></div><span class="piEm">💍</span><div class="piTypeBadge">Brand Film</div><div class="piPlay">▶</div><div class="piOverlay"><div class="piOCat">Jewellery · Brand Film</div><div class="piOTitle">Aurelia — The Story of Gold</div><div class="piOMeta"><span>🏆 Award Winning</span><span>4:32 min</span></div></div></div><div class="piFooter"><span class="piTitle">Aurelia Fine Jewellery</span><span class="piStat">Award ✓</span></div></div>
+
+    <div class="pi" data-t="reel salon"><div class="piInner" style="height:320px"><div class="piBg bg1" style="position:absolute;inset:0"></div><span class="piEm">💇‍♀️</span><div class="piTypeBadge">Instagram Reel</div><div class="piPlay">▶</div><div class="piOverlay"><div class="piOCat">Salon & Beauty</div><div class="piOTitle">Luxe Cuts — Before & After Transformation</div><div class="piOMeta"><span>📍 Mumbai</span><span>1.2M views</span></div></div></div><div class="piFooter"><span class="piTitle">Luxe Cuts Salon</span><span class="piStat">1.2M 👁</span></div></div>
+
+    <div class="pi" data-t="short tech"><div class="piInner" style="height:280px"><div class="piBg bg6" style="position:absolute;inset:0"></div><span class="piEm">📱</span><div class="piTypeBadge">YouTube Short</div><div class="piPlay">▶</div><div class="piOverlay"><div class="piOCat">Electronics</div><div class="piOTitle">TechWave — iPhone 15 Unboxing</div><div class="piOMeta"><span>📍 Chennai</span><span>11.2M views</span></div></div></div><div class="piFooter"><span class="piTitle">TechWave Electronics</span><span class="piStat">11.2M 👁</span></div></div>
+
+    <div class="pi" data-t="film food"><div class="piInner" style="height:380px"><div class="piBg bg2" style="position:absolute;inset:0"></div><span class="piEm">🍽️</span><div class="piTypeBadge">Brand Film</div><div class="piPlay">▶</div><div class="piOverlay"><div class="piOCat">Restaurant · Brand Film</div><div class="piOTitle">Spice Garden — A Family's Legacy</div><div class="piOMeta"><span>📍 Pune</span><span>3:48 min</span></div></div></div><div class="piFooter"><span class="piTitle">Spice Garden</span><span class="piStat">3:48 min</span></div></div>
+
+    <div class="pi" data-t="reel salon"><div class="piInner" style="height:340px"><div class="piBg bg1" style="position:absolute;inset:0"></div><span class="piEm">💅</span><div class="piTypeBadge">Instagram Reel</div><div class="piPlay">▶</div><div class="piOverlay"><div class="piOCat">Salon & Beauty</div><div class="piOTitle">Gloss Beauty — Trending Hair Colour Tutorial</div><div class="piOMeta"><span>📍 Chennai</span><span>3.1M views</span></div></div></div><div class="piFooter"><span class="piTitle">Gloss Beauty Studio</span><span class="piStat">3.1M 👁</span></div></div>
+
+    <div class="pi" data-t="reel short reale"><div class="piInner" style="height:260px"><div class="piBg bg4" style="position:absolute;inset:0"></div><span class="piEm">🏠</span><div class="piTypeBadge">Reels + Shorts</div><div class="piPlay">▶</div><div class="piOverlay"><div class="piOCat">Real Estate</div><div class="piOTitle">Apex — 3BHK Virtual Property Tour</div><div class="piOMeta"><span>📍 Bangalore</span><span>2.3M views</span></div></div></div><div class="piFooter"><span class="piTitle">Apex Property Group</span><span class="piStat">2.3M 👁</span></div></div>
+
+    <div class="pi" data-t="short jewel"><div class="piInner" style="height:320px"><div class="piBg bg3" style="position:absolute;inset:0"></div><span class="piEm">✨</span><div class="piTypeBadge">YouTube Short</div><div class="piPlay">▶</div><div class="piOverlay"><div class="piOCat">Jewellery</div><div class="piOTitle">Aurelia — Bridal Collection Short</div><div class="piOMeta"><span>📍 Mumbai</span><span>4.8M views</span></div></div></div><div class="piFooter"><span class="piTitle">Aurelia Jewellery</span><span class="piStat">4.8M 👁</span></div></div>
+
+    <div class="pi" data-t="film"><div class="piInner" style="height:480px"><div class="piBg bg8" style="position:absolute;inset:0"></div><span class="piEm">💪</span><div class="piTypeBadge">Brand Film</div><div class="piPlay">▶</div><div class="piOverlay"><div class="piOCat">Fitness · Brand Film</div><div class="piOTitle">IronCore — Born from Struggle</div><div class="piOMeta"><span>📍 Chennai</span><span>4:05 min</span></div></div></div><div class="piFooter"><span class="piTitle">IronCore Fitness</span><span class="piStat">4:05 min</span></div></div>
+
+    <div class="pi" data-t="reel food"><div class="piInner" style="height:300px"><div class="piBg bg2" style="position:absolute;inset:0"></div><span class="piEm">🍜</span><div class="piTypeBadge">Instagram Reel</div><div class="piPlay">▶</div><div class="piOverlay"><div class="piOCat">Restaurant</div><div class="piOTitle">Spice Garden — Chef's Special Reveal</div><div class="piOMeta"><span>📍 Pune</span><span>840K views</span></div></div></div><div class="piFooter"><span class="piTitle">Spice Garden Restaurant</span><span class="piStat">840K 👁</span></div></div>
+
+    <div class="pi" data-t="short tech"><div class="piInner" style="height:350px"><div class="piBg bg6" style="position:absolute;inset:0"></div><span class="piEm">💻</span><div class="piTypeBadge">YouTube Short</div><div class="piPlay">▶</div><div class="piOverlay"><div class="piOCat">Tech & Electronics</div><div class="piOTitle">TechWave — MacBook Air M3 Review</div><div class="piOMeta"><span>📍 Chennai</span><span>7.4M views</span></div></div></div><div class="piFooter"><span class="piTitle">TechWave Electronics</span><span class="piStat">7.4M 👁</span></div></div>
+
+    <div class="pi" data-t="reel jewel"><div class="piInner" style="height:340px"><div class="piBg bg3" style="position:absolute;inset:0"></div><span class="piEm">💎</span><div class="piTypeBadge">Instagram Reel</div><div class="piPlay">▶</div><div class="piOverlay"><div class="piOCat">Jewellery</div><div class="piOTitle">Aurelia — New Arrivals Showcase</div><div class="piOMeta"><span>📍 Mumbai</span><span>9.2M views</span></div></div></div><div class="piFooter"><span class="piTitle">Aurelia Jewellery</span><span class="piStat">9.2M 👁</span></div></div>
+
+    <div class="pi" data-t="film reale"><div class="piInner" style="height:360px"><div class="piBg bg8" style="position:absolute;inset:0"></div><span class="piEm">🏢</span><div class="piTypeBadge">Corporate Film</div><div class="piPlay">▶</div><div class="piOverlay"><div class="piOCat">Real Estate · Corporate</div><div class="piOTitle">Apex Group — Our Vision, Your Future</div><div class="piOMeta"><span>📍 Bangalore</span><span>5:12 min</span></div></div></div><div class="piFooter"><span class="piTitle">Apex Property Group</span><span class="piStat">5:12 min</span></div></div>
+
+    <div class="pi" data-t="reel"><div class="piInner" style="height:290px"><div class="piBg bg7" style="position:absolute;inset:0"></div><span class="piEm">🏋️</span><div class="piTypeBadge">Instagram Reel</div><div class="piPlay">▶</div><div class="piOverlay"><div class="piOCat">Fitness</div><div class="piOTitle">IronCore — 30-Day Transformation Reveal</div><div class="piOMeta"><span>📍 Chennai</span><span>5.6M views</span></div></div></div><div class="piFooter"><span class="piTitle">IronCore Fitness</span><span class="piStat">5.6M 👁</span></div></div>
+
+    <div class="pi" data-t="short food"><div class="piInner" style="height:300px"><div class="piBg bg2" style="position:absolute;inset:0"></div><span class="piEm">🍕</span><div class="piTypeBadge">YouTube Short</div><div class="piPlay">▶</div><div class="piOverlay"><div class="piOCat">Restaurant</div><div class="piOTitle">Posto — Secret Menu Reveal Short</div><div class="piOMeta"><span>📍 Mumbai</span><span>6.1M views</span></div></div></div><div class="piFooter"><span class="piTitle">Posto Restaurant</span><span class="piStat">6.1M 👁</span></div></div>
+
+    <div class="pi" data-t="reel short food"><div class="piInner" style="height:280px"><div class="piBg bg2" style="position:absolute;inset:0"></div><span class="piEm">🍳</span><div class="piTypeBadge">Monthly Package</div><div class="piPlay">▶</div><div class="piOverlay"><div class="piOCat">Restaurant · Monthly Campaign</div><div class="piOTitle">Posto — Monthly Content Bundle</div><div class="piOMeta"><span>📍 Mumbai</span><span>12 Reels/month</span></div></div></div><div class="piFooter"><span class="piTitle">Posto Restaurant</span><span class="piStat">Monthly Client</span></div></div>
+
+  </div>
+</main>
+
+<!-- CASE STUDIES -->
+<section class="caseSection">
+  <div class="r" style="text-align:center">
+    <div style="display:flex;align-items:center;gap:1rem;justify-content:center;margin-bottom:1rem"><div style="height:1px;width:28px;background:linear-gradient(135deg,#CC9500,#FFD060);opacity:.7"></div><div style="font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:var(--am);font-weight:700">Case Studies</div><div style="height:1px;width:28px;background:linear-gradient(135deg,#CC9500,#FFD060);opacity:.7"></div></div>
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,4vw,3.8rem);font-weight:700;font-style:italic">The Results Behind <span style="font-style:normal;color:var(--am)">the Reels</span></h2>
+    <p style="color:var(--muted);max-width:440px;margin:.8rem auto 0;font-size:.88rem;line-height:1.85">Real numbers from real clients. No stock results, no estimates.</p>
+  </div>
+  <div class="csGrid r">
+    <div class="csRow" onclick="location.href='contact.html'">
+      <div class="csNum">01</div>
+      <div><div class="csCat">Instagram Reels · 3 Month Campaign</div><div class="csName">Luxe Cuts Salon</div><div class="csBiz">Hair & Beauty, Mumbai</div></div>
+      <div class="csResult"><div class="csRV">+22K</div><div class="csRL">New Followers</div></div>
+      <div class="csDesc">Monthly Reels campaign: 12 reels/month for 3 months. Transformed from 1,200 to 34,000 followers, with bookings 3x over capacity within 60 days of starting.</div>
+      <div class="csArr">→</div>
+    </div>
+    <div class="csRow" onclick="location.href='contact.html'">
+      <div class="csNum">02</div>
+      <div><div class="csCat">YouTube Shorts · 6 Month Campaign</div><div class="csName">TechWave Electronics</div><div class="csBiz">Consumer Electronics, Chennai</div></div>
+      <div class="csResult"><div class="csRV">+17.8K</div><div class="csRL">New Subscribers</div></div>
+      <div class="csDesc">YouTube Shorts strategy: 16 shorts/month focused on product education and unboxing. Grew from 200 to 18,000 subscribers in 4 months with consistent viral content.</div>
+      <div class="csArr">→</div>
+    </div>
+    <div class="csRow" onclick="location.href='contact.html'">
+      <div class="csNum">03</div>
+      <div><div class="csCat">Brand Film · Signature Production</div><div class="csName">Aurelia Fine Jewellery</div><div class="csBiz">Luxury Jewellery, Mumbai</div></div>
+      <div class="csResult"><div class="csRV">+180%</div><div class="csRL">Website Conversions</div></div>
+      <div class="csDesc">Signature brand film placed on homepage. Website conversion rate increased 180% in 30 days. Also won Best Brand Film at Mumbai Ad Awards 2023.</div>
+      <div class="csArr">→</div>
+    </div>
+    <div class="csRow" onclick="location.href='contact.html'">
+      <div class="csNum">04</div>
+      <div><div class="csCat">Elite Monthly Package · 8 Months</div><div class="csName">IronCore Fitness</div><div class="csBiz">Fitness Centre, Chennai</div></div>
+      <div class="csResult"><div class="csRV">3×</div><div class="csRL">Membership Growth</div></div>
+      <div class="csDesc">Started Growth Package, upgraded to Elite after 3 months. Combined Reels, Shorts, and quarterly brand films. Membership enquiries tripled, 2 new locations opened.</div>
+      <div class="csArr">→</div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="ctaG"></div>
+  <div style="display:flex;align-items:center;gap:1rem;justify-content:center;margin-bottom:1rem" class="r"><div style="height:1px;width:28px;background:linear-gradient(135deg,#CC9500,#FFD060);opacity:.7"></div><div style="font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:var(--am);font-weight:700">Your Turn</div><div style="height:1px;width:28px;background:linear-gradient(135deg,#CC9500,#FFD060);opacity:.7"></div></div>
+  <h2 class="ctaH2 r">Want Results<br><em>Like These?</em></h2>
+  <p class="ctaP r">Book a free strategy call. We'll show you exactly what we'd do for your business and what results you can expect.</p>
+  <div class="ctaAct r"><a href="contact.html" class="btnA">Book Free Strategy Call →</a><a href="pricing.html" class="btnO">See Pricing →</a></div>
+</section>
+
+<footer>
+  <div class="fg">
+    <div class="fBrand"><div class="fLogo"><b>FRAME</b>UP</div><p>5,000+ videos produced for 500+ Indian businesses. Every one delivered with the same standard of excellence.</p></div>
+    <div class="fCol"><h5>Company</h5><ul><li><a href="about.html">About Us</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="careers.html">Careers</a></li></ul></div>
+    <div class="fCol"><h5>Services</h5><ul><li><a href="instagram-reels.html">Instagram Reels</a></li><li><a href="youtube-shorts.html">YouTube Shorts</a></li><li><a href="brand-films.html">Brand Films</a></li><li><a href="monthly-packages.html">Monthly Packages</a></li></ul></div>
+    <div class="fCol"><h5>Connect</h5><ul><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact</a></li><li><a href="frameup-website.html">← Home</a></li></ul></div>
+  </div>
+  <div class="fBot"><p>© 2024 FrameUp Studio. All rights reserved.</p><a href="frameup-website.html">← Back to Home</a></div>
+</footer>
+
+<script>
+let mx=0,my=0,ox=0,oy=0;
+const cur=document.getElementById('cur'),curO=document.getElementById('curO');
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=(mx-4)+'px';cur.style.top=(my-4)+'px'});
+setInterval(()=>{ox+=(mx-ox)*.1;oy+=(my-oy)*.1;curO.style.left=(ox-18)+'px';curO.style.top=(oy-18)+'px'},10);
+document.querySelectorAll('a,button,.pi,.csRow,.sbItem').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.transform='scale(2.5)';curO.style.width='52px';curO.style.height='52px';curO.style.borderColor='var(--am)'});
+  el.addEventListener('mouseleave',()=>{cur.style.transform='scale(1)';curO.style.width='36px';curO.style.height='36px';curO.style.borderColor='rgba(255,185,0,.4)'});
+});
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('sc',scrollY>60));
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');obs.unobserve(e.target)}}),{threshold:.06,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.r').forEach(el=>obs.observe(el));
+function pFilter(t,btn){
+  document.querySelectorAll('.fbBtn').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
+  const items=document.querySelectorAll('.pi');let count=0;
+  items.forEach(i=>{const show=t==='all'||i.dataset.t.split(' ').includes(t);i.style.opacity=show?'1':'0.12';i.style.transform=show?'':'scale(.95)';i.style.pointerEvents=show?'auto':'none';i.style.transition='all .4s';if(show)count++});
+  document.getElementById('cnt').textContent=count;
+}
+</script>
+</body>
+</html>

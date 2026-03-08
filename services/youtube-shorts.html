@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YouTube Shorts Production — FrameUp Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600;1,700&family=Syne:wght@400;500;600;700;800&family=Syne+Mono&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ink:#06050A;
+  --deep:#0A0910;
+  --panel:#0E0C16;
+  --card:#12101A;
+  --card2:#15131E;
+  /* YouTube Red */
+  --yt:#FF0000;
+  --yt2:#FF4444;
+  --yt3:#CC0000;
+  --yt-glow:rgba(255,0,0,.18);
+  --yt-dim:rgba(255,0,0,.07);
+  --yt-border:rgba(255,0,0,.18);
+  --yt-border-h:rgba(255,0,0,.5);
+  --yt-grad:linear-gradient(135deg,#FF0000 0%,#FF4444 50%,#CC0000 100%);
+  --yt-grad2:linear-gradient(135deg,rgba(255,0,0,.12) 0%,rgba(255,68,68,.06) 50%,transparent 100%);
+  --text:#F2EFE8;
+  --muted:#7A7490;
+  --muted2:#9E99B5;
+  --white:#FAF9F7;
+  --border:rgba(255,0,0,.12);
+}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--text);font-family:'Syne',sans-serif;overflow-x:hidden;cursor:none}
+body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at center,transparent 50%,rgba(6,5,10,.7) 100%);pointer-events:none;z-index:999}
+#noise{position:fixed;inset:0;pointer-events:none;z-index:998;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E")}
+.grid-bg{position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(rgba(255,0,0,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,0,0,.02) 1px,transparent 1px);background-size:80px 80px}
+.cur{width:8px;height:8px;background:var(--yt);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transition:transform .1s;mix-blend-mode:screen}
+.cur-o{width:36px;height:36px;border:1px solid rgba(255,0,0,.4);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transition:all .3s}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:800;padding:1.5rem 5rem;display:flex;align-items:center;justify-content:space-between;transition:all .5s}
+nav.stuck{padding:1rem 5rem;background:rgba(6,5,10,.96);border-bottom:1px solid var(--yt-border);backdrop-filter:blur(12px)}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;letter-spacing:.25em;color:var(--white);text-decoration:none}
+.nav-logo b{font-weight:700;color:var(--yt)}
+.nav-links{display:flex;gap:2.5rem}
+.nav-links a{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);text-decoration:none;font-weight:600;transition:color .3s}
+.nav-links a:hover{color:var(--text)}
+.nav-back{font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);text-decoration:none;font-weight:600;display:flex;align-items:center;gap:.5rem;transition:color .3s}
+.nav-back:hover{color:var(--yt)}
+.nav-cta{padding:.6rem 1.5rem;font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;font-weight:800;text-decoration:none;background:var(--yt);color:#fff;transition:all .3s;font-family:'Syne',sans-serif}
+.nav-cta:hover{background:var(--yt2);transform:translateY(-1px);box-shadow:0 8px 30px rgba(255,0,0,.4)}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;position:relative;overflow:hidden;padding-top:5rem}
+.hero-glow{position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(255,0,0,.1) 0%,transparent 70%);top:-50px;right:-50px;pointer-events:none;animation:gPulse 6s ease-in-out infinite}
+.hero-glow2{position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(255,0,0,.05) 0%,transparent 70%);bottom:100px;left:15%;pointer-events:none;animation:gPulse 8s 2s ease-in-out infinite}
+@keyframes gPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.2);opacity:.7}}
+
+.hero-left{padding:0 5rem;position:relative;z-index:2}
+.hero-platform-badge{display:inline-flex;align-items:center;gap:.75rem;margin-bottom:2.5rem;animation:fadeUp .8s ease both}
+.hpb-icon{width:38px;height:38px;border-radius:8px;background:var(--yt);display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.hpb-text{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--yt);font-weight:700}
+.hpb-sep{width:1px;height:18px;background:rgba(255,0,0,.3)}
+.hpb-sub{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+
+.hero-h1{font-family:'Cormorant Garamond',serif;line-height:.95;margin-bottom:2rem;animation:fadeUp .8s .15s ease both}
+.hero-h1 .l1{display:block;font-size:clamp(2.5rem,4.5vw,4.5rem);font-weight:300;color:var(--muted2);letter-spacing:.04em}
+.hero-h1 .l2{display:block;font-size:clamp(4rem,7vw,7rem);font-weight:700;font-style:italic;line-height:.9;color:var(--yt)}
+.hero-h1 .l3{display:block;font-size:clamp(2.5rem,4.5vw,4.5rem);font-weight:700;color:var(--white);letter-spacing:.02em}
+
+.hero-desc{font-size:.92rem;color:var(--muted);line-height:1.9;max-width:440px;margin-bottom:3rem;animation:fadeUp .8s .3s ease both}
+.hero-ctas{display:flex;align-items:center;gap:2rem;animation:fadeUp .8s .45s ease both}
+.btn-yt{padding:1.1rem 2.8rem;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:800;text-decoration:none;background:var(--yt);color:#fff;display:inline-flex;align-items:center;gap:.9rem;transition:all .3s;font-family:'Syne',sans-serif;position:relative;overflow:hidden}
+.btn-yt::before{content:'';position:absolute;inset:0;background:rgba(255,255,255,.12);transform:translateX(-100%);transition:transform .4s}
+.btn-yt:hover::before{transform:translateX(0)}
+.btn-yt:hover{transform:translateY(-3px);box-shadow:0 20px 50px rgba(255,0,0,.4)}
+.btn-ghost{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);text-decoration:none;font-weight:600;display:flex;align-items:center;gap:.7rem;transition:color .3s}
+.btn-ghost:hover{color:var(--yt)}
+.btn-ghost-ring{width:44px;height:44px;border:1px solid var(--yt-border-h);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.9rem;transition:all .3s}
+.btn-ghost:hover .btn-ghost-ring{background:var(--yt-dim);border-color:var(--yt)}
+
+.hero-stats{display:flex;gap:3rem;margin-top:4rem;padding-top:3rem;border-top:1px solid var(--yt-border);animation:fadeUp .8s .6s ease both}
+.hs-val{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:700;line-height:1;color:var(--yt)}
+.hs-label{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:.3rem}
+
+/* ── HERO VISUAL — TV / YOUTUBE MOCKUP ── */
+.hero-right{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;padding:2rem 3rem 2rem 0}
+
+/* YouTube-style player mockup */
+.yt-player{width:360px;position:relative}
+.yt-phone{width:200px;height:420px;background:var(--card);border-radius:32px;border:1.5px solid rgba(255,255,255,.08);overflow:hidden;box-shadow:0 50px 100px rgba(0,0,0,.7),0 0 80px rgba(255,0,0,.12),inset 0 0 0 1px rgba(255,255,255,.04);margin:0 auto;animation:ytFloat 5s ease-in-out infinite;position:relative;z-index:3}
+@keyframes ytFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+.yt-screen{width:100%;height:100%;display:flex;flex-direction:column;overflow:hidden}
+.yt-vid{flex:1;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.yt-vid-grad{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.92) 0%,transparent 45%)}
+.yt-emoji{font-size:3rem;position:relative;z-index:1;animation:emojiPop2 3s ease-in-out infinite}
+@keyframes emojiPop2{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.yt-vid-info{position:absolute;bottom:0;left:0;right:0;padding:.9rem;z-index:2}
+.yt-vid-cat{font-size:.45rem;letter-spacing:.2em;text-transform:uppercase;color:var(--yt);margin-bottom:.2rem;font-weight:700}
+.yt-vid-title{font-size:.72rem;font-weight:700;line-height:1.3}
+.yt-vid-meta{font-size:.5rem;color:rgba(255,255,255,.5);font-family:'Syne Mono',monospace;margin-top:.2rem}
+.yt-prog-bar{height:3px;background:rgba(255,255,255,.12)}
+.yt-prog-fill{height:100%;background:var(--yt);width:0;animation:ytProg 3.5s linear infinite}
+@keyframes ytProg{0%{width:0}100%{width:100%}}
+.yt-controls{padding:.6rem .7rem;display:flex;align-items:center;justify-content:space-between;background:rgba(0,0,0,.5);border-top:1px solid rgba(255,255,255,.05)}
+.yt-ctrl-left{display:flex;align-items:center;gap:.5rem}
+.yt-play-btn{width:26px;height:26px;background:var(--yt);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.6rem;flex:0 0 26px}
+.yt-likes{font-size:.55rem;color:rgba(255,255,255,.5);font-family:'Syne Mono',monospace;display:flex;align-items:center;gap:.25rem}
+.yt-thumb-icon{font-size:.7rem;color:var(--yt)}
+.yt-share{font-size:.7rem;color:rgba(255,255,255,.4)}
+
+/* Side cards — channel-style */
+.yt-side-phones{position:absolute;right:-50px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:1.5rem;z-index:2}
+.yt-side-card{width:130px;background:var(--card2);border:1px solid rgba(255,255,255,.06);border-radius:12px;overflow:hidden;filter:brightness(.7);transition:all .3s;animation:sideFloat 6s ease-in-out infinite}
+.yt-side-card:nth-child(2){animation-delay:.8s}
+.yt-side-card:nth-child(3){animation-delay:1.6s}
+@keyframes sideFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.yt-sc-thumb{aspect-ratio:9/16;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.yt-sc-emoji{font-size:1.8rem;position:relative;z-index:1}
+.yt-sc-info{padding:.5rem .6rem;border-top:1px solid rgba(255,0,0,.08)}
+.yt-sc-title{font-size:.55rem;font-weight:700;line-height:1.3;margin-bottom:.2rem}
+.yt-sc-views{font-size:.45rem;color:var(--muted);font-family:'Syne Mono',monospace}
+
+/* Floating badges */
+.yt-badge{position:absolute;background:var(--card2);border:1px solid var(--yt-border);padding:.8rem 1.2rem;z-index:10;animation:badgeFloat 4s ease-in-out infinite}
+.yt-badge.b1{top:-20px;left:-30px;animation-delay:0s}
+.yt-badge.b2{bottom:60px;left:-40px;animation-delay:1s}
+@keyframes badgeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.yb-icon{font-size:1.2rem;margin-bottom:.2rem}
+.yb-val{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--yt);line-height:1}
+.yb-label{font-size:.5rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-top:.1rem}
+
+/* YouTube logo badge */
+.yt-logo-badge{position:absolute;top:-15px;right:-10px;z-index:10;background:var(--yt);padding:.5rem .9rem;display:flex;align-items:center;gap:.5rem;font-size:.6rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#fff;box-shadow:0 4px 20px rgba(255,0,0,.4)}
+
+/* ── TICKER ── */
+.ticker{overflow:hidden;padding:.75rem 0;border-top:1px solid var(--yt-border);border-bottom:1px solid var(--yt-border);position:relative;z-index:10}
+.ticker::before,.ticker::after{content:'';position:absolute;top:0;bottom:0;width:150px;z-index:1;pointer-events:none}
+.ticker::before{left:0;background:linear-gradient(to right,var(--ink),transparent)}
+.ticker::after{right:0;background:linear-gradient(to left,var(--ink),transparent)}
+.ticker-track{display:flex;width:max-content;animation:tickScroll 28s linear infinite}
+.tick-i{display:flex;align-items:center;gap:2rem;padding:0 2rem;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);white-space:nowrap;font-weight:600}
+.tick-sep{width:4px;height:4px;border-radius:50%;background:var(--yt);opacity:.7}
+@keyframes tickScroll{to{transform:translateX(-50%)}}
+
+/* ── SECTIONS ── */
+.s{position:relative;z-index:5}
+.sp{padding:9rem 5rem}
+.sl{display:flex;align-items:center;gap:1rem;margin-bottom:1rem}
+.sl-line{height:1px;width:30px;background:var(--yt);opacity:.7}
+.sl-tag{font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;color:var(--yt);font-weight:700}
+.sh2{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,4vw,3.8rem);font-weight:700;line-height:1.05;font-style:italic}
+.sh2 em{font-style:normal;color:var(--yt)}
+.sh2 .ghost{-webkit-text-stroke:1px rgba(255,0,0,.25);-webkit-text-fill-color:transparent;color:transparent;font-style:normal}
+.divider{height:1px;background:linear-gradient(to right,transparent,rgba(255,0,0,.18),transparent)}
+
+/* ── WHAT WE MAKE ── */
+.what-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--yt-border);margin-top:4rem}
+.ww-card{background:var(--panel);padding:2.8rem 2.2rem;position:relative;overflow:hidden;transition:all .4s;cursor:pointer}
+.ww-card::before{content:'';position:absolute;inset:0;background:var(--yt-grad2);opacity:0;transition:opacity .4s}
+.ww-card:hover{background:var(--card2);transform:translateY(-3px)}
+.ww-card:hover::before{opacity:1}
+.ww-num{font-family:'Syne Mono',monospace;font-size:.58rem;color:rgba(255,0,0,.3);letter-spacing:.15em;margin-bottom:1rem}
+.ww-icon{font-size:2.2rem;margin-bottom:1.5rem;display:block;transition:transform .4s}
+.ww-card:hover .ww-icon{transform:scale(1.15) rotate(-8deg)}
+.ww-title{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;margin-bottom:.7rem;transition:color .3s}
+.ww-card:hover .ww-title{color:var(--yt)}
+.ww-desc{font-size:.8rem;color:var(--muted);line-height:1.75}
+.ww-tag{position:absolute;bottom:1.5rem;right:1.5rem;font-size:.55rem;letter-spacing:.12em;text-transform:uppercase;color:var(--yt);background:var(--yt-dim);border:1px solid var(--yt-border);padding:.3rem .7rem;opacity:0;transition:opacity .3s}
+.ww-card:hover .ww-tag{opacity:1}
+.ww-bar{position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--yt);transform:scaleX(0);transform-origin:left;transition:transform .5s}
+.ww-card:hover .ww-bar{transform:scaleX(1)}
+
+/* ── COMPARE TABLE ── */
+.compare{padding:9rem 5rem;background:var(--deep)}
+.compare-table{margin-top:4rem;border:1px solid var(--yt-border);overflow:hidden}
+.ct-head{display:grid;grid-template-columns:2fr 1fr 1fr;background:var(--panel);border-bottom:1px solid var(--yt-border)}
+.ct-head-cell{padding:1.5rem 2rem;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.ct-head-cell.hl{color:var(--yt)}
+.ct-row{display:grid;grid-template-columns:2fr 1fr 1fr;border-bottom:1px solid rgba(255,0,0,.07);transition:background .3s}
+.ct-row:last-child{border-bottom:none}
+.ct-row:hover{background:var(--yt-dim)}
+.ct-cell{padding:1.2rem 2rem;font-size:.83rem;display:flex;align-items:center}
+.ct-cell.feat{color:var(--muted);font-weight:500}
+.ct-cell.yt-v{color:var(--yt);font-weight:700;font-size:.9rem}
+.ct-cell.yt-v.no{color:var(--muted);font-weight:400}
+.ct-cell.ig-v{color:var(--muted2);font-size:.8rem}
+.ct-check{color:var(--yt);font-size:1rem;margin-right:.5rem}
+.ct-x{color:rgba(255,255,255,.2);margin-right:.5rem}
+
+/* ── INDUSTRIES ── */
+.ind-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:4rem}
+.ind-card{background:var(--panel);border:1px solid var(--yt-border);padding:1.8rem 1.5rem;position:relative;overflow:hidden;transition:all .4s;cursor:pointer}
+.ind-card:hover{border-color:var(--yt-border-h);background:var(--card2);transform:translateY(-5px)}
+.ind-card::after{content:'';position:absolute;inset:0;background:var(--yt-grad2);opacity:0;transition:opacity .4s;z-index:0}
+.ind-card:hover::after{opacity:1}
+.ind-emoji{font-size:2rem;margin-bottom:1rem;display:block;transition:transform .3s;position:relative;z-index:1}
+.ind-card:hover .ind-emoji{transform:scale(1.1) rotate(-5deg)}
+.ind-name{font-size:.88rem;font-weight:700;margin-bottom:.4rem;transition:color .3s;position:relative;z-index:1}
+.ind-card:hover .ind-name{color:var(--yt)}
+.ind-sub{font-size:.7rem;color:var(--muted);line-height:1.6;position:relative;z-index:1}
+.ind-arrow{position:absolute;top:1.2rem;right:1.2rem;color:var(--yt);font-size:.75rem;opacity:0;transition:all .3s}
+.ind-card:hover .ind-arrow{opacity:1}
+
+/* ── PORTFOLIO ── */
+.port-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.port-item{position:relative;overflow:hidden;cursor:pointer;background:var(--card);transition:transform .4s;border:1px solid rgba(255,255,255,.04)}
+.port-item:hover{transform:scale(1.02);border-color:var(--yt-border)}
+.pi-thumb{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.pi-short{aspect-ratio:9/16}
+.pi-wide{aspect-ratio:16/9}
+.pi-sq{aspect-ratio:1/1}
+.pi-bg{position:absolute;inset:0;transition:transform .5s}
+.port-item:hover .pi-bg{transform:scale(1.08)}
+.pi-emoji{font-size:2.5rem;position:relative;z-index:1;transition:transform .4s}
+.port-item:hover .pi-emoji{transform:scale(1.15)}
+.pi-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(6,5,10,.95) 0%,rgba(6,5,10,.2) 50%,transparent 70%);opacity:0;transition:opacity .4s;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;padding:1.2rem}
+.port-item:hover .pi-overlay{opacity:1}
+.pi-o-cat{font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;color:var(--yt);margin-bottom:.3rem;font-weight:700}
+.pi-o-title{font-size:.88rem;font-weight:700;line-height:1.3;margin-bottom:.2rem}
+.pi-o-views{font-size:.6rem;color:var(--muted);font-family:'Syne Mono',monospace}
+/* YT badge overlay */
+.yt-reel-badge{position:absolute;top:.7rem;left:.7rem;background:var(--yt);color:#fff;font-size:.48rem;letter-spacing:.1em;text-transform:uppercase;padding:.25rem .6rem;font-weight:800;z-index:3;display:flex;align-items:center;gap:.3rem}
+.pi-meta{padding:.8rem 1rem;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,0,0,.07)}
+.pi-m-cat{font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.pi-m-pill{font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;background:var(--yt-dim);color:var(--yt);padding:.25rem .6rem;border:1px solid var(--yt-border);font-weight:700}
+/* Bg colors */
+.bg-salon{background:linear-gradient(160deg,#1a0819,#2d0f2a,#1a0819)}
+.bg-food{background:linear-gradient(160deg,#1a0900,#2d1500,#1a0900)}
+.bg-real{background:linear-gradient(160deg,#00101a,#001d2e,#00101a)}
+.bg-jewel{background:linear-gradient(160deg,#0f0d00,#1d1a00,#0f0d00)}
+.bg-fit{background:linear-gradient(160deg,#021200,#052200,#021200)}
+.bg-tech{background:linear-gradient(160deg,#000a18,#001024,#000a18)}
+.bg-decor{background:linear-gradient(160deg,#120900,#201300,#120900)}
+.bg-edu{background:linear-gradient(160deg,#001018,#001c28,#001018)}
+
+/* ── PROCESS ── */
+.proc-list{display:flex;flex-direction:column;gap:0;margin-top:4rem}
+.proc-row{display:grid;grid-template-columns:80px 1fr;gap:3rem;align-items:start;padding:3rem 0;border-top:1px solid var(--yt-border);position:relative;overflow:hidden;transition:all .4s}
+.proc-row:last-child{border-bottom:1px solid var(--yt-border)}
+.proc-row::before{content:'';position:absolute;left:0;bottom:0;height:2px;background:var(--yt);width:0;transition:width .6s}
+.proc-row:hover::before{width:100%}
+.proc-row:hover{padding-left:1rem}
+.proc-num{font-family:'Cormorant Garamond',serif;font-size:3.5rem;font-weight:700;color:rgba(255,0,0,.15);line-height:1;transition:color .4s;text-align:center;padding-top:.3rem}
+.proc-row:hover .proc-num{color:rgba(255,0,0,.35)}
+.proc-body{}
+.proc-head{display:flex;align-items:center;gap:1.2rem;margin-bottom:.8rem}
+.proc-icon{font-size:1.5rem}
+.proc-title{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;transition:color .3s}
+.proc-row:hover .proc-title{color:var(--yt)}
+.proc-desc{font-size:.86rem;color:var(--muted);line-height:1.85;max-width:600px;margin-bottom:1.2rem}
+.proc-tags{display:flex;gap:.6rem;flex-wrap:wrap}
+.proc-tag{font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--yt-border);color:var(--muted);padding:.3rem .8rem;font-weight:600;transition:all .3s}
+.proc-row:hover .proc-tag{border-color:rgba(255,0,0,.3);color:var(--muted2)}
+
+/* ── RESULTS ── */
+.results-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--yt-border);margin-top:4rem}
+.res-card{background:var(--panel);padding:2.5rem 2rem;text-align:center;transition:all .4s}
+.res-card:hover{background:var(--card2)}
+.res-icon{font-size:2rem;margin-bottom:1rem;display:block}
+.res-val{font-family:'Cormorant Garamond',serif;font-size:3.2rem;font-weight:700;line-height:1;color:var(--yt);margin-bottom:.5rem}
+.res-title{font-size:.78rem;font-weight:700;margin-bottom:.4rem}
+.res-desc{font-size:.72rem;color:var(--muted);line-height:1.6}
+
+/* ── TESTIMONIALS ── */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:4rem}
+.tc{background:var(--panel);border:1px solid var(--yt-border);padding:2.5rem;position:relative;transition:all .4s}
+.tc:hover{border-color:rgba(255,0,0,.4);transform:translateY(-5px)}
+.tc-q{font-family:'Cormorant Garamond',serif;font-size:4rem;color:rgba(255,0,0,.1);position:absolute;top:.8rem;right:1.5rem;font-weight:700;font-style:italic;line-height:1}
+.tc-stars{display:flex;gap:.25rem;margin-bottom:1.2rem}
+.tc-stars span{font-size:.7rem;color:var(--yt)}
+.tc-text{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-style:italic;color:var(--text);line-height:1.85;margin-bottom:2rem}
+.tc-author{display:flex;align-items:center;gap:.9rem}
+.tc-ava{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;border:1px solid var(--yt-border);flex:0 0 44px}
+.tc-name{font-size:.85rem;font-weight:700}
+.tc-biz{font-size:.62rem;color:var(--yt);margin-top:.15rem;font-weight:700;letter-spacing:.05em}
+.tc-result{margin-top:1.5rem;padding:1rem 1.2rem;background:var(--yt-dim);border:1px solid rgba(255,0,0,.15);display:flex;align-items:center;gap:.75rem}
+.tc-r-icon{font-size:1.1rem}
+.tc-r-text{font-size:.72rem;color:var(--text);line-height:1.4}
+.tc-r-text b{color:var(--yt)}
+
+/* ── PRICING ── */
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:4rem}
+.pr-card{background:var(--panel);border:1px solid var(--yt-border);padding:2.8rem 2.5rem;position:relative;overflow:hidden;transition:all .4s}
+.pr-card:hover{transform:translateY(-6px);border-color:rgba(255,0,0,.4)}
+.pr-card.feat{border-color:rgba(255,0,0,.5);background:var(--card2)}
+.pr-card::before{content:'';position:absolute;inset:0;background:var(--yt-grad2);opacity:0;transition:opacity .4s}
+.pr-card.feat::before,.pr-card:hover::before{opacity:1}
+.pr-pop{position:absolute;top:1.5rem;right:1.5rem;font-size:.55rem;letter-spacing:.15em;text-transform:uppercase;font-weight:800;padding:.3rem .8rem;background:var(--yt);color:#fff}
+.pr-name{font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--yt);font-weight:700;margin-bottom:1rem}
+.pr-price{margin-bottom:.5rem}
+.pr-cur{font-size:1.5rem;font-weight:700;color:var(--text);vertical-align:top;line-height:2}
+.pr-amt{font-family:'Cormorant Garamond',serif;font-size:4rem;font-weight:700;color:var(--white);line-height:1}
+.pr-per{font-size:.75rem;color:var(--muted)}
+.pr-desc{font-size:.8rem;color:var(--muted);line-height:1.7;padding-bottom:2rem;border-bottom:1px solid var(--yt-border);margin-bottom:2rem;position:relative;z-index:1}
+.pr-features{list-style:none;display:flex;flex-direction:column;gap:.85rem;margin-bottom:2.5rem;position:relative;z-index:1}
+.pr-features li{display:flex;align-items:center;gap:.8rem;font-size:.8rem;color:var(--text)}
+.pr-features li.check::before{content:'✓';color:var(--yt);font-weight:800;font-size:.8rem;flex:0 0 auto}
+.pr-features li.dim{color:var(--muted)}
+.pr-features li.dim::before{content:'—';color:var(--muted);font-weight:400;flex:0 0 auto}
+.pr-cta{display:block;padding:1rem;text-align:center;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:800;text-decoration:none;transition:all .3s;font-family:'Syne',sans-serif;border:1px solid var(--yt-border);color:var(--text);position:relative;z-index:1}
+.pr-card.feat .pr-cta,.pr-cta:hover{background:var(--yt);color:#fff;border-color:transparent}
+
+/* ── FAQ ── */
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:4rem}
+.faq-item{background:var(--panel);border:1px solid var(--yt-border);overflow:hidden;transition:border-color .3s}
+.faq-item.open{border-color:rgba(255,0,0,.4)}
+.faq-q{padding:1.8rem 2rem;display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:background .3s;gap:1rem}
+.faq-item.open .faq-q{background:var(--yt-dim)}
+.faq-q-text{font-size:.9rem;font-weight:700;line-height:1.4}
+.faq-icon{width:28px;height:28px;border:1px solid var(--yt-border);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--yt);font-size:.8rem;flex:0 0 28px;transition:all .3s;font-family:'Syne Mono',monospace}
+.faq-item.open .faq-icon{background:var(--yt);color:#fff;border-color:transparent;transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.16,1,.3,1)}
+.faq-item.open .faq-a{max-height:300px}
+.faq-a-inner{padding:0 2rem 1.8rem;font-size:.84rem;color:var(--muted);line-height:1.85}
+
+/* ── CTA ── */
+.cta-band{padding:10rem 5rem;text-align:center;position:relative;overflow:hidden;background:linear-gradient(135deg,#08060F 0%,#0D0B18 50%,#08060F 100%)}
+.cta-glow{position:absolute;width:800px;height:800px;border-radius:50%;background:radial-gradient(circle,rgba(255,0,0,.08) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.cta-ring{position:absolute;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.cta-band h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,5vw,5.5rem);font-weight:700;line-height:1;margin-bottom:1.5rem;position:relative;z-index:1;font-style:italic}
+.cta-band h2 i{font-style:normal;color:var(--yt)}
+.cta-band p{color:var(--muted);font-size:.95rem;margin-bottom:3rem;position:relative;z-index:1;max-width:440px;margin-left:auto;margin-right:auto}
+.cta-band-btns{display:flex;justify-content:center;gap:1.5rem;position:relative;z-index:1;flex-wrap:wrap}
+.cta-outline{padding:1.1rem 2.5rem;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:800;text-decoration:none;border:1px solid var(--yt-border-h);color:var(--yt);transition:all .3s;font-family:'Syne',sans-serif}
+.cta-outline:hover{background:var(--yt-dim)}
+
+/* ── FOOTER ── */
+footer{background:var(--deep);border-top:1px solid var(--yt-border);padding:4rem 5rem 2.5rem}
+.ft{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:4rem;padding-bottom:3rem;border-bottom:1px solid var(--yt-border)}
+.ft-logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;letter-spacing:.25em;color:var(--white);margin-bottom:1rem}
+.ft-logo b{font-weight:700;color:var(--yt)}
+.ft-brand p{font-size:.8rem;color:var(--muted);line-height:1.8;max-width:240px;margin-bottom:1.2rem}
+.ft-pill{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem .8rem;border:1px solid var(--yt-border);font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;color:var(--yt);font-weight:700}
+.ft-col h5{font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;color:var(--yt);font-weight:700;margin-bottom:1.5rem}
+.ft-col ul{list-style:none;display:flex;flex-direction:column;gap:.8rem}
+.ft-col ul a{font-size:.8rem;color:var(--muted);text-decoration:none;transition:color .3s;display:flex;align-items:center;gap:.5rem}
+.ft-col ul a::before{content:'';width:10px;height:1px;background:rgba(255,0,0,.3);flex:0 0 auto;transition:all .3s}
+.ft-col ul a:hover{color:var(--text)}
+.ft-col ul a:hover::before{width:16px;background:var(--yt)}
+.ft-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:2rem;flex-wrap:wrap;gap:1rem}
+.ft-bottom p,.ft-bottom span{font-size:.7rem;color:var(--muted)}
+.ft-back{display:flex;align-items:center;gap:.5rem;font-size:.7rem;color:var(--muted);text-decoration:none;transition:color .3s}
+.ft-back:hover{color:var(--yt)}
+
+/* ── REVEAL ── */
+.r{opacity:0;transform:translateY(45px);transition:all .9s cubic-bezier(.16,1,.3,1)}
+.r.on{opacity:1;transform:translateY(0)}
+.rl{opacity:0;transform:translateX(-50px);transition:all .9s cubic-bezier(.16,1,.3,1)}
+.rl.on{opacity:1;transform:translateX(0)}
+.rr{opacity:0;transform:translateX(50px);transition:all .9s cubic-bezier(.16,1,.3,1)}
+.rr.on{opacity:1;transform:translateX(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── RESPONSIVE ── */
+/* HAMBURGER */
+.nav-mob{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:.5rem;z-index:900}
+.nav-mob span{width:22px;height:2px;background:var(--text);transition:all .3s;display:block}
+.nav-mob.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-mob.open span:nth-child(2){opacity:0}
+.nav-mob.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mob-menu{display:none;position:fixed;inset:0;background:rgba(4,8,10,.97);z-index:850;flex-direction:column;align-items:center;justify-content:center;gap:2rem;backdrop-filter:blur(20px)}
+.mob-menu.open{display:flex}
+.mob-menu a{font-size:1.4rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);text-decoration:none;font-weight:600;transition:color .3s}
+.mob-menu a:hover,.mob-menu a:focus{color:var(--text)}
+.mob-menu .mob-cta{margin-top:1rem;padding:1rem 2.5rem}
+
+@media(max-width:1100px){
+  nav{padding:1.3rem 3rem}nav.stuck{padding:.9rem 3rem}
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .hero-left{padding:8rem 3rem 3rem}
+  .hero-right{display:none}
+  .sp,.compare{padding:7rem 3rem}
+  footer{padding:3rem 3rem 2rem}
+  .what-grid{grid-template-columns:repeat(2,1fr)}
+  .ind-grid{grid-template-columns:repeat(3,1fr)}
+  .port-grid{grid-template-columns:repeat(2,1fr)}
+  .results-grid{grid-template-columns:repeat(2,1fr)}
+  .testi-grid{grid-template-columns:repeat(2,1fr)}
+  .pricing-grid{grid-template-columns:1fr;max-width:400px;margin:3rem auto 0}
+  .faq-grid{grid-template-columns:1fr}
+  .ft{grid-template-columns:1fr 1fr;gap:2.5rem}
+  .ct-head,.ct-row{grid-template-columns:1.5fr 1fr 1fr}
+}
+@media(max-width:768px){
+  nav,nav.stuck{padding:1rem 1.5rem}
+  .nav-links{display:none}
+  .nav-mob{display:flex}
+  .hero-left{padding:7rem 1.5rem 2.5rem}
+  .hero-ctas{flex-direction:column;align-items:flex-start;gap:1.2rem}
+  .sp,.compare{padding:4.5rem 1.5rem}
+  footer{padding:2.5rem 1.5rem 1.5rem}
+  .what-grid{grid-template-columns:1fr}
+  .ind-grid{grid-template-columns:repeat(2,1fr)}
+  .port-grid{grid-template-columns:1fr}
+  .results-grid{grid-template-columns:1fr 1fr}
+  .testi-grid{grid-template-columns:1fr}
+  .ft{grid-template-columns:1fr}
+  .ct-head,.ct-row{grid-template-columns:1.5fr 1fr}
+  .ct-head>*:last-child,.ct-row>*:last-child{display:none}
+  .pricing-grid{max-width:100%}
+}
+@media(max-width:480px){
+  .sp,.compare{padding:3.5rem 1.2rem}
+  footer{padding:2rem 1.2rem 1.2rem}
+  .hero-left{padding:6rem 1.2rem 2rem}
+  .ind-grid{grid-template-columns:1fr}
+  .results-grid{grid-template-columns:1fr}
+  .what-grid,.testi-grid,.faq-grid{grid-template-columns:1fr}
+  .ft-bot{flex-direction:column;align-items:flex-start;gap:.8rem}
+}
+</style>
+</head>
+<body>
+<div id="noise"></div>
+<div class="grid-bg"></div>
+<div class="cur" id="cur"></div>
+<div class="cur-o" id="curO"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="frameup-website.html" class="nav-logo"><b>FRAME</b>UP</a>
+  <div class="nav-links">
+    <a href="#what">What We Make</a>
+    <a href="#industries">Industries</a>
+    <a href="#portfolio">Work</a>
+    <a href="#process">Process</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <div style="display:flex;align-items:center;gap:1.2rem">
+    <a href="frameup-website.html" class="nav-back">← Back to Home</a>
+    <a href="#pricing" class="nav-cta">Start a Short</a>
+    <div class="nav-mob" id="navMob" onclick="toggleMob()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+<div class="mob-menu" id="mobMenu">
+  <a href="#what" onclick="toggleMob()">What We Make</a>
+  <a href="#portfolio" onclick="toggleMob()">Work</a>
+  <a href="#process" onclick="toggleMob()">Process</a>
+  <a href="#pricing" onclick="toggleMob()">Pricing</a>
+  <a href="#faq" onclick="toggleMob()">FAQ</a>
+  <a href="#pricing" class="mob-cta nav-cta" onclick="toggleMob()">Start a Short</a>
+</div>
+
+<!-- HERO -->
+<section class="hero s">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-left">
+    <div class="hero-platform-badge">
+      <div class="hpb-icon">▶</div>
+      <div class="hpb-text">YouTube Shorts</div>
+      <div class="hpb-sep"></div>
+      <div class="hpb-sub">Service Page</div>
+    </div>
+    <h1 class="hero-h1">
+      <span class="l1">High-Impact</span>
+      <span class="l2">YouTube<br>Shorts</span>
+      <span class="l3">Built to Convert.</span>
+    </h1>
+    <p class="hero-desc">We produce algorithm-optimised YouTube Shorts for businesses across every industry. Cinematic quality, strategic hooks, and proven formats that grow your channel and drive real sales.</p>
+    <div class="hero-ctas">
+      <a href="#pricing" class="btn-yt">Get Your Shorts <span>→</span></a>
+      <a href="#portfolio" class="btn-ghost"><span class="btn-ghost-ring">▶</span> See Our Work</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hs-val">250+</div>
+        <div class="hs-label">Shorts Created</div>
+      </div>
+      <div>
+        <div class="hs-val">40M+</div>
+        <div class="hs-label">Total Views</div>
+      </div>
+      <div>
+        <div class="hs-val">100+</div>
+        <div class="hs-label">Clients Served</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="yt-player">
+      <!-- Side cards (like YT feed) -->
+      <div class="yt-side-phones">
+        <div class="yt-side-card">
+          <div class="yt-sc-thumb bg-fit"><span class="yt-sc-emoji">🏋️</span></div>
+          <div class="yt-sc-info"><div class="yt-sc-title">IronCore Gym Tour</div><div class="yt-sc-views">3.2M views</div></div>
+        </div>
+        <div class="yt-side-card">
+          <div class="yt-sc-thumb bg-food"><span class="yt-sc-emoji">🍕</span></div>
+          <div class="yt-sc-info"><div class="yt-sc-title">Pizza Making BTS</div><div class="yt-sc-views">1.8M views</div></div>
+        </div>
+        <div class="yt-side-card">
+          <div class="yt-sc-thumb bg-tech"><span class="yt-sc-emoji">📱</span></div>
+          <div class="yt-sc-info"><div class="yt-sc-title">Phone Unboxing</div><div class="yt-sc-views">5.4M views</div></div>
+        </div>
+      </div>
+      <!-- Main phone -->
+      <div class="yt-phone">
+        <div class="yt-logo-badge">▶ YouTube Shorts</div>
+        <div class="yt-screen">
+          <div class="yt-vid bg-jewel" style="flex:1;position:relative">
+            <div class="yt-vid-grad"></div>
+            <span class="yt-emoji">💎</span>
+            <div class="yt-vid-info">
+              <div class="yt-vid-cat">Jewellery</div>
+              <div class="yt-vid-title">Aurelia Gems — Bridal Diamond Set Reveal</div>
+              <div class="yt-vid-meta">8.2M views · 2 days ago</div>
+            </div>
+            <div class="yt-prog-bar"><div class="yt-prog-fill"></div></div>
+          </div>
+          <div class="yt-controls">
+            <div class="yt-ctrl-left">
+              <div class="yt-play-btn">▶</div>
+              <div class="yt-likes"><span class="yt-thumb-icon">👍</span>82k</div>
+            </div>
+            <span class="yt-share">⟳ Share</span>
+          </div>
+        </div>
+        <!-- Badges -->
+        <div class="yt-badge b1">
+          <div class="yb-icon">📊</div>
+          <div class="yb-val">8.2M</div>
+          <div class="yb-label">Views</div>
+        </div>
+        <div class="yt-badge b2">
+          <div class="yb-icon">🔔</div>
+          <div class="yb-val">+4.2k</div>
+          <div class="yb-label">New Subs</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="tick-i">9:16 Vertical Format<span class="tick-sep"></span></span><span class="tick-i">Up to 60 Seconds<span class="tick-sep"></span></span><span class="tick-i">Shorts Feed Optimised<span class="tick-sep"></span></span><span class="tick-i">Custom Thumbnails<span class="tick-sep"></span></span><span class="tick-i">Subscriber Growth Strategy<span class="tick-sep"></span></span><span class="tick-i">Copyright-Free Audio<span class="tick-sep"></span></span><span class="tick-i">Channel Branding<span class="tick-sep"></span></span><span class="tick-i">End Screen CTAs<span class="tick-sep"></span></span><span class="tick-i">SEO-Optimised Titles<span class="tick-sep"></span></span><span class="tick-i">5-Day Turnaround<span class="tick-sep"></span></span>
+    <span class="tick-i">9:16 Vertical Format<span class="tick-sep"></span></span><span class="tick-i">Up to 60 Seconds<span class="tick-sep"></span></span><span class="tick-i">Shorts Feed Optimised<span class="tick-sep"></span></span><span class="tick-i">Custom Thumbnails<span class="tick-sep"></span></span><span class="tick-i">Subscriber Growth Strategy<span class="tick-sep"></span></span><span class="tick-i">Copyright-Free Audio<span class="tick-sep"></span></span><span class="tick-i">Channel Branding<span class="tick-sep"></span></span><span class="tick-i">End Screen CTAs<span class="tick-sep"></span></span><span class="tick-i">SEO-Optimised Titles<span class="tick-sep"></span></span><span class="tick-i">5-Day Turnaround<span class="tick-sep"></span></span>
+  </div>
+</div>
+
+<!-- WHAT WE MAKE -->
+<section class="s sp" id="what">
+  <div class="r">
+    <div class="sl"><div class="sl-line"></div><div class="sl-tag">What We Create</div></div>
+    <h2 class="sh2">Every Format of <em>YouTube Short</em><br>Your Brand Needs</h2>
+  </div>
+  <div class="what-grid">
+    <div class="ww-card r"><div class="ww-num">01</div><span class="ww-icon">🎬</span><div class="ww-title">Product Demo Shorts</div><div class="ww-desc">Feature reveals, unboxings, and how-it-works Shorts that send traffic straight to your website, product page, or store.</div><div class="ww-tag">30–60 sec</div><div class="ww-bar"></div></div>
+    <div class="ww-card r d1"><div class="ww-num">02</div><span class="ww-icon">📚</span><div class="ww-title">Educational & Tips Shorts</div><div class="ww-desc">Value-first "quick tip" Shorts that build authority, grow subscribers, and keep your channel in YouTube's recommendation feed.</div><div class="ww-tag">30–60 sec</div><div class="ww-bar"></div></div>
+    <div class="ww-card r d2"><div class="ww-num">03</div><span class="ww-icon">🎯</span><div class="ww-title">Testimonial & Case Study Shorts</div><div class="ww-desc">Client success stories, reviews, and proof-of-results Shorts that convert sceptical viewers into paying customers.</div><div class="ww-tag">30–60 sec</div><div class="ww-bar"></div></div>
+    <div class="ww-card r"><div class="ww-num">04</div><span class="ww-icon">🏠</span><div class="ww-title">Property & Location Tours</div><div class="ww-desc">Cinematic walkthroughs of properties, venues, gyms, restaurants — designed to pre-sell the experience before the visit.</div><div class="ww-tag">45–60 sec</div><div class="ww-bar"></div></div>
+    <div class="ww-card r d1"><div class="ww-num">05</div><span class="ww-icon">✨</span><div class="ww-title">Transformation Shorts</div><div class="ww-desc">Before/after reveals for renovation, fitness, beauty, and more — consistently the highest-performing Short format on YouTube.</div><div class="ww-tag">15–30 sec</div><div class="ww-bar"></div></div>
+    <div class="ww-card r d2"><div class="ww-num">06</div><span class="ww-icon">🎙️</span><div class="ww-title">Talking Head Authority Shorts</div><div class="ww-desc">On-camera expert content with professional scripting, lighting, and dynamic editing that positions you as the go-to authority.</div><div class="ww-tag">45–60 sec</div><div class="ww-bar"></div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- COMPARE TABLE -->
+<section class="compare s" id="compare">
+  <div class="r">
+    <div class="sl"><div class="sl-line"></div><div class="sl-tag">YouTube Shorts vs Instagram Reels</div></div>
+    <h2 class="sh2">Why Your Business Needs <em>Both Platforms</em></h2>
+    <p style="color:var(--muted);max-width:480px;margin:.8rem 0 0;font-size:.88rem;line-height:1.85">Each platform serves a different purpose in your growth strategy. YouTube Shorts builds long-term audience and SEO; Instagram Reels drives immediate engagement and sales.</p>
+  </div>
+  <div class="compare-table r">
+    <div class="ct-head">
+      <div class="ct-head-cell">Feature</div>
+      <div class="ct-head-cell hl">YouTube Shorts ▶</div>
+      <div class="ct-head-cell">Instagram Reels 📷</div>
+    </div>
+    <div class="ct-row"><div class="ct-cell feat">Content Lifetime</div><div class="ct-cell yt-v"><span class="ct-check">✓</span> Evergreen (years)</div><div class="ct-cell ig-v">24–72 hrs peak</div></div>
+    <div class="ct-row"><div class="ct-cell feat">SEO & Search Discovery</div><div class="ct-cell yt-v"><span class="ct-check">✓</span> Strong (Google index)</div><div class="ct-cell ig-v">Limited</div></div>
+    <div class="ct-row"><div class="ct-cell feat">Subscriber Growth</div><div class="ct-cell yt-v"><span class="ct-check">✓</span> Direct channel subs</div><div class="ct-cell ig-v">Followers (harder)</div></div>
+    <div class="ct-row"><div class="ct-cell feat">Immediate Viral Potential</div><div class="ct-cell yt-v"><span class="ct-check">✓</span> Shorts Feed + Home</div><div class="ct-cell ig-v">Explore Page very fast</div></div>
+    <div class="ct-row"><div class="ct-cell feat">Best Audience Age</div><div class="ct-cell yt-v">18–45 (diverse)</div><div class="ct-cell ig-v">18–35 (younger)</div></div>
+    <div class="ct-row"><div class="ct-cell feat">Link in Description</div><div class="ct-cell yt-v"><span class="ct-check">✓</span> Clickable links</div><div class="ct-cell ig-v">Bio link only</div></div>
+    <div class="ct-row"><div class="ct-cell feat">Community Building</div><div class="ct-cell yt-v"><span class="ct-check">✓</span> Comments + Loyalty</div><div class="ct-cell ig-v">DMs, saves, shares</div></div>
+    <div class="ct-row"><div class="ct-cell feat">E-commerce Integration</div><div class="ct-cell yt-v yt-v">Growing</div><div class="ct-cell ig-v"><span class="ct-check" style="color:var(--muted2)">✓</span> Shop tags strong</div></div>
+  </div>
+  <p class="r" style="color:var(--muted);font-size:.8rem;margin-top:2rem;text-align:center">We recommend running both simultaneously. Ask about our <a href="frameup-website.html#pricing" style="color:var(--yt);text-decoration:none;font-weight:700">combo Growth Package →</a></p>
+</section>
+
+<!-- INDUSTRIES -->
+<section class="s sp" id="industries" style="background:var(--ink)">
+  <div class="r">
+    <div class="sl"><div class="sl-line"></div><div class="sl-tag">Industries We Serve</div></div>
+    <h2 class="sh2">Shorts That <em>Perform</em><br>In Every Industry</h2>
+  </div>
+  <div class="ind-grid r">
+    <div class="ind-card"><span class="ind-emoji">📱</span><div class="ind-name">Electronics & Gadgets</div><div class="ind-sub">Unboxings, demos, comparisons — massive on YouTube Shorts</div><div class="ind-arrow">↗</div></div>
+    <div class="ind-card d1"><span class="ind-emoji">🏠</span><div class="ind-name">Real Estate</div><div class="ind-sub">Property tours, area guides, investment tips — evergreen content</div><div class="ind-arrow">↗</div></div>
+    <div class="ind-card d2"><span class="ind-emoji">🍽️</span><div class="ind-name">Restaurant & Café</div><div class="ind-sub">Food making BTS, chef specials, new menu reveals</div><div class="ind-arrow">↗</div></div>
+    <div class="ind-card d3"><span class="ind-emoji">🏋️</span><div class="ind-name">Fitness & Sports</div><div class="ind-sub">Workout tips, transformation stories, gym facility tours</div><div class="ind-arrow">↗</div></div>
+    <div class="ind-card"><span class="ind-emoji">💎</span><div class="ind-name">Jewellery</div><div class="ind-sub">Collection reveals, jewellery making, styling guides</div><div class="ind-arrow">↗</div></div>
+    <div class="ind-card d1"><span class="ind-emoji">🎓</span><div class="ind-name">Education & Coaching</div><div class="ind-sub">Quick tips, course teasers, student results — extremely high reach</div><div class="ind-arrow">↗</div></div>
+    <div class="ind-card d2"><span class="ind-emoji">🛋️</span><div class="ind-name">Home Décor & Furniture</div><div class="ind-sub">Room transformations, styling tips, product launches</div><div class="ind-arrow">↗</div></div>
+    <div class="ind-card d3"><span class="ind-emoji">💊</span><div class="ind-name">Health & Wellness</div><div class="ind-sub">Health tips, clinic showcases, credibility-building content</div><div class="ind-arrow">↗</div></div>
+    <div class="ind-card"><span class="ind-emoji">💇</span><div class="ind-name">Salon & Beauty</div><div class="ind-sub">Tutorial shorts, before/afters, product reviews</div><div class="ind-arrow">↗</div></div>
+    <div class="ind-card d1"><span class="ind-emoji">🏨</span><div class="ind-name">Hotels & Travel</div><div class="ind-sub">Destination Shorts have huge evergreen discovery potential</div><div class="ind-arrow">↗</div></div>
+    <div class="ind-card d2"><span class="ind-emoji">👗</span><div class="ind-name">Fashion & Apparel</div><div class="ind-sub">Lookbook shorts, collection drops, styling content</div><div class="ind-arrow">↗</div></div>
+    <div class="ind-card d3"><span class="ind-emoji">🛍️</span><div class="ind-name">Retail & E-Commerce</div><div class="ind-sub">Product reviews, haul content, unboxings — proven converters</div><div class="ind-arrow">↗</div></div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="s sp" id="portfolio" style="background:var(--deep)">
+  <div class="r" style="margin-bottom:1rem">
+    <div class="sl"><div class="sl-line"></div><div class="sl-tag">Portfolio</div></div>
+    <h2 class="sh2">Featured <em>YouTube Shorts</em></h2>
+  </div>
+  <div style="display:flex;gap:.7rem;margin-bottom:3rem;flex-wrap:wrap" class="r">
+    <button class="pf-btn on" style="font-size:.62rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;padding:.55rem 1.3rem;background:var(--yt);border:1px solid var(--yt);color:#fff;cursor:pointer;font-family:'Syne',sans-serif" onclick="pFilter('all',this)">All Shorts</button>
+    <button class="pf-btn" style="font-size:.62rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;padding:.55rem 1.3rem;background:transparent;border:1px solid var(--yt-border);color:var(--muted);cursor:pointer;font-family:'Syne',sans-serif;transition:all .3s" onclick="pFilter('tech',this)">Tech</button>
+    <button class="pf-btn" style="font-size:.62rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;padding:.55rem 1.3rem;background:transparent;border:1px solid var(--yt-border);color:var(--muted);cursor:pointer;font-family:'Syne',sans-serif;transition:all .3s" onclick="pFilter('food',this)">Restaurant</button>
+    <button class="pf-btn" style="font-size:.62rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;padding:.55rem 1.3rem;background:transparent;border:1px solid var(--yt-border);color:var(--muted);cursor:pointer;font-family:'Syne',sans-serif;transition:all .3s" onclick="pFilter('fit',this)">Fitness</button>
+    <button class="pf-btn" style="font-size:.62rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;padding:.55rem 1.3rem;background:transparent;border:1px solid var(--yt-border);color:var(--muted);cursor:pointer;font-family:'Syne',sans-serif;transition:all .3s" onclick="pFilter('jewel',this)">Jewellery</button>
+    <button class="pf-btn" style="font-size:.62rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;padding:.55rem 1.3rem;background:transparent;border:1px solid var(--yt-border);color:var(--muted);cursor:pointer;font-family:'Syne',sans-serif;transition:all .3s" onclick="pFilter('edu',this)">Education</button>
+    <button class="pf-btn" style="font-size:.62rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;padding:.55rem 1.3rem;background:transparent;border:1px solid var(--yt-border);color:var(--muted);cursor:pointer;font-family:'Syne',sans-serif;transition:all .3s" onclick="pFilter('real',this)">Real Estate</button>
+  </div>
+  <div class="port-grid r" id="portGrid">
+    <div class="port-item" data-t="tech"><div class="pi-thumb pi-short"><div class="pi-bg bg-tech" style="position:absolute;inset:0"></div><span class="pi-emoji">🎧</span><div class="yt-reel-badge">▶ Short</div><div class="pi-overlay"><div class="pi-o-cat">Electronics</div><div class="pi-o-title">TechWave — Pro Headphones Review</div><div class="pi-o-views">6.8M views · 55k likes</div></div></div><div class="pi-meta"><span class="pi-m-cat">Tech</span><span class="pi-m-pill">Short</span></div></div>
+    <div class="port-item" data-t="jewel"><div class="pi-thumb pi-sq"><div class="pi-bg bg-jewel" style="position:absolute;inset:0"></div><span class="pi-emoji">💍</span><div class="yt-reel-badge">▶ Short</div><div class="pi-overlay"><div class="pi-o-cat">Jewellery</div><div class="pi-o-title">Aurelia — Diamond Set Reveal</div><div class="pi-o-views">8.2M views · 82k likes</div></div></div><div class="pi-meta"><span class="pi-m-cat">Jewellery</span><span class="pi-m-pill">Short</span></div></div>
+    <div class="port-item" data-t="fit"><div class="pi-thumb pi-short"><div class="pi-bg bg-fit" style="position:absolute;inset:0"></div><span class="pi-emoji">🏆</span><div class="yt-reel-badge">▶ Short</div><div class="pi-overlay"><div class="pi-o-cat">Fitness</div><div class="pi-o-title">IronCore — 90-Day Transformation</div><div class="pi-o-views">11.2M views · 96k likes</div></div></div><div class="pi-meta"><span class="pi-m-cat">Fitness</span><span class="pi-m-pill">Short</span></div></div>
+    <div class="port-item" data-t="real"><div class="pi-thumb pi-sq"><div class="pi-bg bg-real" style="position:absolute;inset:0"></div><span class="pi-emoji">🏙️</span><div class="yt-reel-badge">▶ Short</div><div class="pi-overlay"><div class="pi-o-cat">Real Estate</div><div class="pi-o-title">Apex Estates — Sea View Penthouse</div><div class="pi-o-views">4.5M views · 28k likes</div></div></div><div class="pi-meta"><span class="pi-m-cat">Real Estate</span><span class="pi-m-pill">Short</span></div></div>
+    <div class="port-item" data-t="food"><div class="pi-thumb pi-short"><div class="pi-bg bg-food" style="position:absolute;inset:0"></div><span class="pi-emoji">🍕</span><div class="yt-reel-badge">▶ Short</div><div class="pi-overlay"><div class="pi-o-cat">Restaurant</div><div class="pi-o-title">Brew Lab — Wood-Fired Pizza Making</div><div class="pi-o-views">3.4M views · 29k likes</div></div></div><div class="pi-meta"><span class="pi-m-cat">Restaurant</span><span class="pi-m-pill">Short</span></div></div>
+    <div class="port-item" data-t="edu"><div class="pi-thumb pi-sq"><div class="pi-bg bg-edu" style="position:absolute;inset:0"></div><span class="pi-emoji">🎓</span><div class="yt-reel-badge">▶ Short</div><div class="pi-overlay"><div class="pi-o-cat">Education</div><div class="pi-o-title">MindPath — 3 Study Tips in 60 Seconds</div><div class="pi-o-views">7.1M views · 62k likes</div></div></div><div class="pi-meta"><span class="pi-m-cat">Education</span><span class="pi-m-pill">Short</span></div></div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="s sp" id="process">
+  <div class="r" style="text-align:center">
+    <div class="sl" style="justify-content:center"><div class="sl-line"></div><div class="sl-tag">Our Process</div><div class="sl-line"></div></div>
+    <h2 class="sh2">From Brief to <em>Published Short</em></h2>
+    <p style="color:var(--muted);max-width:440px;margin:.8rem auto 0;font-size:.88rem;line-height:1.85">We handle everything. You get a YouTube-optimised Short in your inbox in 5–7 days.</p>
+  </div>
+  <div class="proc-list r">
+    <div class="proc-row">
+      <div class="proc-num">01</div>
+      <div class="proc-body">
+        <div class="proc-head"><span class="proc-icon">🔍</span><div class="proc-title">Channel & Competitor Audit</div></div>
+        <div class="proc-desc">We analyse your YouTube channel, competitors, and the top-performing Shorts in your industry. We identify content gaps and opportunities that will drive the most growth for your specific audience.</div>
+        <div class="proc-tags"><span class="proc-tag">Channel analysis</span><span class="proc-tag">Keyword research</span><span class="proc-tag">Competitor benchmarking</span><span class="proc-tag">Audience profiling</span></div>
+      </div>
+    </div>
+    <div class="proc-row">
+      <div class="proc-num">02</div>
+      <div class="proc-body">
+        <div class="proc-head"><span class="proc-icon">✍️</span><div class="proc-title">Script, Hook & SEO Strategy</div></div>
+        <div class="proc-desc">Our writers craft a high-retention script with a powerful 2-second hook. We also develop your title, description, and tag strategy so your Short gets discovered not just in the Shorts feed, but in YouTube search too.</div>
+        <div class="proc-tags"><span class="proc-tag">Hook writing</span><span class="proc-tag">Script + storyboard</span><span class="proc-tag">SEO title & description</span><span class="proc-tag">Hashtag strategy</span></div>
+      </div>
+    </div>
+    <div class="proc-row">
+      <div class="proc-num">03</div>
+      <div class="proc-body">
+        <div class="proc-head"><span class="proc-icon">🎬</span><div class="proc-title">Professional Filming & Editing</div></div>
+        <div class="proc-desc">Cinematic 4K production with professional color grading, licensed music from YouTube's audio library, on-screen text, captions, and motion graphics. Every cut is precision-timed for maximum retention.</div>
+        <div class="proc-tags"><span class="proc-tag">4K production</span><span class="proc-tag">Color grading</span><span class="proc-tag">YT-licensed audio</span><span class="proc-tag">Motion graphics</span><span class="proc-tag">Captions</span></div>
+      </div>
+    </div>
+    <div class="proc-row">
+      <div class="proc-num">04</div>
+      <div class="proc-body">
+        <div class="proc-head"><span class="proc-icon">🚀</span><div class="proc-title">Delivery, Upload & Optimisation</div></div>
+        <div class="proc-desc">Final Short delivered in YouTube-optimised format with a full upload kit (title, description, tags, hashtags, best upload time). We also provide a custom thumbnail for maximum click-through rate.</div>
+        <div class="proc-tags"><span class="proc-tag">9:16 export</span><span class="proc-tag">Custom thumbnail</span><span class="proc-tag">Full upload kit</span><span class="proc-tag">Best-time analysis</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="s sp" id="results" style="background:var(--deep)">
+  <div class="r" style="text-align:center">
+    <div class="sl" style="justify-content:center"><div class="sl-line"></div><div class="sl-tag">The Numbers</div><div class="sl-line"></div></div>
+    <h2 class="sh2">Real Results from <em>YouTube Shorts</em></h2>
+  </div>
+  <div class="results-grid">
+    <div class="res-card r"><span class="res-icon">📈</span><div class="res-val">350%</div><div class="res-title">Average Subscriber Growth</div><div class="res-desc">Clients gain an average 3.5x subscriber increase within 3 months of a consistent Shorts strategy.</div></div>
+    <div class="res-card r d1"><span class="res-icon">👁️</span><div class="res-val">40M+</div><div class="res-title">Views Generated</div><div class="res-desc">Total combined views on YouTube Shorts we've produced for clients across all industries.</div></div>
+    <div class="res-card r d2"><span class="res-icon">🔎</span><div class="res-val">2yr+</div><div class="res-title">Average Content Lifespan</div><div class="res-desc">Unlike Instagram Reels, YouTube Shorts continue getting discovered through search for years after upload.</div></div>
+    <div class="res-card r d3"><span class="res-icon">💰</span><div class="res-val">6x</div><div class="res-title">Average Revenue ROI</div><div class="res-desc">Clients report an average 6x return on investment from YouTube Shorts within the first 6 months.</div></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="s sp" id="testimonials">
+  <div class="r" style="text-align:center">
+    <div class="sl" style="justify-content:center"><div class="sl-line"></div><div class="sl-tag">Client Stories</div><div class="sl-line"></div></div>
+    <h2 class="sh2">Brands That <em>Grew on YouTube</em></h2>
+  </div>
+  <div class="testi-grid">
+    <div class="tc r"><div class="tc-q">"</div><div class="tc-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div><p class="tc-text">Our YouTube channel had 200 subscribers before FrameUp. Within 4 months of weekly Shorts, we're at 18,000 subscribers and our product pages are getting traffic from YouTube search every single day.</p><div class="tc-author"><div class="tc-ava" style="background:linear-gradient(135deg,#000a18,#001024)">📱</div><div><div class="tc-name">Vikram Singh</div><div class="tc-biz">TechWave Electronics, Delhi</div></div></div><div class="tc-result"><span class="tc-r-icon">📊</span><span class="tc-r-text">200 to <b>18,000 subscribers</b> in 4 months · Ongoing organic search traffic</span></div></div>
+    <div class="tc r d1"><div class="tc-q">"</div><div class="tc-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div><p class="tc-text">The real estate Shorts we started with FrameUp are still driving enquiries 14 months later. Properties I showcased a year ago are still getting watched and generating leads. The long-term ROI is extraordinary.</p><div class="tc-author"><div class="tc-ava" style="background:linear-gradient(135deg,#00101a,#001d2e)">🏡</div><div><div class="tc-name">Arjun Kapoor</div><div class="tc-biz">Apex Property Group, Bangalore</div></div></div><div class="tc-result"><span class="tc-r-icon">🏠</span><span class="tc-r-text">Shorts from <b>14 months ago still generating leads</b> — true evergreen content</span></div></div>
+    <div class="tc r d2"><div class="tc-q">"</div><div class="tc-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div><p class="tc-text">We run FrameUp's Growth package for both YouTube Shorts and Instagram Reels. The combo has been unreal — we're getting discovered by completely different audiences on each platform. Best marketing spend we've ever made.</p><div class="tc-author"><div class="tc-ava" style="background:linear-gradient(135deg,#021200,#052200)">💪</div><div><div class="tc-name">Siddharth Nair</div><div class="tc-biz">IronCore Fitness, Chennai</div></div></div><div class="tc-result"><span class="tc-r-icon">⚡</span><span class="tc-r-text">Running both YouTube + Instagram — <b>membership enquiries tripled</b> in 60 days</span></div></div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="s sp" id="pricing" style="background:var(--deep)">
+  <div class="r" style="text-align:center">
+    <div class="sl" style="justify-content:center"><div class="sl-line"></div><div class="sl-tag">YouTube Shorts Pricing</div><div class="sl-line"></div></div>
+    <h2 class="sh2"><em>Transparent Pricing,</em> Real Results</h2>
+    <p style="color:var(--muted);max-width:400px;margin:.8rem auto 0;font-size:.88rem;line-height:1.8">No contracts, no hidden fees. Cancel anytime.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="pr-card r">
+      <div class="pr-name">Starter</div>
+      <div class="pr-price"><span class="pr-cur">₹</span><span class="pr-amt">11,999</span></div>
+      <div class="pr-per">/month</div>
+      <div class="pr-desc">4 YouTube Shorts per month. Perfect for businesses new to YouTube.</div>
+      <ul class="pr-features">
+        <li class="check">4 YouTube Shorts/month</li>
+        <li class="check">Script + Storyboard</li>
+        <li class="check">YT-licensed audio</li>
+        <li class="check">Captions & on-screen text</li>
+        <li class="check">Custom thumbnail</li>
+        <li class="check">Full upload kit</li>
+        <li class="check">7-day turnaround</li>
+        <li class="dim">Dedicated creative director</li>
+        <li class="dim">SEO strategy</li>
+        <li class="dim">Analytics report</li>
+      </ul>
+      <a href="#contact" class="pr-cta">Get Started →</a>
+    </div>
+    <div class="pr-card feat r d1">
+      <div class="pr-pop">Most Popular</div>
+      <div class="pr-name">Growth</div>
+      <div class="pr-price"><span class="pr-cur">₹</span><span class="pr-amt">22,999</span></div>
+      <div class="pr-per">/month</div>
+      <div class="pr-desc">12 YouTube Shorts per month. For brands serious about growing their channel.</div>
+      <ul class="pr-features">
+        <li class="check">12 YouTube Shorts/month</li>
+        <li class="check">Script + Motion graphics</li>
+        <li class="check">Premium licensed audio</li>
+        <li class="check">Captions, text & branding</li>
+        <li class="check">Custom thumbnails (all)</li>
+        <li class="check">Full upload kit + SEO</li>
+        <li class="check">5-day turnaround</li>
+        <li class="check">Dedicated creative director</li>
+        <li class="check">Monthly analytics report</li>
+        <li class="dim">Weekly strategy calls</li>
+      </ul>
+      <a href="#contact" class="pr-cta">Get Started →</a>
+    </div>
+    <div class="pr-card r d2">
+      <div class="pr-name">Elite</div>
+      <div class="pr-price"><span class="pr-cur">₹</span><span class="pr-amt">44,999</span></div>
+      <div class="pr-per">/month</div>
+      <div class="pr-desc">25 YouTube Shorts per month. Full-scale YouTube domination strategy.</div>
+      <ul class="pr-features">
+        <li class="check">25 YouTube Shorts/month</li>
+        <li class="check">Full production + channel strategy</li>
+        <li class="check">Custom motion graphics & brand kit</li>
+        <li class="check">All formats + community posts</li>
+        <li class="check">Custom thumbnails (all)</li>
+        <li class="check">Full SEO & upload strategy</li>
+        <li class="check">3-day turnaround</li>
+        <li class="check">Senior creative director</li>
+        <li class="check">Weekly analytics & strategy calls</li>
+        <li class="check">Priority 24/7 support</li>
+      </ul>
+      <a href="#contact" class="pr-cta">Get Started →</a>
+    </div>
+  </div>
+  <div class="r" style="text-align:center;margin-top:2rem">
+    <p style="color:var(--muted);font-size:.78rem">Want both YouTube Shorts + Instagram Reels? <a href="frameup-website.html#pricing" style="color:var(--yt);text-decoration:none;font-weight:700">See our combo packages (save up to 30%) →</a></p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq s sp" id="faq">
+  <div class="r" style="text-align:center">
+    <div class="sl" style="justify-content:center"><div class="sl-line"></div><div class="sl-tag">FAQ</div><div class="sl-line"></div></div>
+    <h2 class="sh2">YouTube Shorts <em>Questions Answered</em></h2>
+  </div>
+  <div class="faq-grid r">
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">What's the difference between YouTube Shorts and regular YouTube videos?</span><span class="faq-icon">+</span></div><div class="faq-a"><div class="faq-a-inner">YouTube Shorts are vertical videos (9:16) up to 60 seconds that live in a dedicated Shorts feed and loop automatically — similar to TikTok. They're discovered differently from regular YouTube videos and require a different production approach optimised for mobile vertical viewing.</div></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">Does my business need a YouTube channel before starting?</span><span class="faq-icon">+</span></div><div class="faq-a"><div class="faq-a-inner">Yes, you'll need a YouTube channel, but it doesn't need any existing videos or subscribers. We can help you set up your channel with optimised branding, description, and channel art as part of your onboarding — there's no extra charge for this.</div></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">Will the music be copyright-safe for YouTube?</span><span class="faq-icon">+</span></div><div class="faq-a"><div class="faq-a-inner">Absolutely. We exclusively use music from YouTube's Audio Library, licensed royalty-free tracks, or original compositions. We never use copyrighted music that could result in Content ID claims, demonetisation, or video removal. Your Shorts will be 100% safe to monetise.</div></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">How long does it take for YouTube Shorts to get views?</span><span class="faq-icon">+</span></div><div class="faq-a"><div class="faq-a-inner">YouTube Shorts can start getting views within 24–72 hours of upload. Unlike Instagram Reels where reach peaks quickly and fades, Shorts continue to get discovered through YouTube search for months or years — especially for evergreen content like product demos, tutorials, and location tours.</div></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">Can I repurpose the same content for both YouTube Shorts and Instagram Reels?</span><span class="faq-icon">+</span></div><div class="faq-a"><div class="faq-a-inner">We don't recommend it, and we don't do it. Each platform has a different algorithm, audience behaviour, and content format requirements. What works for Instagram Reels may not perform on YouTube Shorts. We create platform-specific content optimised for each ecosystem.</div></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">Do you provide the YouTube title, description, and tags?</span><span class="faq-icon">+</span></div><div class="faq-a"><div class="faq-a-inner">Yes — every Short comes with a full upload kit including an SEO-optimised title, keyword-rich description, and a curated tag list. Growth and Elite clients also get hashtag recommendations and best upload time analysis based on your channel's audience data.</div></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">How many revisions are included?</span><span class="faq-icon">+</span></div><div class="faq-a"><div class="faq-a-inner">Starter includes 2 revision rounds. Growth and Elite packages include unlimited revisions. We iterate until you're completely satisfied — we don't consider a Short delivered until you love it.</div></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">Should I run YouTube Shorts AND Instagram Reels at the same time?</span><span class="faq-icon">+</span></div><div class="faq-a"><div class="faq-a-inner">We strongly recommend it. YouTube builds long-term SEO and subscriber base; Instagram drives immediate engagement and sales. They reach different audiences through different discovery mechanisms. Our Growth combo package covers both platforms at a significant discount.</div></div></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-band s" id="contact">
+  <div class="cta-glow"></div>
+  <div class="cta-ring" style="width:500px;height:500px;border:1px solid rgba(255,0,0,.06)"></div>
+  <div class="cta-ring" style="width:700px;height:700px;border:1px solid rgba(255,0,0,.04)"></div>
+  <div class="sl r" style="justify-content:center"><div class="sl-line"></div><div class="sl-tag">Ready to Grow on YouTube?</div><div class="sl-line"></div></div>
+  <h2 class="r">Turn Your Business Into<br>A <i>YouTube</i> Success Story.</h2>
+  <p class="r">Let's create YouTube Shorts that grow your channel, dominate the Shorts feed, and drive real business results — this month and every month.</p>
+  <div class="cta-band-btns r">
+    <a href="/cdn-cgi/l/email-protection#caa2afa6a6a58aacb8aba7afbfbae4b9bebfaea3a5" class="btn-yt">Start Your Shorts Project <span>→</span></a>
+    <a href="frameup-website.html" class="cta-outline">← Back to FrameUp</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft">
+    <div class="ft-brand">
+      <div class="ft-logo"><b>FRAME</b>UP</div>
+      <p>India's leading YouTube Shorts production studio. Strategic, cinematic short-form content that grows your channel and your business.</p>
+      <div class="ft-pill">▶ YouTube Shorts Specialists</div>
+    </div>
+    <div class="ft-col"><h5>This Service</h5><ul><li><a href="#">Product Demo Shorts</a></li><li><a href="#">Educational Shorts</a></li><li><a href="#">Testimonial Shorts</a></li><li><a href="#">Property Tour Shorts</a></li><li><a href="#">Transformation Shorts</a></li></ul></div>
+    <div class="ft-col"><h5>Also Available</h5><ul><li><a href="instagram-reels.html">Instagram Reels →</a></li><li><a href="#">TikTok Videos</a></li><li><a href="#">Combo Packages</a></li><li><a href="#">Brand Strategy</a></li></ul></div>
+    <div class="ft-col"><h5>Company</h5><ul><li><a href="frameup-website.html">← Home</a></li><li><a href="#">Portfolio</a></li><li><a href="#">About Us</a></li><li><a href="#">Contact</a></li></ul></div>
+  </div>
+  <div class="ft-bottom">
+    <p>© 2024 FrameUp Studio — YouTube Shorts Production</p>
+    <a href="frameup-website.html" class="ft-back">← Back to Main Site</a>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+/* cursor */
+let mx=0,my=0,ox=0,oy=0;
+const cur=document.getElementById('cur'),curO=document.getElementById('curO');
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.cssText=`left:${mx-4}px;top:${my-4}px`});
+setInterval(()=>{ox+=(mx-ox)*.1;oy+=(my-oy)*.1;curO.style.cssText=`left:${ox-18}px;top:${oy-18}px`},10);
+document.querySelectorAll('a,button,.port-item,.ind-card,.ww-card,.pr-card,.proc-row').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.transform='scale(2.5)';curO.style.width='50px';curO.style.height='50px';curO.style.borderColor='var(--yt)'});
+  el.addEventListener('mouseleave',()=>{cur.style.transform='scale(1)';curO.style.width='36px';curO.style.height='36px';curO.style.borderColor='rgba(255,0,0,.4)'});
+});
+/* nav */
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('stuck',scrollY>80));
+/* reveal */
+const obs=new IntersectionObserver(e=>e.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');obs.unobserve(e.target)}}),{threshold:.06,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.r,.rl,.rr').forEach(el=>obs.observe(el));
+/* portfolio filter */
+function pFilter(t,btn){
+  document.querySelectorAll('.pf-btn,[onclick^="pFilter"]').forEach(b=>{b.style.background='transparent';b.style.color='var(--muted)';b.style.borderColor='var(--yt-border)'});
+  btn.style.background='var(--yt)';btn.style.color='#fff';btn.style.borderColor='var(--yt)';
+  document.querySelectorAll('.port-item').forEach(i=>{const s=t==='all'||i.dataset.t===t;i.style.opacity=s?'1':'0.15';i.style.transform=s?'':'scale(.95)';i.style.transition='all .4s';i.style.pointerEvents=s?'':'none'});
+}
+/* FAQ */
+function toggleFaq(el){
+  const item=el.parentElement;const was=item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));
+  if(!was)item.classList.add('open');
+}
+/* smooth scroll */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const t=docum
+function toggleMob(){document.getElementById('navMob').classList.toggle('open');document.getElementById('mobMenu').classList.toggle('open');document.body.style.overflow=document.getElementById('mobMenu').classList.contains('open')?'hidden':'';}
+</script></body></html>

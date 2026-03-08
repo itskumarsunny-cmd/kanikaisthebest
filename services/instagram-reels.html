@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instagram Reels Production — FrameUp Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600;1,700&family=Syne:wght@400;500;600;700;800&family=Syne+Mono&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ink:#06050A;
+  --deep:#0A0910;
+  --panel:#0E0C16;
+  --card:#12101A;
+  --card2:#15131E;
+  /* Instagram accent — warm magenta/rose */
+  --ig:#E1306C;
+  --ig2:#F77737;
+  --ig3:#C13584;
+  --ig-glow:rgba(225,48,108,.18);
+  --ig-dim:rgba(225,48,108,.08);
+  --ig-border:rgba(225,48,108,.2);
+  --ig-border-h:rgba(225,48,108,.5);
+  /* gradient */
+  --ig-grad:linear-gradient(135deg,#833AB4 0%,#E1306C 50%,#F77737 100%);
+  --ig-grad2:linear-gradient(135deg,rgba(131,58,180,.15) 0%,rgba(225,48,108,.1) 50%,rgba(247,119,55,.08) 100%);
+  --amber:#FFB900;
+  --text:#F2EFE8;
+  --muted:#7A7490;
+  --muted2:#9E99B5;
+  --white:#FAF9F7;
+  --border:rgba(225,48,108,.12);
+}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--text);font-family:'Syne',sans-serif;overflow-x:hidden;cursor:none}
+body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at center,transparent 50%,rgba(6,5,10,.7) 100%);pointer-events:none;z-index:999}
+#noise{position:fixed;inset:0;pointer-events:none;z-index:998;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E")}
+.grid-bg{position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(rgba(225,48,108,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(225,48,108,.02) 1px,transparent 1px);background-size:80px 80px}
+.cur{width:8px;height:8px;background:var(--ig);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transition:transform .1s;mix-blend-mode:screen}
+.cur-o{width:36px;height:36px;border:1px solid rgba(225,48,108,.4);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transition:width .3s,height .3s,border-color .3s}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:800;padding:1.5rem 5rem;display:flex;align-items:center;justify-content:space-between;transition:all .5s}
+nav.stuck{padding:1rem 5rem;background:rgba(6,5,10,.96);border-bottom:1px solid var(--ig-border);backdrop-filter:blur(12px)}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;letter-spacing:.25em;color:var(--white);text-decoration:none}
+.nav-logo b{font-weight:700;background:var(--ig-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.nav-links{display:flex;gap:2.5rem}
+.nav-links a{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);text-decoration:none;font-weight:600;transition:color .3s}
+.nav-links a:hover{color:var(--text)}
+.nav-back{font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);text-decoration:none;font-weight:600;display:flex;align-items:center;gap:.5rem;transition:color .3s}
+.nav-back:hover{color:var(--ig)}
+.nav-cta{padding:.6rem 1.5rem;font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;font-weight:800;text-decoration:none;transition:all .3s;font-family:'Syne',sans-serif;background:var(--ig-grad);color:#fff}
+.nav-cta:hover{opacity:.9;transform:translateY(-1px);box-shadow:0 8px 30px rgba(225,48,108,.4)}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;position:relative;overflow:hidden;padding-top:5rem}
+.hero-glow-1{position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(225,48,108,.1) 0%,rgba(131,58,180,.05) 50%,transparent 70%);top:-100px;right:-100px;pointer-events:none;animation:glowPulse 6s ease-in-out infinite}
+.hero-glow-2{position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(247,119,55,.06) 0%,transparent 70%);bottom:100px;left:10%;pointer-events:none;animation:glowPulse 8s 2s ease-in-out infinite}
+@keyframes glowPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.2);opacity:.7}}
+
+.hero-left{padding:0 5rem;position:relative;z-index:2}
+.hero-platform-badge{display:inline-flex;align-items:center;gap:.75rem;margin-bottom:2.5rem;animation:fadeUp .8s ease both}
+.hpb-icon{width:38px;height:38px;border-radius:10px;background:var(--ig-grad);display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.hpb-text{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ig);font-weight:700}
+.hpb-sep{width:1px;height:18px;background:rgba(225,48,108,.3)}
+.hpb-sub{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+
+.hero-h1{font-family:'Cormorant Garamond',serif;line-height:.95;margin-bottom:2rem;animation:fadeUp .8s .15s ease both}
+.hero-h1 .l1{display:block;font-size:clamp(2.5rem,4.5vw,4.5rem);font-weight:300;color:var(--muted2);letter-spacing:.05em}
+.hero-h1 .l2{display:block;font-size:clamp(4rem,7vw,7rem);font-weight:700;font-style:italic;line-height:.9;background:var(--ig-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-h1 .l3{display:block;font-size:clamp(2.5rem,4.5vw,4.5rem);font-weight:300;color:var(--text);letter-spacing:.05em}
+
+.hero-desc{font-size:.92rem;color:var(--muted);line-height:1.9;max-width:440px;margin-bottom:3rem;animation:fadeUp .8s .3s ease both}
+.hero-ctas{display:flex;align-items:center;gap:2rem;animation:fadeUp .8s .45s ease both}
+.btn-ig{padding:1.1rem 2.8rem;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:800;text-decoration:none;background:var(--ig-grad);color:#fff;display:inline-flex;align-items:center;gap:.9rem;transition:all .3s;font-family:'Syne',sans-serif;position:relative;overflow:hidden}
+.btn-ig::before{content:'';position:absolute;inset:0;background:rgba(255,255,255,.12);transform:translateX(-100%);transition:transform .4s}
+.btn-ig:hover::before{transform:translateX(0)}
+.btn-ig:hover{transform:translateY(-3px);box-shadow:0 20px 50px rgba(225,48,108,.4)}
+.btn-ghost{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);text-decoration:none;font-weight:600;display:flex;align-items:center;gap:.7rem;transition:color .3s}
+.btn-ghost:hover{color:var(--ig)}
+.btn-ghost-ring{width:44px;height:44px;border:1px solid var(--ig-border-h);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.9rem;transition:all .3s}
+.btn-ghost:hover .btn-ghost-ring{background:var(--ig-dim);border-color:var(--ig)}
+
+.hero-stats{display:flex;gap:3rem;margin-top:4rem;padding-top:3rem;border-top:1px solid var(--ig-border);animation:fadeUp .8s .6s ease both}
+.hs-val{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:700;line-height:1;background:var(--ig-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hs-label{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:.3rem}
+
+/* ── PHONE HERO VISUAL ── */
+.hero-right{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;padding:2rem 3rem 2rem 0}
+.phone-stage{position:relative;width:340px;height:580px}
+/* Main center phone */
+.ph-main{position:absolute;left:80px;top:0;width:180px;height:380px;background:var(--card);border-radius:34px;border:1.5px solid rgba(255,255,255,.08);overflow:hidden;box-shadow:0 50px 100px rgba(0,0,0,.7),0 0 80px rgba(225,48,108,.15),inset 0 0 0 1px rgba(255,255,255,.04);z-index:3;animation:ph1Float 5s ease-in-out infinite}
+.ph-side1{position:absolute;left:-20px;top:60px;width:150px;height:310px;background:var(--card);border-radius:28px;border:1.5px solid rgba(255,255,255,.05);overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.5);z-index:2;filter:brightness(.65);animation:ph2Float 6s ease-in-out infinite;transform:rotate(-5deg)}
+.ph-side2{position:absolute;right:-20px;top:80px;width:150px;height:310px;background:var(--card);border-radius:28px;border:1.5px solid rgba(255,255,255,.05);overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.5);z-index:2;filter:brightness(.65);animation:ph3Float 7s ease-in-out infinite;transform:rotate(5deg)}
+@keyframes ph1Float{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-18px) rotate(1deg)}}
+@keyframes ph2Float{0%,100%{transform:rotate(-5deg) translateY(5px)}50%{transform:rotate(-7deg) translateY(-10px)}}
+@keyframes ph3Float{0%,100%{transform:rotate(5deg) translateY(0)}50%{transform:rotate(7deg) translateY(-12px)}}
+
+.ph-screen{width:100%;height:100%;display:flex;flex-direction:column;overflow:hidden}
+.ph-vid{flex:1;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ph-vid-grad{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.9) 0%,transparent 50%)}
+.ph-emoji{font-size:3rem;position:relative;z-index:1;animation:emojiPop 3s ease-in-out infinite}
+@keyframes emojiPop{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+.ph-info{position:absolute;bottom:0;left:0;right:0;padding:.8rem;z-index:2}
+.ph-cat{font-size:.45rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ig);margin-bottom:.2rem;font-weight:700}
+.ph-title{font-size:.7rem;font-weight:700;line-height:1.3}
+.ph-views{font-size:.5rem;color:rgba(255,255,255,.5);font-family:'Syne Mono',monospace;margin-top:.2rem}
+.ph-bar{height:2px;background:rgba(255,255,255,.1);margin-top:.5rem}
+.ph-prog{height:100%;background:var(--ig-grad);width:0;animation:progAnim 3s linear infinite}
+@keyframes progAnim{0%{width:0}100%{width:100%}}
+.ph-bottom{padding:.5rem .7rem;display:flex;align-items:center;justify-content:space-between;background:rgba(0,0,0,.5);border-top:1px solid rgba(255,255,255,.05)}
+.ph-actions{display:flex;gap:.6rem;align-items:center}
+.ph-heart{color:#ff4757;font-size:.75rem;cursor:pointer}
+.ph-share{font-size:.65rem;color:rgba(255,255,255,.4)}
+.ph-save{font-size:.65rem;color:rgba(255,255,255,.4)}
+.ph-like-count{font-size:.5rem;color:var(--muted);font-family:'Syne Mono',monospace}
+
+/* Floating badges */
+.ig-badge{position:absolute;background:var(--card2);border:1px solid var(--ig-border);padding:.8rem 1.2rem;z-index:10;animation:badgeFloat 4s ease-in-out infinite}
+.ig-badge.b1{top:-15px;right:10px;animation-delay:0s}
+.ig-badge.b2{bottom:20px;left:-20px;animation-delay:.8s}
+.ig-badge.b3{top:50%;right:-30px;transform:translateY(-50%);animation-delay:1.5s}
+@keyframes badgeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.ig-badge.b3{animation:badge3Float 4s 1.5s ease-in-out infinite}
+@keyframes badge3Float{0%,100%{transform:translateY(-50%)}50%{transform:translateY(calc(-50% - 8px))}}
+.ib-icon{font-size:1.2rem;margin-bottom:.2rem}
+.ib-val{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--text);line-height:1;background:var(--ig-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.ib-label{font-size:.5rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-top:.1rem}
+
+/* ── TICKER ── */
+.ticker{overflow:hidden;padding:.75rem 0;position:relative;z-index:10;border-top:1px solid var(--ig-border);border-bottom:1px solid var(--ig-border)}
+.ticker::before,.ticker::after{content:'';position:absolute;top:0;bottom:0;width:150px;z-index:1;pointer-events:none}
+.ticker::before{left:0;background:linear-gradient(to right,var(--ink),transparent)}
+.ticker::after{right:0;background:linear-gradient(to left,var(--ink),transparent)}
+.ticker-track{display:flex;width:max-content;animation:tickScroll 25s linear infinite}
+.tick-i{display:flex;align-items:center;gap:2rem;padding:0 2rem;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);white-space:nowrap;font-weight:600}
+.tick-sep{width:4px;height:4px;border-radius:50%;background:var(--ig);opacity:.6}
+@keyframes tickScroll{to{transform:translateX(-50%)}}
+
+/* ── SECTIONS ── */
+.s{position:relative;z-index:5}
+.section-pad{padding:9rem 5rem}
+.s-label{display:flex;align-items:center;gap:1rem;margin-bottom:1rem}
+.s-line{height:1px;width:30px;background:var(--ig);opacity:.7}
+.s-tag{font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;color:var(--ig);font-weight:700}
+.s-h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,4vw,3.8rem);font-weight:700;line-height:1.05;font-style:italic}
+.s-h2 em{font-style:normal;background:var(--ig-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.s-h2 .ghost{-webkit-text-stroke:1px rgba(225,48,108,.25);-webkit-text-fill-color:transparent;color:transparent;font-style:normal}
+.divider{height:1px;background:linear-gradient(to right,transparent,rgba(225,48,108,.18),transparent)}
+
+/* ── WHAT WE MAKE ── */
+.what-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--ig-border);margin-top:4rem}
+.ww-card{background:var(--panel);padding:2.8rem 2.2rem;position:relative;overflow:hidden;transition:all .4s;cursor:pointer}
+.ww-card::before{content:'';position:absolute;inset:0;background:var(--ig-grad2);opacity:0;transition:opacity .4s}
+.ww-card:hover{background:var(--card2);transform:translateY(-3px)}
+.ww-card:hover::before{opacity:1}
+.ww-num{font-family:'Syne Mono',monospace;font-size:.58rem;color:rgba(225,48,108,.35);letter-spacing:.15em;margin-bottom:1rem}
+.ww-icon{font-size:2.2rem;margin-bottom:1.5rem;display:block;transition:transform .4s}
+.ww-card:hover .ww-icon{transform:scale(1.15) rotate(-8deg)}
+.ww-title{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;margin-bottom:.7rem;transition:color .3s}
+.ww-card:hover .ww-title{color:var(--ig)}
+.ww-desc{font-size:.8rem;color:var(--muted);line-height:1.75}
+.ww-tag{position:absolute;bottom:1.5rem;right:1.5rem;font-size:.55rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ig);background:var(--ig-dim);border:1px solid var(--ig-border);padding:.3rem .7rem;opacity:0;transition:opacity .3s}
+.ww-card:hover .ww-tag{opacity:1}
+.ww-bottom-line{position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--ig-grad);transform:scaleX(0);transform-origin:left;transition:transform .5s}
+.ww-card:hover .ww-bottom-line{transform:scaleX(1)}
+
+/* ── INDUSTRIES ── */
+.industries{padding:9rem 5rem;background:var(--deep)}
+.ind-intro{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;margin-bottom:5rem}
+.ind-right p{color:var(--muted);font-size:.9rem;line-height:1.9}
+.ind-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.ind-card{background:var(--panel);border:1px solid var(--ig-border);padding:1.8rem 1.5rem;position:relative;overflow:hidden;transition:all .4s;cursor:pointer}
+.ind-card:hover{border-color:var(--ig-border-h);background:var(--card2);transform:translateY(-5px)}
+.ind-card::after{content:'';position:absolute;inset:0;background:var(--ig-grad2);opacity:0;transition:opacity .4s}
+.ind-card:hover::after{opacity:1}
+.ind-emoji{font-size:2rem;margin-bottom:1rem;display:block;transition:transform .3s;position:relative;z-index:1}
+.ind-card:hover .ind-emoji{transform:scale(1.1) rotate(-5deg)}
+.ind-name{font-size:.88rem;font-weight:700;margin-bottom:.4rem;transition:color .3s;position:relative;z-index:1}
+.ind-card:hover .ind-name{color:var(--ig)}
+.ind-sub{font-size:.7rem;color:var(--muted);line-height:1.6;position:relative;z-index:1}
+.ind-arrow{position:absolute;top:1.2rem;right:1.2rem;color:var(--ig);font-size:.75rem;opacity:0;transition:all .3s;transform:rotate(-45deg)}
+.ind-card:hover .ind-arrow{opacity:1}
+
+/* ── PORTFOLIO ── */
+.portfolio{padding:9rem 5rem}
+.port-filters{display:flex;gap:.7rem;margin-bottom:3rem;flex-wrap:wrap}
+.pf-btn{font-size:.62rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;padding:.55rem 1.3rem;background:transparent;border:1px solid var(--ig-border);color:var(--muted);cursor:pointer;transition:all .3s;font-family:'Syne',sans-serif}
+.pf-btn.on,.pf-btn:hover{background:var(--ig-grad);color:#fff;border-color:transparent}
+.port-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.port-item{position:relative;overflow:hidden;cursor:pointer;background:var(--card);transition:transform .4s;border:1px solid rgba(255,255,255,.04)}
+.port-item:hover{transform:scale(1.03);border-color:var(--ig-border)}
+.pi-thumb{aspect-ratio:9/16;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.pi-bg{position:absolute;inset:0;transition:transform .5s}
+.port-item:hover .pi-bg{transform:scale(1.08)}
+.pi-emoji{font-size:2.5rem;position:relative;z-index:1;transition:transform .4s}
+.port-item:hover .pi-emoji{transform:scale(1.15)}
+.pi-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(6,5,10,.95) 0%,rgba(6,5,10,.2) 50%,transparent 70%);opacity:0;transition:opacity .4s;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;padding:1.2rem}
+.port-item:hover .pi-overlay{opacity:1}
+.pi-o-cat{font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ig);margin-bottom:.3rem;font-weight:700}
+.pi-o-title{font-size:.88rem;font-weight:700;line-height:1.3;margin-bottom:.2rem}
+.pi-o-views{font-size:.6rem;color:var(--muted);font-family:'Syne Mono',monospace}
+.pi-meta{padding:.8rem 1rem;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(225,48,108,.07)}
+.pi-m-cat{font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.pi-m-pill{font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;background:var(--ig-dim);color:var(--ig);padding:.25rem .6rem;border:1px solid var(--ig-border);font-weight:700}
+/* Specific bg colors */
+.bg-salon{background:linear-gradient(160deg,#1a0819,#2d0f2a,#1a0819)}
+.bg-food{background:linear-gradient(160deg,#1a0900,#2d1500,#1a0900)}
+.bg-real{background:linear-gradient(160deg,#00101a,#001d2e,#00101a)}
+.bg-jewel{background:linear-gradient(160deg,#0f0d00,#1d1a00,#0f0d00)}
+.bg-fit{background:linear-gradient(160deg,#021200,#052200,#021200)}
+.bg-tech{background:linear-gradient(160deg,#000a18,#001024,#000a18)}
+.bg-decor{background:linear-gradient(160deg,#120900,#201300,#120900)}
+.bg-fashion{background:linear-gradient(160deg,#1a0010,#2d001e,#1a0010)}
+
+/* ── PROCESS ── */
+.process{padding:9rem 5rem;background:var(--deep);position:relative;overflow:hidden}
+.process-glow{position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(225,48,108,.06) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.proc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--ig-border);margin-top:4rem}
+.proc-item{background:var(--panel);padding:3rem 2.5rem;position:relative;overflow:hidden;transition:all .4s}
+.proc-item:hover{background:var(--card2)}
+.proc-item::before{content:'';position:absolute;inset:0;background:var(--ig-grad2);opacity:0;transition:opacity .4s}
+.proc-item:hover::before{opacity:1}
+.proc-step-num{font-family:'Cormorant Garamond',serif;font-size:6rem;font-weight:700;color:rgba(225,48,108,.05);position:absolute;top:0;right:1rem;line-height:1;transition:color .4s;pointer-events:none}
+.proc-item:hover .proc-step-num{color:rgba(225,48,108,.1)}
+.proc-icon-wrap{width:60px;height:60px;border:1px solid var(--ig-border);background:var(--ig-dim);display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:2rem;transition:all .4s;position:relative;z-index:1}
+.proc-item:hover .proc-icon-wrap{border-color:rgba(225,48,108,.5);background:var(--ig-glow)}
+.proc-title{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;margin-bottom:1rem;transition:color .3s;position:relative;z-index:1}
+.proc-item:hover .proc-title{color:var(--ig)}
+.proc-desc{font-size:.85rem;color:var(--muted);line-height:1.85;position:relative;z-index:1}
+.proc-details{margin-top:1.5rem;display:flex;flex-direction:column;gap:.6rem;position:relative;z-index:1}
+.proc-detail{display:flex;align-items:center;gap:.8rem;font-size:.78rem;color:var(--muted2)}
+.proc-detail::before{content:'';width:18px;height:1px;background:var(--ig);opacity:.6;flex:0 0 auto}
+.proc-bottom-bar{position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--ig-grad);transform:scaleX(0);transform-origin:left;transition:transform .6s}
+.proc-item:hover .proc-bottom-bar{transform:scaleX(1)}
+
+/* ── RESULTS ── */
+.results{padding:9rem 5rem}
+.results-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--ig-border);margin-top:4rem}
+.res-card{background:var(--panel);padding:2.5rem 2rem;text-align:center;transition:all .4s}
+.res-card:hover{background:var(--card2)}
+.res-icon{font-size:2rem;margin-bottom:1rem;display:block}
+.res-val{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:700;line-height:1;background:var(--ig-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:.5rem}
+.res-title{font-size:.78rem;font-weight:700;margin-bottom:.4rem}
+.res-desc{font-size:.72rem;color:var(--muted);line-height:1.6}
+
+/* ── TESTIMONIALS ── */
+.testi{padding:9rem 5rem;background:var(--deep)}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:4rem}
+.tc{background:var(--panel);border:1px solid var(--ig-border);padding:2.5rem;position:relative;transition:all .4s}
+.tc:hover{border-color:rgba(225,48,108,.4);transform:translateY(-5px)}
+.tc-q{font-family:'Cormorant Garamond',serif;font-size:4rem;color:rgba(225,48,108,.1);position:absolute;top:.8rem;right:1.5rem;font-weight:700;font-style:italic;line-height:1}
+.tc-stars{display:flex;gap:.25rem;margin-bottom:1.2rem}
+.tc-stars span{font-size:.7rem;color:var(--ig)}
+.tc-text{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-style:italic;color:var(--text);line-height:1.85;margin-bottom:2rem}
+.tc-author{display:flex;align-items:center;gap:.9rem}
+.tc-ava{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;border:1px solid var(--ig-border);flex:0 0 44px}
+.tc-name{font-size:.85rem;font-weight:700}
+.tc-biz{font-size:.62rem;background:var(--ig-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-top:.15rem;font-weight:700;letter-spacing:.05em}
+.tc-result{margin-top:1.5rem;padding:1rem 1.2rem;background:var(--ig-dim);border:1px solid rgba(225,48,108,.15);display:flex;align-items:center;gap:.75rem}
+.tc-r-icon{font-size:1.1rem}
+.tc-r-text{font-size:.72rem;color:var(--text);line-height:1.4}
+.tc-r-text b{background:var(--ig-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* ── PRICING ── */
+.pricing{padding:9rem 5rem}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:4rem}
+.pr-card{background:var(--panel);border:1px solid var(--ig-border);padding:2.8rem 2.5rem;position:relative;overflow:hidden;transition:all .4s}
+.pr-card:hover{transform:translateY(-6px);border-color:rgba(225,48,108,.4)}
+.pr-card.feat{border-color:rgba(225,48,108,.5);background:var(--card2)}
+.pr-card::before{content:'';position:absolute;inset:0;background:var(--ig-grad2);opacity:0;transition:opacity .4s}
+.pr-card.feat::before,.pr-card:hover::before{opacity:1}
+.pr-pop{position:absolute;top:1.5rem;right:1.5rem;font-size:.55rem;letter-spacing:.15em;text-transform:uppercase;font-weight:800;padding:.3rem .8rem;background:var(--ig-grad);color:#fff}
+.pr-name{font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ig);font-weight:700;margin-bottom:1rem}
+.pr-price{margin-bottom:.5rem}
+.pr-cur{font-size:1.5rem;font-weight:700;color:var(--text);vertical-align:top;line-height:2}
+.pr-amt{font-family:'Cormorant Garamond',serif;font-size:4rem;font-weight:700;color:var(--white);line-height:1}
+.pr-per{font-size:.75rem;color:var(--muted)}
+.pr-desc{font-size:.8rem;color:var(--muted);line-height:1.7;padding-bottom:2rem;border-bottom:1px solid var(--ig-border);margin-bottom:2rem;position:relative;z-index:1}
+.pr-features{list-style:none;display:flex;flex-direction:column;gap:.85rem;margin-bottom:2.5rem;position:relative;z-index:1}
+.pr-features li{display:flex;align-items:center;gap:.8rem;font-size:.8rem;color:var(--text)}
+.pr-features li.check::before{content:'✓';background:var(--ig-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-weight:800;font-size:.8rem;flex:0 0 auto}
+.pr-features li.dim{color:var(--muted)}
+.pr-features li.dim::before{content:'—';color:var(--muted);font-weight:400;flex:0 0 auto}
+.pr-cta{display:block;padding:1rem;text-align:center;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:800;text-decoration:none;transition:all .3s;font-family:'Syne',sans-serif;border:1px solid var(--ig-border);color:var(--text);position:relative;z-index:1}
+.pr-card.feat .pr-cta,.pr-cta:hover{background:var(--ig-grad);color:#fff;border-color:transparent}
+
+/* ── FAQ ── */
+.faq{padding:9rem 5rem;background:var(--deep)}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:4rem}
+.faq-item{background:var(--panel);border:1px solid var(--ig-border);overflow:hidden;transition:border-color .3s}
+.faq-item.open{border-color:rgba(225,48,108,.4)}
+.faq-q{padding:1.8rem 2rem;display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:background .3s;gap:1rem}
+.faq-item.open .faq-q{background:var(--ig-dim)}
+.faq-q-text{font-size:.9rem;font-weight:700;line-height:1.4}
+.faq-icon{width:28px;height:28px;border:1px solid var(--ig-border);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ig);font-size:.8rem;flex:0 0 28px;transition:all .3s;font-family:'Syne Mono',monospace}
+.faq-item.open .faq-icon{background:var(--ig-grad);color:#fff;border-color:transparent;transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.16,1,.3,1)}
+.faq-item.open .faq-a{max-height:300px}
+.faq-a-inner{padding:0 2rem 1.8rem;font-size:.84rem;color:var(--muted);line-height:1.85}
+
+/* ── CTA ── */
+.cta-band{padding:10rem 5rem;text-align:center;position:relative;overflow:hidden;background:linear-gradient(135deg,#08060F 0%,#0D0B18 50%,#08060F 100%)}
+.cta-glow{position:absolute;width:800px;height:800px;border-radius:50%;background:radial-gradient(circle,rgba(225,48,108,.08) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.cta-ring1{position:absolute;width:500px;height:500px;border-radius:50%;border:1px solid rgba(225,48,108,.06);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.cta-ring2{position:absolute;width:700px;height:700px;border-radius:50%;border:1px solid rgba(225,48,108,.04);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.cta-band h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,5vw,5rem);font-weight:700;line-height:1;margin-bottom:1.5rem;position:relative;z-index:1;font-style:italic}
+.cta-band h2 i{font-style:normal;background:var(--ig-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.cta-band p{color:var(--muted);font-size:.95rem;margin-bottom:3rem;position:relative;z-index:1;max-width:440px;margin-left:auto;margin-right:auto}
+.cta-band-actions{display:flex;justify-content:center;gap:1.5rem;position:relative;z-index:1;flex-wrap:wrap}
+.cta-outline{padding:1.1rem 2.5rem;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:800;text-decoration:none;border:1px solid var(--ig-border-h);color:var(--ig);transition:all .3s;font-family:'Syne',sans-serif}
+.cta-outline:hover{background:var(--ig-dim)}
+
+/* ── FOOTER ── */
+footer{background:var(--deep);border-top:1px solid var(--ig-border);padding:4rem 5rem 2.5rem}
+.ft{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:4rem;padding-bottom:3rem;border-bottom:1px solid var(--ig-border)}
+.ft-logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;letter-spacing:.25em;color:var(--white);margin-bottom:1rem}
+.ft-logo b{font-weight:700;background:var(--ig-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.ft-brand p{font-size:.8rem;color:var(--muted);line-height:1.8;max-width:240px;margin-bottom:1.2rem}
+.ft-pill{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem .8rem;border:1px solid var(--ig-border);font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ig);font-weight:700}
+.ft-col h5{font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;color:var(--ig);font-weight:700;margin-bottom:1.5rem}
+.ft-col ul{list-style:none;display:flex;flex-direction:column;gap:.8rem}
+.ft-col ul a{font-size:.8rem;color:var(--muted);text-decoration:none;transition:color .3s;display:flex;align-items:center;gap:.5rem}
+.ft-col ul a::before{content:'';width:10px;height:1px;background:rgba(225,48,108,.3);flex:0 0 auto;transition:all .3s}
+.ft-col ul a:hover{color:var(--text)}
+.ft-col ul a:hover::before{width:16px;background:var(--ig)}
+.ft-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:2rem;flex-wrap:wrap;gap:1rem}
+.ft-bottom p,.ft-bottom span{font-size:.7rem;color:var(--muted)}
+.ft-back{display:flex;align-items:center;gap:.5rem;font-size:.7rem;color:var(--muted);text-decoration:none;transition:color .3s}
+.ft-back:hover{color:var(--ig)}
+
+/* ── REVEAL ── */
+.r{opacity:0;transform:translateY(45px);transition:all .9s cubic-bezier(.16,1,.3,1)}
+.r.on{opacity:1;transform:translateY(0)}
+.rl{opacity:0;transform:translateX(-50px);transition:all .9s cubic-bezier(.16,1,.3,1)}
+.rl.on{opacity:1;transform:translateX(0)}
+.rr{opacity:0;transform:translateX(50px);transition:all .9s cubic-bezier(.16,1,.3,1)}
+.rr.on{opacity:1;transform:translateX(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── RESPONSIVE ── */
+/* HAMBURGER */
+.nav-mob{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:.5rem;z-index:900}
+.nav-mob span{width:22px;height:2px;background:var(--text);transition:all .3s;display:block}
+.nav-mob.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-mob.open span:nth-child(2){opacity:0}
+.nav-mob.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mob-menu{display:none;position:fixed;inset:0;background:rgba(3,0,8,.97);z-index:850;flex-direction:column;align-items:center;justify-content:center;gap:2rem;backdrop-filter:blur(20px)}
+.mob-menu.open{display:flex}
+.mob-menu a{font-size:1.4rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);text-decoration:none;font-weight:600;transition:color .3s}
+.mob-menu a:hover{color:var(--text)}
+.mob-menu .mob-cta{margin-top:1rem;padding:1rem 2.5rem}
+
+@media(max-width:1100px){
+  nav{padding:1.3rem 3rem}
+  nav.stuck{padding:.9rem 3rem}
+  .hero,.section-pad,.industries,.process,.results,.testi,.pricing,.faq,.cta-band{padding:7rem 3rem}
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .hero-left{padding:8rem 3rem 3rem}
+  .hero-right{display:none}
+  footer{padding:3rem 3rem 2rem}
+  .what-grid{grid-template-columns:repeat(2,1fr)}
+  .ind-grid{grid-template-columns:repeat(3,1fr)}
+  .port-grid{grid-template-columns:repeat(3,1fr)}
+  .proc-grid{grid-template-columns:1fr}
+  .results-grid{grid-template-columns:repeat(2,1fr)}
+  .testi-grid{grid-template-columns:repeat(2,1fr)}
+  .pricing-grid{grid-template-columns:1fr;max-width:400px;margin-left:auto;margin-right:auto}
+  .faq-grid{grid-template-columns:1fr}
+  .ft{grid-template-columns:1fr 1fr;gap:2.5rem}
+}
+@media(max-width:768px){
+  nav,nav.stuck{padding:1rem 1.5rem}
+  .nav-links{display:none}
+  .nav-mob{display:flex}
+  .hero,.section-pad,.industries,.process,.results,.testi,.pricing,.faq,.cta-band{padding:4.5rem 1.5rem}
+  .hero-left{padding:7rem 1.5rem 2.5rem}
+  .hero-ctas{flex-direction:column;align-items:flex-start;gap:1.2rem}
+  footer{padding:2.5rem 1.5rem 1.5rem}
+  .what-grid{grid-template-columns:1fr}
+  .ind-grid{grid-template-columns:repeat(2,1fr)}
+  .port-grid{grid-template-columns:repeat(2,1fr)}
+  .results-grid{grid-template-columns:1fr 1fr}
+  .testi-grid{grid-template-columns:1fr}
+  .ft{grid-template-columns:1fr}
+  .pricing-grid{max-width:100%}
+}
+@media(max-width:480px){
+  .hero,.section-pad,.industries,.process,.results,.testi,.pricing,.faq,.cta-band{padding:3.5rem 1.2rem}
+  .hero-left{padding:6rem 1.2rem 2rem}
+  footer{padding:2rem 1.2rem 1.2rem}
+  .ind-grid{grid-template-columns:1fr}
+  .port-grid{grid-template-columns:1fr}
+  .results-grid{grid-template-columns:1fr}
+  .what-grid,.testi-grid,.faq-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div id="noise"></div>
+<div class="grid-bg"></div>
+<div class="cur" id="cur"></div>
+<div class="cur-o" id="curO"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="frameup-website.html" class="nav-logo"><b>FRAME</b>UP</a>
+  <div class="nav-links">
+    <a href="#what">What We Make</a>
+    <a href="#industries">Industries</a>
+    <a href="#portfolio">Work</a>
+    <a href="#process">Process</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <div style="display:flex;align-items:center;gap:1.2rem">
+    <a href="frameup-website.html" class="nav-back">← Back to Home</a>
+    <a href="#contact" class="nav-cta">Start a Reel</a>
+    <div class="nav-mob" id="navMob" onclick="toggleMob()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+<div class="mob-menu" id="mobMenu">
+  <a href="#what" onclick="toggleMob()">What We Make</a>
+  <a href="#industries" onclick="toggleMob()">Industries</a>
+  <a href="#portfolio" onclick="toggleMob()">Work</a>
+  <a href="#process" onclick="toggleMob()">Process</a>
+  <a href="#pricing" onclick="toggleMob()">Pricing</a>
+  <a href="#contact" class="mob-cta nav-cta" onclick="toggleMob()">Start a Reel</a>
+</div>
+
+<!-- HERO -->
+<section class="hero s">
+  <div class="hero-glow-1"></div>
+  <div class="hero-glow-2"></div>
+  <div class="hero-left">
+    <div class="hero-platform-badge">
+      <div class="hpb-icon">📷</div>
+      <div class="hpb-text">Instagram Reels</div>
+      <div class="hpb-sep"></div>
+      <div class="hpb-sub">Service Page</div>
+    </div>
+    <h1 class="hero-h1">
+      <span class="l1">Scroll-Stopping</span>
+      <span class="l2">Instagram<br>Reels</span>
+      <span class="l3">That Grow Brands.</span>
+    </h1>
+    <p class="hero-desc">We craft cinematic, algorithm-first Instagram Reels for restaurants, salons, jewellery, real estate, fitness, and 20+ industries. Professional production. Proven results. Fast turnaround.</p>
+    <div class="hero-ctas">
+      <a href="#pricing" class="btn-ig">Get Your Reels <span>→</span></a>
+      <a href="#portfolio" class="btn-ghost"><span class="btn-ghost-ring">▶</span> See Our Work</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hs-val">300+</div>
+        <div class="hs-label">Reels Created</div>
+      </div>
+      <div>
+        <div class="hs-val">50M+</div>
+        <div class="hs-label">Total Views</div>
+      </div>
+      <div>
+        <div class="hs-val">120+</div>
+        <div class="hs-label">Happy Clients</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="phone-stage">
+      <!-- Side phone left -->
+      <div class="ph-side1">
+        <div class="ph-screen">
+          <div class="ph-vid bg-food" style="flex:1;position:relative">
+            <div class="ph-vid-grad"></div>
+            <span class="ph-emoji">🍛</span>
+            <div class="ph-info">
+              <div class="ph-cat">Restaurant</div>
+              <div class="ph-title">Biryani Launch</div>
+              <div class="ph-views">2.4M views</div>
+              <div class="ph-bar"><div class="ph-prog" style="animation-delay:-1s"></div></div>
+            </div>
+          </div>
+          <div class="ph-bottom">
+            <div class="ph-actions"><span class="ph-heart">♥</span><span class="ph-share">⟳</span><span class="ph-save">🔖</span></div>
+            <div class="ph-like-count">18.2k</div>
+          </div>
+        </div>
+      </div>
+      <!-- Main phone -->
+      <div class="ph-main">
+        <!-- Instagram gradient border effect -->
+        <div style="position:absolute;inset:-2px;background:var(--ig-grad);border-radius:36px;z-index:-1"></div>
+        <div class="ph-screen">
+          <div class="ph-vid bg-salon" style="flex:1;position:relative">
+            <div class="ph-vid-grad"></div>
+            <span class="ph-emoji" style="font-size:3.5rem">💇</span>
+            <div class="ph-info">
+              <div class="ph-cat">Salon & Beauty</div>
+              <div class="ph-title">Hair Transformation Reel</div>
+              <div class="ph-views">14.7M views · 🔥 Trending</div>
+              <div class="ph-bar"><div class="ph-prog"></div></div>
+            </div>
+          </div>
+          <div class="ph-bottom">
+            <div class="ph-actions"><span class="ph-heart">♥</span><span class="ph-share">⟳</span><span class="ph-save">🔖</span></div>
+            <div class="ph-like-count">92.4k</div>
+          </div>
+        </div>
+        <!-- Badges -->
+        <div class="ig-badge b1">
+          <div class="ib-icon">📈</div>
+          <div class="ib-val">14.7M</div>
+          <div class="ib-label">Views</div>
+        </div>
+        <div class="ig-badge b2">
+          <div class="ib-icon">💬</div>
+          <div class="ib-val">92k</div>
+          <div class="ib-label">Likes</div>
+        </div>
+      </div>
+      <!-- Side phone right -->
+      <div class="ph-side2">
+        <div class="ph-screen">
+          <div class="ph-vid bg-jewel" style="flex:1;position:relative">
+            <div class="ph-vid-grad"></div>
+            <span class="ph-emoji">💎</span>
+            <div class="ph-info">
+              <div class="ph-cat">Jewellery</div>
+              <div class="ph-title">Bridal Reel</div>
+              <div class="ph-views">5.1M views</div>
+              <div class="ph-bar"><div class="ph-prog" style="animation-delay:-2s"></div></div>
+            </div>
+          </div>
+          <div class="ph-bottom">
+            <div class="ph-actions"><span class="ph-heart">♥</span><span class="ph-share">⟳</span><span class="ph-save">🔖</span></div>
+            <div class="ph-like-count">37.5k</div>
+          </div>
+        </div>
+      </div>
+      <!-- Side badge -->
+      <div class="ig-badge b3">
+        <div class="ib-icon">⚡</div>
+        <div class="ib-val">5x</div>
+        <div class="ib-label">Avg. Reach</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="tick-i">9:16 Format<span class="tick-sep"></span></span><span class="tick-i">Up to 90 Seconds<span class="tick-sep"></span></span><span class="tick-i">Trending Audio<span class="tick-sep"></span></span><span class="tick-i">Captions & Subtitles<span class="tick-sep"></span></span><span class="tick-i">Color Grading<span class="tick-sep"></span></span><span class="tick-i">Motion Graphics<span class="tick-sep"></span></span><span class="tick-i">Hook Optimization<span class="tick-sep"></span></span><span class="tick-i">Explore Page Strategy<span class="tick-sep"></span></span><span class="tick-i">Algorithm-First<span class="tick-sep"></span></span><span class="tick-i">5-Day Turnaround<span class="tick-sep"></span></span>
+    <span class="tick-i">9:16 Format<span class="tick-sep"></span></span><span class="tick-i">Up to 90 Seconds<span class="tick-sep"></span></span><span class="tick-i">Trending Audio<span class="tick-sep"></span></span><span class="tick-i">Captions & Subtitles<span class="tick-sep"></span></span><span class="tick-i">Color Grading<span class="tick-sep"></span></span><span class="tick-i">Motion Graphics<span class="tick-sep"></span></span><span class="tick-i">Hook Optimization<span class="tick-sep"></span></span><span class="tick-i">Explore Page Strategy<span class="tick-sep"></span></span><span class="tick-i">Algorithm-First<span class="tick-sep"></span></span><span class="tick-i">5-Day Turnaround<span class="tick-sep"></span></span>
+  </div>
+</div>
+
+<!-- WHAT WE MAKE -->
+<section class="s section-pad" id="what">
+  <div class="r">
+    <div class="s-label"><div class="s-line"></div><div class="s-tag">What We Create</div></div>
+    <h2 class="s-h2">Every Type of <em>Instagram Reel</em><br>Your Brand Needs</h2>
+  </div>
+  <div class="what-grid">
+    <div class="ww-card r"><div class="ww-num">01</div><span class="ww-icon">🎬</span><div class="ww-title">Product Showcase Reels</div><div class="ww-desc">Cinematic close-ups, 360° views, unboxings, and feature demos that make products impossible to scroll past.</div><div class="ww-tag">30–60 sec</div><div class="ww-bottom-line"></div></div>
+    <div class="ww-card r d1"><div class="ww-num">02</div><span class="ww-icon">✨</span><div class="ww-title">Before & After Transformations</div><div class="ww-desc">Powerful transformation reels for salons, interior design, fitness, and renovation — the format Instagram's algorithm loves most.</div><div class="ww-tag">15–30 sec</div><div class="ww-bottom-line"></div></div>
+    <div class="ww-card r d2"><div class="ww-num">03</div><span class="ww-icon">👨‍🍳</span><div class="ww-title">Behind-the-Scenes Stories</div><div class="ww-desc">Day-in-the-life content, process videos, and team stories that humanise your brand and build loyal communities.</div><div class="ww-tag">30–60 sec</div><div class="ww-bottom-line"></div></div>
+    <div class="ww-card r"><div class="ww-num">04</div><span class="ww-icon">🎵</span><div class="ww-title">Trending Audio Reels</div><div class="ww-desc">We match your content to the hottest trending sounds — perfectly timed cuts that ride viral audio waves for maximum reach.</div><div class="ww-tag">15–30 sec</div><div class="ww-bottom-line"></div></div>
+    <div class="ww-card r d1"><div class="ww-num">05</div><span class="ww-icon">🗣️</span><div class="ww-title">Talking Head & Tutorial Reels</div><div class="ww-desc">On-camera content with teleprompter scripting, pro lighting setup, and dynamic editing that keeps audiences watching till the end.</div><div class="ww-tag">45–90 sec</div><div class="ww-bottom-line"></div></div>
+    <div class="ww-card r d2"><div class="ww-num">06</div><span class="ww-icon">🌟</span><div class="ww-title">Event & Launch Reels</div><div class="ww-desc">Grand openings, seasonal launches, new menus, and collection drops — high-energy reels that create buzz and drive foot traffic.</div><div class="ww-tag">30–60 sec</div><div class="ww-bottom-line"></div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- INDUSTRIES -->
+<section class="industries s" id="industries">
+  <div class="ind-intro">
+    <div class="rl r">
+      <div class="s-label"><div class="s-line"></div><div class="s-tag">Industries We Serve</div></div>
+      <h2 class="s-h2">Reels That <em>Speak</em><br>Your Industry's<br><span class="ghost">Language</span></h2>
+    </div>
+    <div class="rr r d1">
+      <p>Every business category has its own visual vocabulary, audience behaviour, and content style. We've mastered the art of Instagram Reels across every major industry — so your content doesn't just look good, it performs.</p>
+      <a href="#contact" class="btn-ig" style="display:inline-flex;margin-top:2rem;font-size:.68rem;padding:.9rem 2rem">Discuss Your Industry →</a>
+    </div>
+  </div>
+  <div class="ind-grid r">
+    <div class="ind-card"><span class="ind-emoji">💇</span><div class="ind-name">Salon & Beauty</div><div class="ind-sub">Transformations, tutorials, nail art, makeup</div><div class="ind-arrow">↗</div></div>
+    <div class="ind-card d1"><span class="ind-emoji">🍽️</span><div class="ind-name">Restaurant & Café</div><div class="ind-sub">Food films, chef content, ambiance reels</div><div class="ind-arrow">↗</div></div>
+    <div class="ind-card d2"><span class="ind-emoji">🏠</span><div class="ind-name">Real Estate</div><div class="ind-sub">Property tours, neighbourhood walks, interiors</div><div class="ind-arrow">↗</div></div>
+    <div class="ind-card d3"><span class="ind-emoji">💎</span><div class="ind-name">Jewellery</div><div class="ind-sub">Collection launches, close-ups, gifting stories</div><div class="ind-arrow">↗</div></div>
+    <div class="ind-card"><span class="ind-emoji">📱</span><div class="ind-name">Electronics & Gadgets</div><div class="ind-sub">Unboxings, demos, review-style reels</div><div class="ind-arrow">↗</div></div>
+    <div class="ind-card d1"><span class="ind-emoji">🛋️</span><div class="ind-name">Home Décor & Furniture</div><div class="ind-sub">Room reveals, styling reels, product spotlights</div><div class="ind-arrow">↗</div></div>
+    <div class="ind-card d2"><span class="ind-emoji">🏋️</span><div class="ind-name">Fitness & Sports</div><div class="ind-sub">Workout content, gym tours, transformations</div><div class="ind-arrow">↗</div></div>
+    <div class="ind-card d3"><span class="ind-emoji">👗</span><div class="ind-name">Fashion & Apparel</div><div class="ind-sub">Lookbooks, try-ons, collection drops</div><div class="ind-arrow">↗</div></div>
+    <div class="ind-card"><span class="ind-emoji">🏨</span><div class="ind-name">Hotels & Travel</div><div class="ind-sub">Destination reels, amenity tours, experiences</div><div class="ind-arrow">↗</div></div>
+    <div class="ind-card d1"><span class="ind-emoji">💊</span><div class="ind-name">Health & Wellness</div><div class="ind-sub">Clinic tours, tips, trust-building content</div><div class="ind-arrow">↗</div></div>
+    <div class="ind-card d2"><span class="ind-emoji">🎓</span><div class="ind-name">Education & Coaching</div><div class="ind-sub">Course teasers, testimonials, authority reels</div><div class="ind-arrow">↗</div></div>
+    <div class="ind-card d3"><span class="ind-emoji">🛍️</span><div class="ind-name">Retail & E-Commerce</div><div class="ind-sub">Product demos, promotions, haul content</div><div class="ind-arrow">↗</div></div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="portfolio s" id="portfolio">
+  <div class="r" style="margin-bottom:1rem">
+    <div class="s-label"><div class="s-line"></div><div class="s-tag">Portfolio</div></div>
+    <h2 class="s-h2">Featured <em>Instagram Reels</em></h2>
+  </div>
+  <div class="port-filters r">
+    <button class="pf-btn on" onclick="pFilter('all',this)">All Reels</button>
+    <button class="pf-btn" onclick="pFilter('salon',this)">Salon</button>
+    <button class="pf-btn" onclick="pFilter('food',this)">Food</button>
+    <button class="pf-btn" onclick="pFilter('jewel',this)">Jewellery</button>
+    <button class="pf-btn" onclick="pFilter('real',this)">Real Estate</button>
+    <button class="pf-btn" onclick="pFilter('fit',this)">Fitness</button>
+    <button class="pf-btn" onclick="pFilter('fashion',this)">Fashion</button>
+  </div>
+  <div class="port-grid r" id="portGrid">
+    <div class="port-item" data-t="salon"><div class="pi-thumb"><div class="pi-bg bg-salon" style="position:absolute;inset:0"></div><span class="pi-emoji" style="position:relative;z-index:1;font-size:2.5rem">💇</span><div class="pi-overlay"><div class="pi-o-cat">Salon</div><div class="pi-o-title">Luxe Cuts — Hair Makeover</div><div class="pi-o-views">22.4M views · 150k likes</div></div></div><div class="pi-meta"><span class="pi-m-cat">Salon</span><span class="pi-m-pill">Reel</span></div></div>
+    <div class="port-item" data-t="food"><div class="pi-thumb"><div class="pi-bg bg-food" style="position:absolute;inset:0"></div><span class="pi-emoji" style="position:relative;z-index:1;font-size:2.5rem">🍛</span><div class="pi-overlay"><div class="pi-o-cat">Restaurant</div><div class="pi-o-title">Spice Garden — Biryani Reel</div><div class="pi-o-views">15.1M views · 98k likes</div></div></div><div class="pi-meta"><span class="pi-m-cat">Restaurant</span><span class="pi-m-pill">Reel</span></div></div>
+    <div class="port-item" data-t="jewel"><div class="pi-thumb"><div class="pi-bg bg-jewel" style="position:absolute;inset:0"></div><span class="pi-emoji" style="position:relative;z-index:1;font-size:2.5rem">💍</span><div class="pi-overlay"><div class="pi-o-cat">Jewellery</div><div class="pi-o-title">Aurelia — Bridal Collection</div><div class="pi-o-views">8.8M views · 62k likes</div></div></div><div class="pi-meta"><span class="pi-m-cat">Jewellery</span><span class="pi-m-pill">Reel</span></div></div>
+    <div class="port-item" data-t="real"><div class="pi-thumb"><div class="pi-bg bg-real" style="position:absolute;inset:0"></div><span class="pi-emoji" style="position:relative;z-index:1;font-size:2.5rem">🏙️</span><div class="pi-overlay"><div class="pi-o-cat">Real Estate</div><div class="pi-o-title">Apex — Penthouse Tour</div><div class="pi-o-views">4.5M views · 28k likes</div></div></div><div class="pi-meta"><span class="pi-m-cat">Real Estate</span><span class="pi-m-pill">Reel</span></div></div>
+    <div class="port-item" data-t="fit"><div class="pi-thumb"><div class="pi-bg bg-fit" style="position:absolute;inset:0"></div><span class="pi-emoji" style="position:relative;z-index:1;font-size:2.5rem">🏆</span><div class="pi-overlay"><div class="pi-o-cat">Fitness</div><div class="pi-o-title">IronCore — Transformation</div><div class="pi-o-views">11.2M views · 88k likes</div></div></div><div class="pi-meta"><span class="pi-m-cat">Fitness</span><span class="pi-m-pill">Reel</span></div></div>
+    <div class="port-item" data-t="fashion"><div class="pi-thumb"><div class="pi-bg bg-fashion" style="position:absolute;inset:0"></div><span class="pi-emoji" style="position:relative;z-index:1;font-size:2.5rem">👗</span><div class="pi-overlay"><div class="pi-o-cat">Fashion</div><div class="pi-o-title">Velvet & Co — Collection Drop</div><div class="pi-o-views">6.3M views · 44k likes</div></div></div><div class="pi-meta"><span class="pi-m-cat">Fashion</span><span class="pi-m-pill">Reel</span></div></div>
+    <div class="port-item" data-t="food"><div class="pi-thumb"><div class="pi-bg bg-food" style="position:absolute;inset:0"></div><span class="pi-emoji" style="position:relative;z-index:1;font-size:2.5rem">☕</span><div class="pi-overlay"><div class="pi-o-cat">Café</div><div class="pi-o-title">Brew Lab — New Menu</div><div class="pi-o-views">3.1M views · 22k likes</div></div></div><div class="pi-meta"><span class="pi-m-cat">Café</span><span class="pi-m-pill">Reel</span></div></div>
+    <div class="port-item" data-t="salon"><div class="pi-thumb"><div class="pi-bg bg-salon" style="position:absolute;inset:0"></div><span class="pi-emoji" style="position:relative;z-index:1;font-size:2.5rem">💅</span><div class="pi-overlay"><div class="pi-o-cat">Beauty</div><div class="pi-o-title">Gloss Studio — Nail Art Reel</div><div class="pi-o-views">7.9M views · 55k likes</div></div></div><div class="pi-meta"><span class="pi-m-cat">Nail Art</span><span class="pi-m-pill">Reel</span></div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROCESS -->
+<section class="process s" id="process">
+  <div class="process-glow"></div>
+  <div class="r" style="text-align:center">
+    <div class="s-label" style="justify-content:center"><div class="s-line"></div><div class="s-tag">Our Process</div><div class="s-line"></div></div>
+    <h2 class="s-h2">From Brief to <em>Viral Reel</em></h2>
+    <p style="color:var(--muted);max-width:440px;margin:.8rem auto 0;font-size:.88rem;line-height:1.85">A streamlined 4-step creative process that delivers cinema-quality Instagram Reels in 5–7 days.</p>
+  </div>
+  <div class="proc-grid">
+    <div class="proc-item r"><div class="proc-step-num">01</div><div class="proc-icon-wrap">🎯</div><div class="proc-title">Discovery & Hook Strategy</div><div class="proc-desc">We analyse your brand, target audience, competitors, and current trends. We build a hook strategy designed specifically to make your reel stop the scroll in the first 2 seconds.</div><div class="proc-details"><div class="proc-detail">Brand audit & competitor analysis</div><div class="proc-detail">Hook framework & content angle</div><div class="proc-detail">Platform & algorithm briefing</div></div><div class="proc-bottom-bar"></div></div>
+    <div class="proc-item r d1"><div class="proc-step-num">02</div><div class="proc-icon-wrap">✍️</div><div class="proc-title">Script & Storyboard</div><div class="proc-desc">Our copywriters craft a scroll-stopping script with a powerful hook, engaging story arc, and a crystal-clear call-to-action. You review and approve before anything is filmed.</div><div class="proc-details"><div class="proc-detail">Scroll-stopping opening hook</div><div class="proc-detail">Shot-by-shot storyboard</div><div class="proc-detail">CTA & caption strategy</div></div><div class="proc-bottom-bar"></div></div>
+    <div class="proc-item r d2"><div class="proc-step-num">03</div><div class="proc-icon-wrap">🎬</div><div class="proc-title">Film & Edit</div><div class="proc-desc">Professional filming with cinematic color grading, trending audio sync, motion graphics, subtitles, and sound design. Every cut is timed for maximum retention.</div><div class="proc-details"><div class="proc-detail">4K color-graded footage</div><div class="proc-detail">Trending audio integration</div><div class="proc-detail">Motion graphics & text overlays</div></div><div class="proc-bottom-bar"></div></div>
+    <div class="proc-item r d3"><div class="proc-step-num">04</div><div class="proc-icon-wrap">🚀</div><div class="proc-title">Deliver & Optimise</div><div class="proc-desc">Final reel delivered in 9:16 optimised for Instagram. We also provide caption, hashtag strategy, and posting time recommendations for maximum reach.</div><div class="proc-details"><div class="proc-detail">9:16 Instagram-optimised export</div><div class="proc-detail">Caption & hashtag pack</div><div class="proc-detail">Best posting time analysis</div></div><div class="proc-bottom-bar"></div></div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="results s" id="results">
+  <div class="r" style="text-align:center">
+    <div class="s-label" style="justify-content:center"><div class="s-line"></div><div class="s-tag">The Numbers</div><div class="s-line"></div></div>
+    <h2 class="s-h2">Results Our Clients <em>Actually See</em></h2>
+  </div>
+  <div class="results-grid">
+    <div class="res-card r"><span class="res-icon">📈</span><div class="res-val">400%</div><div class="res-title">Average Follower Growth</div><div class="res-desc">Clients see an average 4x follower increase within 3 months of consistent reel content.</div></div>
+    <div class="res-card r d1"><span class="res-icon">👁️</span><div class="res-val">50M+</div><div class="res-title">Total Views Generated</div><div class="res-desc">Combined views across all our client Instagram Reels — and growing every week.</div></div>
+    <div class="res-card r d2"><span class="res-icon">💰</span><div class="res-val">8x</div><div class="res-title">Average ROI on Content</div><div class="res-desc">Clients report an average 8x return on their content investment within 6 months.</div></div>
+    <div class="res-card r d3"><span class="res-icon">🎯</span><div class="res-val">92%</div><div class="res-title">Client Retention Rate</div><div class="res-desc">92% of our clients renew their monthly packages — because the results speak for themselves.</div></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi s" id="testimonials">
+  <div class="r" style="text-align:center">
+    <div class="s-label" style="justify-content:center"><div class="s-line"></div><div class="s-tag">Client Stories</div><div class="s-line"></div></div>
+    <h2 class="s-h2">Clients Who <em>Went Viral</em></h2>
+  </div>
+  <div class="testi-grid">
+    <div class="tc r"><div class="tc-q">"</div><div class="tc-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div><p class="tc-text">Our first reel crossed 2 million views in 48 hours. We had to hire extra staff to handle the new customers. FrameUp's Instagram Reels have completely transformed our salon.</p><div class="tc-author"><div class="tc-ava" style="background:linear-gradient(135deg,#1a0819,#2d0f2a)">👩</div><div><div class="tc-name">Kavya Reddy</div><div class="tc-biz">Luxe Cuts Salon, Hyderabad</div></div></div><div class="tc-result"><span class="tc-r-icon">📊</span><span class="tc-r-text">Went from <b>1,200 to 34,000 followers</b> in 90 days</span></div></div>
+    <div class="tc r d1"><div class="tc-q">"</div><div class="tc-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div><p class="tc-text">The jewellery reels FrameUp creates look like they belong to international luxury brands. Our DMs and walk-ins have gone through the roof. Worth every rupee, ten times over.</p><div class="tc-author"><div class="tc-ava" style="background:linear-gradient(135deg,#0f0d00,#1d1a00)">👩‍💼</div><div><div class="tc-name">Priya Sharma</div><div class="tc-biz">Aurelia Fine Jewellery, Mumbai</div></div></div><div class="tc-result"><span class="tc-r-icon">💍</span><span class="tc-r-text"><b>+180% in-store walk-ins</b> attributed to Instagram Reels</span></div></div>
+    <div class="tc r d2"><div class="tc-q">"</div><div class="tc-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div><p class="tc-text">We had a reel hit 8 million views organically. Tables were booked out for three weeks. I genuinely can't imagine our marketing without FrameUp's reels now.</p><div class="tc-author"><div class="tc-ava" style="background:linear-gradient(135deg,#1a0900,#2d1500)">👨‍🍳</div><div><div class="tc-name">Rajesh Mehta</div><div class="tc-biz">Spice Garden Restaurant, Pune</div></div></div><div class="tc-result"><span class="tc-r-icon">🍽️</span><span class="tc-r-text">Fully booked 3 weeks in advance — <b>every single weekend</b></span></div></div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing s" id="pricing">
+  <div class="r" style="text-align:center">
+    <div class="s-label" style="justify-content:center"><div class="s-line"></div><div class="s-tag">Instagram Reels Pricing</div><div class="s-line"></div></div>
+    <h2 class="s-h2"><em>Simple Pricing</em> for Every Budget</h2>
+    <p style="color:var(--muted);max-width:420px;margin:.8rem auto 0;font-size:.88rem;line-height:1.8">No hidden fees. No long-term contracts. Cancel anytime.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="pr-card r">
+      <div class="pr-name">Starter</div>
+      <div class="pr-price"><span class="pr-cur">₹</span><span class="pr-amt">12,999</span></div>
+      <div class="pr-per">/month</div>
+      <div class="pr-desc">4 Reels per month. Perfect for small businesses starting out on Instagram.</div>
+      <ul class="pr-features">
+        <li class="check">4 Instagram Reels/month</li>
+        <li class="check">Scripting & Storyboard</li>
+        <li class="check">Trending audio sync</li>
+        <li class="check">Captions & subtitles</li>
+        <li class="check">2 revision rounds</li>
+        <li class="check">7-day turnaround</li>
+        <li class="dim">Dedicated creative director</li>
+        <li class="dim">Analytics report</li>
+        <li class="dim">Hashtag strategy</li>
+      </ul>
+      <a href="#contact" class="pr-cta">Get Started →</a>
+    </div>
+    <div class="pr-card feat r d1">
+      <div class="pr-pop">Most Popular</div>
+      <div class="pr-name">Growth</div>
+      <div class="pr-price"><span class="pr-cur">₹</span><span class="pr-amt">24,999</span></div>
+      <div class="pr-per">/month</div>
+      <div class="pr-desc">12 Reels per month. For brands serious about growing their Instagram presence.</div>
+      <ul class="pr-features">
+        <li class="check">12 Instagram Reels/month</li>
+        <li class="check">Scripting + Motion graphics</li>
+        <li class="check">Premium audio selection</li>
+        <li class="check">Captions, subtitles & covers</li>
+        <li class="check">Unlimited revisions</li>
+        <li class="check">5-day turnaround</li>
+        <li class="check">Dedicated creative director</li>
+        <li class="check">Monthly analytics report</li>
+        <li class="dim">Hashtag strategy</li>
+      </ul>
+      <a href="#contact" class="pr-cta">Get Started →</a>
+    </div>
+    <div class="pr-card r d2">
+      <div class="pr-name">Elite</div>
+      <div class="pr-price"><span class="pr-cur">₹</span><span class="pr-amt">49,999</span></div>
+      <div class="pr-per">/month</div>
+      <div class="pr-desc">25 Reels per month. Full-scale Instagram domination for established brands.</div>
+      <ul class="pr-features">
+        <li class="check">25 Instagram Reels/month</li>
+        <li class="check">Full production + strategy</li>
+        <li class="check">Custom motion graphics & brand kit</li>
+        <li class="check">All formats (Reels, Stories, Carousels)</li>
+        <li class="check">Unlimited revisions</li>
+        <li class="check">3-day turnaround</li>
+        <li class="check">Senior creative director</li>
+        <li class="check">Weekly analytics report</li>
+        <li class="check">Hashtag & posting strategy</li>
+      </ul>
+      <a href="#contact" class="pr-cta">Get Started →</a>
+    </div>
+  </div>
+  <p class="r" style="text-align:center;color:var(--muted);font-size:.78rem;margin-top:2rem">All plans include a free 30-min strategy call. Need a one-off reel? <a href="#contact" style="background:var(--ig-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;text-decoration:none;font-weight:700">One-time packages start at ₹4,999 →</a></p>
+</section>
+
+<!-- FAQ -->
+<section class="faq s" id="faq">
+  <div class="r" style="text-align:center">
+    <div class="s-label" style="justify-content:center"><div class="s-line"></div><div class="s-tag">FAQ</div><div class="s-line"></div></div>
+    <h2 class="s-h2">Frequently <em>Asked Questions</em></h2>
+  </div>
+  <div class="faq-grid r" id="faqGrid">
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">How long does it take to produce a Reel?</span><span class="faq-icon">+</span></div><div class="faq-a"><div class="faq-a-inner">Our standard turnaround is 5–7 business days from brief approval to final delivery. Elite plan clients get 3-day turnaround. Rush delivery (48hrs) is available at an additional fee.</div></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">Do you do the filming, or do I provide footage?</span><span class="faq-icon">+</span></div><div class="faq-a"><div class="faq-a-inner">Both options are available. We offer full production (filming + editing) for clients in Mumbai and select cities. For remote clients, we provide detailed shot lists and filming guidelines, then edit the footage you send us.</div></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">What format will my Reels be delivered in?</span><span class="faq-icon">+</span></div><div class="faq-a"><div class="faq-a-inner">All Reels are delivered in 9:16 vertical format (1080×1920), optimised specifically for Instagram Reels. We also provide horizontal 16:9 and square 1:1 versions if required for repurposing.</div></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">Can you use my own products / location for filming?</span><span class="faq-icon">+</span></div><div class="faq-a"><div class="faq-a-inner">Absolutely — in fact, that's what we recommend for authenticity. Reels featuring your actual products, space, and team always perform better. Our team works around your schedule for minimal disruption.</div></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">Will the music be copyright-safe for Instagram?</span><span class="faq-icon">+</span></div><div class="faq-a"><div class="faq-a-inner">Yes. We use Instagram's native trending audio library, licensed commercial tracks, or copyright-cleared music exclusively. We never use music that could cause your reel to be muted or removed by Instagram.</div></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">How many revisions are included?</span><span class="faq-icon">+</span></div><div class="faq-a"><div class="faq-a-inner">Starter plans include 2 rounds of revisions. Growth and Elite plans include unlimited revisions until you're completely satisfied. We don't consider a reel done until you love it.</div></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">Do you offer a content calendar / posting strategy?</span><span class="faq-icon">+</span></div><div class="faq-a"><div class="faq-a-inner">Yes! Growth and Elite plan clients receive a monthly content calendar, optimal posting time analysis, and a hashtag strategy with each batch of reels. We make it as easy as hitting publish.</div></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">Can I cancel my monthly subscription?</span><span class="faq-icon">+</span></div><div class="faq-a"><div class="faq-a-inner">Yes, you can cancel anytime with 15 days' notice before your next billing cycle. There are no long-term contracts or cancellation fees. We believe our results should be reason enough to stay.</div></div></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-band s" id="contact">
+  <div class="cta-glow"></div>
+  <div class="cta-ring1"></div>
+  <div class="cta-ring2"></div>
+  <div class="s-label r" style="justify-content:center"><div class="s-line"></div><div class="s-tag">Ready to Go Viral?</div><div class="s-line"></div></div>
+  <h2 class="r">Your Business Deserves<br>Reels That <i>Actually Work.</i></h2>
+  <p class="r">Let's create Instagram Reels that stop the scroll, grow your audience, and drive real business results — starting this week.</p>
+  <div class="cta-band-actions r">
+    <a href="/cdn-cgi/l/email-protection#375f525b5b58775145565a52424719444342535e58" class="btn-ig">Start Your Reels Project <span>→</span></a>
+    <a href="frameup-website.html" class="cta-outline">← Back to FrameUp</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft">
+    <div class="ft-brand">
+      <div class="ft-logo"><b>FRAME</b>UP</div>
+      <p>India's leading Instagram Reels production studio. Cinematic, algorithm-first content for every business.</p>
+      <div class="ft-pill">📷 Instagram Reels Specialists</div>
+    </div>
+    <div class="ft-col"><h5>This Service</h5><ul><li><a href="#">Product Showcase Reels</a></li><li><a href="#">Transformation Reels</a></li><li><a href="#">BTS & Story Reels</a></li><li><a href="#">Trending Audio Reels</a></li><li><a href="#">Event & Launch Reels</a></li></ul></div>
+    <div class="ft-col"><h5>Also Available</h5><ul><li><a href="youtube-shorts.html">YouTube Shorts →</a></li><li><a href="#">TikTok Videos</a></li><li><a href="#">Monthly Packages</a></li><li><a href="#">Brand Strategy</a></li></ul></div>
+    <div class="ft-col"><h5>Company</h5><ul><li><a href="frameup-website.html">← Home</a></li><li><a href="#">Portfolio</a></li><li><a href="#">About Us</a></li><li><a href="#">Contact</a></li></ul></div>
+  </div>
+  <div class="ft-bottom">
+    <p>© 2024 FrameUp Studio — Instagram Reels Production</p>
+    <a href="frameup-website.html" class="ft-back">← Back to Main Site</a>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+/* cursor */
+let mx=0,my=0,ox=0,oy=0;
+const cur=document.getElementById('cur'),curO=document.getElementById('curO');
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.cssText=`left:${mx-4}px;top:${my-4}px`});
+setInterval(()=>{ox+=(mx-ox)*.1;oy+=(my-oy)*.1;curO.style.cssText=`left:${ox-18}px;top:${oy-18}px`},10);
+document.querySelectorAll('a,button,.port-item,.ind-card,.ww-card,.pr-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.transform='scale(2.5)';curO.style.width='50px';curO.style.height='50px';curO.style.borderColor='var(--ig)'});
+  el.addEventListener('mouseleave',()=>{cur.style.transform='scale(1)';curO.style.width='36px';curO.style.height='36px';curO.style.borderColor='rgba(225,48,108,.4)'});
+});
+/* nav */
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('stuck',scrollY>80));
+/* reveal */
+const obs=new IntersectionObserver(e=>e.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');obs.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.r,.rl,.rr').forEach(el=>obs.observe(el));
+/* portfolio filter */
+function pFilter(t,btn){
+  document.querySelectorAll('.pf-btn').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
+  document.querySelectorAll('.port-item').forEach(i=>{const s=t==='all'||i.dataset.t===t;i.style.opacity=s?'1':'0.15';i.style.transform=s?'':'scale(.95)';i.style.transition='all .4s';i.style.pointerEvents=s?'':'none'});
+}
+/* FAQ */
+function toggleFaq(el){
+  const item=el.parentElement;const was=item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));
+  if(!was)item.classList.add('open');
+}
+/* smooth scroll */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const t=docum
+function toggleMob(){document.getElementById('navMob').classList.toggle('open');document.getElementById('mobMenu').classList.toggle('open');document.body.style.overflow=document.getElementById('mobMenu').classList.contains('open')?'hidden':'';}
+</script></body></html>

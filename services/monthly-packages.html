@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monthly Content Packages — FrameUp Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600;1,700&family=Syne:wght@400;500;600;700;800&family=Syne+Mono&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ink:#04080A;--deep:#07090C;--panel:#0B0F12;--card:#0F1418;--card2:#131A1E;
+  --em:#00C896;--em2:#00E6AC;--em3:#008F6B;
+  --em-glow:rgba(0,200,150,.18);--em-dim:rgba(0,200,150,.07);
+  --em-border:rgba(0,200,150,.14);--em-border-h:rgba(0,200,150,.45);
+  --em-grad:linear-gradient(135deg,#00C896 0%,#00E6AC 60%,#008F6B 100%);
+  --em-grad2:linear-gradient(135deg,rgba(0,200,150,.1) 0%,transparent 100%);
+  --text:#EFF2F0;--muted:#697D78;--muted2:#94ADA6;--white:#F7FAF8;
+  --border:rgba(0,200,150,.12);
+}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--text);font-family:'Syne',sans-serif;overflow-x:hidden;cursor:none}
+body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at center,transparent 50%,rgba(4,8,10,.7) 100%);pointer-events:none;z-index:999}
+#noise{position:fixed;inset:0;pointer-events:none;z-index:998;opacity:.028;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E")}
+.grid-bg{position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(rgba(0,200,150,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(0,200,150,.022) 1px,transparent 1px);background-size:80px 80px}
+.cur{width:8px;height:8px;background:var(--em);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transition:transform .1s;mix-blend-mode:screen}
+.cur-o{width:36px;height:36px;border:1px solid rgba(0,200,150,.4);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transition:all .3s}
+nav{position:fixed;top:0;left:0;right:0;z-index:800;padding:1.5rem 5rem;display:flex;align-items:center;justify-content:space-between;transition:all .5s}
+nav.stuck{padding:1rem 5rem;background:rgba(4,8,10,.96);border-bottom:1px solid var(--em-border);backdrop-filter:blur(12px)}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;letter-spacing:.25em;color:var(--white);text-decoration:none}
+.logo b{font-weight:700;color:var(--em)}
+.nav-links{display:flex;gap:2.5rem}
+.nav-links a{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);text-decoration:none;font-weight:600;transition:color .3s}
+.nav-links a:hover{color:var(--text)}
+.nav-r{display:flex;align-items:center;gap:1.2rem}
+.nav-back{font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);text-decoration:none;font-weight:600;transition:color .3s}
+.nav-back:hover{color:var(--em)}
+.nav-cta{padding:.6rem 1.5rem;font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;font-weight:800;text-decoration:none;background:var(--em);color:var(--ink);transition:all .3s;font-family:'Syne',sans-serif}
+.nav-cta:hover{background:var(--em2);transform:translateY(-1px);box-shadow:0 8px 30px rgba(0,200,150,.3)}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:55% 45%;align-items:center;position:relative;overflow:hidden;padding-top:5rem}
+.hero-glow{position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(0,200,150,.08) 0%,transparent 70%);top:-100px;right:-100px;pointer-events:none;animation:gP 7s ease-in-out infinite}
+@keyframes gP{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+.hero-left{padding:0 5rem;position:relative;z-index:2}
+.hero-badge{display:inline-flex;align-items:center;gap:.75rem;margin-bottom:2.5rem;animation:fU .8s ease both}
+.hb-icon{width:38px;height:38px;background:var(--em-dim);border:1px solid var(--em-border-h);display:flex;align-items:center;justify-content:center;font-size:1rem}
+.hb-text{font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--em);font-weight:700}
+.hb-sep{width:1px;height:18px;background:var(--em-border)}
+.hb-sub{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.h1{font-family:'Cormorant Garamond',serif;line-height:.92;margin-bottom:2rem;animation:fU .8s .15s ease both}
+.h1 .la{display:block;font-size:clamp(2rem,4vw,4.2rem);font-weight:300;color:var(--muted2)}
+.h1 .lb{display:block;font-size:clamp(4rem,7vw,7.2rem);font-weight:700;font-style:italic;line-height:.88;color:var(--em)}
+.h1 .lc{display:block;font-size:clamp(2.5rem,5vw,5rem);font-weight:700;color:var(--white)}
+.hero-desc{font-size:.92rem;color:var(--muted);line-height:1.9;max-width:460px;margin-bottom:3rem;animation:fU .8s .3s ease both}
+.hero-ctas{display:flex;align-items:center;gap:2rem;margin-bottom:4rem;animation:fU .8s .45s ease both}
+.btn-em{padding:1.1rem 2.8rem;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:800;text-decoration:none;background:var(--em);color:var(--ink);display:inline-flex;align-items:center;gap:.9rem;transition:all .3s;font-family:'Syne',sans-serif;position:relative;overflow:hidden}
+.btn-em::before{content:'';position:absolute;inset:0;background:rgba(255,255,255,.15);transform:translateX(-100%);transition:transform .4s}
+.btn-em:hover::before{transform:translateX(0)}
+.btn-em:hover{transform:translateY(-3px);box-shadow:0 20px 50px rgba(0,200,150,.3)}
+.btn-g{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);text-decoration:none;font-weight:600;display:flex;align-items:center;gap:.7rem;transition:color .3s}
+.btn-g:hover{color:var(--em)}
+.btn-gr{width:44px;height:44px;border:1px solid var(--em-border-h);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.9rem;transition:all .3s}
+.btn-g:hover .btn-gr{background:var(--em-dim);border-color:var(--em)}
+.trust-strip{display:flex;gap:2.5rem;padding-top:3rem;border-top:1px solid var(--em-border);animation:fU .8s .6s ease both;flex-wrap:wrap}
+.ts-i{display:flex;align-items:center;gap:.75rem}
+.ts-ico{font-size:1.2rem}
+.ts-t{font-size:.75rem;font-weight:600}
+.ts-s{font-size:.62rem;color:var(--muted);margin-top:.1rem}
+@keyframes fU{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+/* CALENDAR VISUAL */
+.hero-right{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;padding:8rem 3rem 4rem 0}
+.cal-stage{position:relative;width:380px}
+.cal-badge{position:absolute;top:-20px;right:-20px;background:var(--em);color:var(--ink);padding:.8rem 1.2rem;z-index:5;text-align:center;box-shadow:0 8px 30px rgba(0,200,150,.3);animation:bF 4s ease-in-out infinite}
+@keyframes bF{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.cb-v{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;line-height:1}
+.cb-l{font-size:.5rem;letter-spacing:.15em;text-transform:uppercase;font-weight:800;margin-top:.1rem}
+.cal{background:var(--card);border:1px solid var(--em-border);overflow:hidden;box-shadow:0 50px 100px rgba(0,0,0,.6),0 0 60px rgba(0,200,150,.07)}
+.cal-h{background:var(--panel);padding:1.2rem 1.5rem;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--em-border)}
+.cal-m{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700;color:var(--em)}
+.cal-dh-row{display:grid;grid-template-columns:repeat(7,1fr);padding:.6rem 1rem;gap:2px}
+.cdh{font-size:.55rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:center;font-weight:700}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;padding:.5rem 1rem 1.2rem}
+.cc{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;transition:all .3s}
+.cc .n{font-size:.62rem;font-weight:600;color:var(--muted2);line-height:1;z-index:1}
+.cc.other .n{color:rgba(255,255,255,.15)}
+.cc.has{background:var(--em-dim);border:1px solid var(--em-border)}
+.cc.has .n{color:var(--em);font-weight:800}
+.cc.has::after{position:absolute;bottom:1px;right:2px;font-size:.5rem}
+.cc.r::after{content:'📱'}
+.cc.sh::after{content:'▶';color:var(--em)}
+.cc.f::after{content:'🎬'}
+.cc.today{background:var(--em)}
+.cc.today .n{color:var(--ink);font-weight:800}
+.del-panel{background:var(--card);border:1px solid var(--em-border);border-top:none}
+.del-h{padding:.8rem 1.2rem;border-bottom:1px solid var(--em-border);display:flex;align-items:center;gap:.6rem}
+.del-dot{width:6px;height:6px;border-radius:50%;background:var(--em);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.6)}}
+.del-title-t{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--em);font-weight:700}
+.del-i{padding:.75rem 1.2rem;display:flex;align-items:center;gap:.9rem;border-bottom:1px solid rgba(0,200,150,.06);transition:background .3s}
+.del-i:last-child{border-bottom:none}
+.del-i:hover{background:var(--em-dim)}
+.del-em{font-size:1.1rem;flex:0 0 auto}
+.del-inf{flex:1;min-width:0}
+.del-n{font-size:.73rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.del-d{font-size:.57rem;color:var(--muted);font-family:'Syne Mono',monospace;margin-top:.1rem}
+.dp{font-size:.5rem;letter-spacing:.1em;text-transform:uppercase;padding:.25rem .6rem;font-weight:800;white-space:nowrap;flex:0 0 auto}
+.dp-r{background:rgba(225,48,108,.1);color:#E1306C;border:1px solid rgba(225,48,108,.2)}
+.dp-s{background:rgba(255,0,0,.08);color:#FF4444;border:1px solid rgba(255,0,0,.15)}
+.dp-f{background:var(--em-dim);color:var(--em);border:1px solid var(--em-border)}
+
+/* TICKER */
+.ticker{overflow:hidden;padding:.75rem 0;border-top:1px solid var(--em-border);border-bottom:1px solid var(--em-border);position:relative;z-index:10}
+.ticker::before,.ticker::after{content:'';position:absolute;top:0;bottom:0;width:120px;z-index:1;pointer-events:none}
+.ticker::before{left:0;background:linear-gradient(to right,var(--ink),transparent)}
+.ticker::after{right:0;background:linear-gradient(to left,var(--ink),transparent)}
+.tt{display:flex;width:max-content;animation:tS 30s linear infinite}
+.ti{display:flex;align-items:center;gap:2rem;padding:0 2rem;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);white-space:nowrap;font-weight:600}
+.ts{width:4px;height:4px;border-radius:50%;background:var(--em);opacity:.7}
+@keyframes tS{to{transform:translateX(-50%)}}
+
+/* GENERIC */
+.s{position:relative;z-index:5}
+.sp{padding:9rem 5rem}
+.sl{display:flex;align-items:center;gap:1rem;margin-bottom:1rem}
+.sll{height:1px;width:30px;background:var(--em);opacity:.7}
+.slt{font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;color:var(--em);font-weight:700}
+.sh2{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,4vw,3.8rem);font-weight:700;line-height:1.05;font-style:italic}
+.sh2 em{font-style:normal;color:var(--em)}
+.sh2 .ghost{-webkit-text-stroke:1px rgba(0,200,150,.22);-webkit-text-fill-color:transparent;font-style:normal}
+.divider{height:1px;background:linear-gradient(to right,transparent,rgba(0,200,150,.18),transparent)}
+.r{opacity:0;transform:translateY(45px);transition:all .9s cubic-bezier(.16,1,.3,1)}
+.r.on{opacity:1;transform:translateY(0)}
+.rl{opacity:0;transform:translateX(-50px);transition:all .9s cubic-bezier(.16,1,.3,1)}
+.rl.on{opacity:1;transform:translateX(0)}
+.rr{opacity:0;transform:translateX(50px);transition:all .9s cubic-bezier(.16,1,.3,1)}
+.rr.on{opacity:1;transform:translateX(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+
+/* WHY MONTHLY */
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--em-border);margin-top:4rem}
+.wc{background:var(--panel);padding:3rem 2.2rem;position:relative;overflow:hidden;transition:all .4s}
+.wc::before{content:'';position:absolute;inset:0;background:var(--em-grad2);opacity:0;transition:opacity .4s}
+.wc:hover{background:var(--card2)}
+.wc:hover::before{opacity:1}
+.wc-n{position:absolute;bottom:-10px;right:0;font-family:'Cormorant Garamond',serif;font-size:7rem;font-weight:700;color:rgba(0,200,150,.04);line-height:1;pointer-events:none;transition:color .4s}
+.wc:hover .wc-n{color:rgba(0,200,150,.08)}
+.wc-ico{font-size:2.5rem;margin-bottom:1.5rem;display:block;transition:transform .4s;position:relative;z-index:1}
+.wc:hover .wc-ico{transform:scale(1.12) rotate(-6deg)}
+.wc-t{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:700;margin-bottom:.8rem;transition:color .3s;position:relative;z-index:1}
+.wc:hover .wc-t{color:var(--em)}
+.wc-d{font-size:.82rem;color:var(--muted);line-height:1.8;position:relative;z-index:1}
+.wc-bar{position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--em-grad);transform:scaleX(0);transform-origin:left;transition:transform .55s}
+.wc:hover .wc-bar{transform:scaleX(1)}
+
+/* INCLUDED */
+.inc-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:4rem}
+.inc-c{background:var(--panel);border:1px solid var(--em-border);padding:2.5rem;position:relative;overflow:hidden;transition:all .4s}
+.inc-c:hover{border-color:var(--em-border-h);transform:translateX(6px)}
+.inc-c::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--em-grad);transform:scaleY(0);transform-origin:top;transition:transform .5s}
+.inc-c:hover::before{transform:scaleY(1)}
+.inc-ico{width:50px;height:50px;background:var(--em-dim);border:1px solid var(--em-border);display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:1.5rem;transition:all .4s}
+.inc-c:hover .inc-ico{background:var(--em-glow);border-color:var(--em-border-h)}
+.inc-t{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:700;margin-bottom:.6rem;transition:color .3s}
+.inc-c:hover .inc-t{color:var(--em)}
+.inc-d{font-size:.82rem;color:var(--muted);line-height:1.8}
+.inc-l{margin-top:1rem;display:flex;flex-direction:column;gap:.5rem}
+.il{display:flex;align-items:center;gap:.75rem;font-size:.76rem;color:var(--muted2)}
+.il::before{content:'✓';color:var(--em);font-weight:800;font-size:.72rem;flex:0 0 auto}
+
+/* PACKAGES */
+.pkg-toggle{display:flex;align-items:center;justify-content:center;gap:1.5rem;margin:3rem 0 4rem}
+.ptl{font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);font-weight:600;transition:color .3s}
+.ptl.on{color:var(--text)}
+.pt-sw{width:52px;height:26px;background:var(--card2);border:1px solid var(--em-border);border-radius:13px;position:relative;cursor:pointer;transition:all .3s}
+.pt-sw.on{background:var(--em-dim);border-color:var(--em-border-h)}
+.pt-kn{width:18px;height:18px;background:var(--muted);border-radius:50%;position:absolute;top:3px;left:3px;transition:all .3s}
+.pt-sw.on .pt-kn{transform:translateX(26px);background:var(--em)}
+.save-t{background:rgba(0,200,150,.15);color:var(--em);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;padding:.25rem .7rem;font-weight:700}
+.pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.pk{background:var(--panel);border:1px solid var(--em-border);padding:2.8rem 2.5rem;position:relative;overflow:hidden;transition:all .4s}
+.pk:hover{transform:translateY(-6px);border-color:var(--em-border-h)}
+.pk.feat{border-color:rgba(0,200,150,.5);background:var(--card2)}
+.pk::before{content:'';position:absolute;inset:0;background:var(--em-grad2);opacity:0;transition:opacity .4s}
+.pk.feat::before,.pk:hover::before{opacity:1}
+.pk-pop{position:absolute;top:1.5rem;right:1.5rem;font-size:.55rem;letter-spacing:.15em;text-transform:uppercase;font-weight:800;padding:.3rem .8rem;background:var(--em);color:var(--ink)}
+.pk-name{font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--em);font-weight:700;margin-bottom:1rem}
+.pk-pr{margin-bottom:.3rem;position:relative;z-index:1}
+.pk-cur{font-size:1.5rem;font-weight:700;color:var(--text);vertical-align:top;line-height:2}
+.pk-amt{font-family:'Cormorant Garamond',serif;font-size:4rem;font-weight:700;color:var(--white);line-height:1;transition:all .35s}
+.pk-per{font-size:.75rem;color:var(--muted)}
+.pk-desc{font-size:.8rem;color:var(--muted);line-height:1.7;padding-bottom:2rem;border-bottom:1px solid var(--em-border);margin-bottom:1.2rem;position:relative;z-index:1}
+.pk-plat{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.5rem;position:relative;z-index:1}
+.pp{font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;padding:.28rem .7rem;font-weight:700;border:1px solid var(--em-border);color:var(--muted)}
+.pp.ig{background:rgba(225,48,108,.1);color:#E1306C;border-color:rgba(225,48,108,.2)}
+.pp.yt{background:rgba(255,0,0,.08);color:#FF4444;border-color:rgba(255,0,0,.15)}
+.pp.tt{background:var(--em-dim);color:var(--em);border-color:var(--em-border)}
+.pk-fl{list-style:none;display:flex;flex-direction:column;gap:.8rem;margin-bottom:2.5rem;position:relative;z-index:1}
+.pk-fl li{display:flex;align-items:flex-start;gap:.75rem;font-size:.79rem;color:var(--text);line-height:1.4}
+.pk-fl li.ck::before{content:'✓';color:var(--em);font-weight:800;font-size:.75rem;flex:0 0 auto;margin-top:.05rem}
+.pk-fl li.dim{color:var(--muted)}
+.pk-fl li.dim::before{content:'—';color:var(--muted);font-weight:400;flex:0 0 auto}
+.pk-cta{display:block;padding:1rem;text-align:center;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:800;text-decoration:none;transition:all .3s;font-family:'Syne',sans-serif;border:1px solid var(--em-border);color:var(--text);position:relative;z-index:1}
+.pk.feat .pk-cta,.pk-cta:hover{background:var(--em);color:var(--ink);border-color:transparent}
+.pk-cnt{position:absolute;bottom:0;right:0;padding:.5rem 1rem;background:var(--em-dim);border-top:1px solid var(--em-border);border-left:1px solid var(--em-border);font-family:'Syne Mono',monospace;font-size:.65rem;font-weight:700;color:var(--em)}
+
+/* WORKFLOW */
+.wf-line{display:flex;flex-direction:column;gap:0;margin-top:4rem;position:relative}
+.wf-line::before{content:'';position:absolute;left:39px;top:45px;bottom:45px;width:1px;background:linear-gradient(to bottom,var(--em),rgba(0,200,150,.05));pointer-events:none}
+.wf-row{display:grid;grid-template-columns:80px 1fr;gap:2.5rem;padding:2.5rem 0;border-top:1px solid rgba(0,200,150,.08);transition:all .4s;position:relative}
+.wf-row:last-child{border-bottom:1px solid rgba(0,200,150,.08)}
+.wf-row:hover{padding-left:1.5rem}
+.wf-dot-wrap{display:flex;flex-direction:column;align-items:center;gap:.5rem;padding-top:.4rem}
+.wf-dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--em);background:var(--ink);display:flex;align-items:center;justify-content:center;position:relative;z-index:1;transition:all .4s}
+.wf-row:hover .wf-dot{background:var(--em)}
+.wf-dot-i{width:6px;height:6px;border-radius:50%;background:var(--em);transition:background .4s}
+.wf-row:hover .wf-dot-i{background:var(--ink)}
+.wf-wl{font-family:'Syne Mono',monospace;font-size:.55rem;color:var(--muted);letter-spacing:.1em;text-align:center;margin-top:.3rem}
+.wf-cat{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--em);font-weight:700;margin-bottom:.5rem}
+.wf-t{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;margin-bottom:.5rem;transition:color .3s}
+.wf-row:hover .wf-t{color:var(--em)}
+.wf-d{font-size:.83rem;color:var(--muted);line-height:1.8;max-width:580px;margin-bottom:1rem}
+.wf-tags{display:flex;gap:.5rem;flex-wrap:wrap}
+.wf-tag{font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;background:var(--em-dim);color:var(--em);border:1px solid var(--em-border);padding:.3rem .8rem;font-weight:700}
+
+/* RESULTS */
+.res-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--em-border);margin-top:4rem}
+.rc{background:var(--panel);padding:2.5rem 2rem;text-align:center;transition:all .4s;position:relative;overflow:hidden}
+.rc::before{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--em-grad);transform:scaleX(0);transform-origin:left;transition:transform .5s}
+.rc:hover::before{transform:scaleX(1)}
+.rc:hover{background:var(--card2)}
+.rc-ico{font-size:2rem;margin-bottom:.8rem;display:block}
+.rc-v{font-family:'Cormorant Garamond',serif;font-size:3.2rem;font-weight:700;line-height:1;color:var(--em);margin-bottom:.4rem}
+.rc-t{font-size:.78rem;font-weight:700;margin-bottom:.3rem}
+.rc-d{font-size:.7rem;color:var(--muted);line-height:1.6}
+
+/* COMPARE */
+.cmp{border:1px solid var(--em-border);margin-top:4rem}
+.cmp-h{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;background:var(--panel);border-bottom:1px solid var(--em-border)}
+.cmp-hc{padding:1.3rem 1.8rem;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.cmp-hc.hl{color:var(--em)}
+.cmp-r{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;border-bottom:1px solid rgba(0,200,150,.07);transition:background .3s}
+.cmp-r:last-child{border-bottom:none}
+.cmp-r:hover{background:var(--em-dim)}
+.cmp-c{padding:1.1rem 1.8rem;font-size:.82rem;display:flex;align-items:center}
+.cmp-c.ft{color:var(--muted);font-weight:500}
+.cmp-c.y{color:var(--em);font-weight:700}
+.cmp-c.n{color:var(--muted2);font-size:.75rem}
+.cmp-c.m{color:rgba(255,185,0,.8);font-size:.8rem}
+
+/* TESTIMONIALS */
+.tc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:4rem}
+.tc{background:var(--panel);border:1px solid var(--em-border);padding:2.5rem;position:relative;transition:all .4s}
+.tc:hover{border-color:var(--em-border-h);transform:translateY(-5px)}
+.tc-q{font-family:'Cormorant Garamond',serif;font-size:4rem;color:rgba(0,200,150,.08);position:absolute;top:.8rem;right:1.5rem;font-weight:700;font-style:italic;line-height:1}
+.tc-stars{display:flex;gap:.25rem;margin-bottom:1.2rem}
+.tc-stars span{font-size:.7rem;color:var(--em)}
+.tc-tx{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-style:italic;color:var(--text);line-height:1.85;margin-bottom:2rem}
+.tc-au{display:flex;align-items:center;gap:.9rem}
+.tc-av{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;border:1px solid var(--em-border);flex:0 0 44px}
+.tc-n{font-size:.85rem;font-weight:700}
+.tc-b{font-size:.62rem;color:var(--em);margin-top:.15rem;font-weight:700}
+.tc-res{margin-top:1.5rem;padding:1rem 1.2rem;background:var(--em-dim);border:1px solid rgba(0,200,150,.12);display:flex;align-items:center;gap:.75rem}
+.tc-rt{font-size:.72rem;color:var(--text);line-height:1.4}
+.tc-rt b{color:var(--em)}
+
+/* FAQ */
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:4rem}
+.fi{background:var(--panel);border:1px solid var(--em-border);overflow:hidden;transition:border-color .3s}
+.fi.open{border-color:var(--em-border-h)}
+.fq{padding:1.8rem 2rem;display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:1rem;transition:background .3s}
+.fi.open .fq{background:var(--em-dim)}
+.fq-t{font-size:.9rem;font-weight:700;line-height:1.4}
+.f-ico{width:28px;height:28px;border:1px solid var(--em-border);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--em);font-size:.8rem;flex:0 0 28px;transition:all .3s;font-family:'Syne Mono',monospace}
+.fi.open .f-ico{background:var(--em);color:var(--ink);border-color:transparent;transform:rotate(45deg)}
+.fa{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.16,1,.3,1)}
+.fi.open .fa{max-height:300px}
+.fa-i{padding:0 2rem 1.8rem;font-size:.84rem;color:var(--muted);line-height:1.85}
+
+/* CTA */
+.cta-band{padding:10rem 5rem;text-align:center;position:relative;overflow:hidden;background:linear-gradient(135deg,#04080A 0%,#08100E 50%,#04080A 100%)}
+.cta-glow{position:absolute;width:800px;height:800px;border-radius:50%;background:radial-gradient(circle,rgba(0,200,150,.07) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.cta-band h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,5vw,5.5rem);font-weight:700;line-height:1;margin-bottom:1.5rem;position:relative;z-index:1;font-style:italic}
+.cta-band h2 i{font-style:normal;color:var(--em)}
+.cta-band p{color:var(--muted);font-size:.95rem;margin-bottom:3rem;position:relative;z-index:1;max-width:440px;margin-left:auto;margin-right:auto;line-height:1.8}
+.cta-btns{display:flex;justify-content:center;gap:1.5rem;position:relative;z-index:1;flex-wrap:wrap}
+.cta-out{padding:1.1rem 2.5rem;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:800;text-decoration:none;border:1px solid var(--em-border-h);color:var(--em);transition:all .3s;font-family:'Syne',sans-serif}
+.cta-out:hover{background:var(--em-dim)}
+
+/* FOOTER */
+footer{background:var(--deep);border-top:1px solid var(--em-border);padding:4rem 5rem 2.5rem}
+.ft-g{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:4rem;padding-bottom:3rem;border-bottom:1px solid var(--em-border)}
+.ft-logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;letter-spacing:.25em;color:var(--white);margin-bottom:1rem}
+.ft-logo b{font-weight:700;color:var(--em)}
+.ft-brand p{font-size:.8rem;color:var(--muted);line-height:1.8;max-width:240px;margin-bottom:1.2rem}
+.ft-pill{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem .8rem;border:1px solid var(--em-border);font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;color:var(--em);font-weight:700}
+.ft-col h5{font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;color:var(--em);font-weight:700;margin-bottom:1.5rem}
+.ft-col ul{list-style:none;display:flex;flex-direction:column;gap:.8rem}
+.ft-col ul a{font-size:.8rem;color:var(--muted);text-decoration:none;transition:color .3s;display:flex;align-items:center;gap:.5rem}
+.ft-col ul a::before{content:'';width:10px;height:1px;background:rgba(0,200,150,.3);flex:0 0 auto;transition:all .3s}
+.ft-col ul a:hover{color:var(--text)}
+.ft-col ul a:hover::before{width:16px;background:var(--em)}
+.ft-bot{display:flex;justify-content:space-between;align-items:center;padding-top:2rem;flex-wrap:wrap;gap:1rem}
+.ft-bot p,.ft-back{font-size:.7rem;color:var(--muted)}
+.ft-back{text-decoration:none;transition:color .3s}
+.ft-back:hover{color:var(--em)}
+
+/* HAMBURGER MENU */
+.nav-mob{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:.5rem;z-index:900}
+.nav-mob span{width:22px;height:2px;background:var(--text);transition:all .3s;display:block}
+.nav-mob.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-mob.open span:nth-child(2){opacity:0;transform:scaleX(0)}
+.nav-mob.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mob-menu{display:none;position:fixed;inset:0;background:rgba(4,8,10,.97);z-index:850;flex-direction:column;align-items:center;justify-content:center;gap:2rem;backdrop-filter:blur(20px)}
+.mob-menu.open{display:flex}
+.mob-menu a{font-size:1.5rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);text-decoration:none;font-weight:600;transition:color .3s}
+.mob-menu a:hover{color:var(--em)}
+.mob-menu .mob-cta{margin-top:1rem;padding:1rem 2.5rem;background:var(--em);color:var(--ink);font-weight:800;font-size:.9rem;letter-spacing:.15em;text-transform:uppercase}
+
+@media(max-width:1100px){
+  nav,nav.stuck{padding:1.2rem 3rem}
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .hero-left{padding:8rem 3rem 3rem}
+  .hero-right{display:none}
+  .sp,.cta-band{padding:6rem 3rem}
+  footer{padding:3rem 3rem 2rem}
+  .why-grid{grid-template-columns:repeat(2,1fr)}
+  .inc-grid{grid-template-columns:1fr 1fr}
+  .cmp-h,.cmp-r{grid-template-columns:2fr 1fr 1fr 1fr}
+  .pkg-grid{grid-template-columns:1fr;max-width:420px;margin-left:auto;margin-right:auto}
+  .res-grid{grid-template-columns:repeat(2,1fr)}
+  .tc-grid{grid-template-columns:1fr}
+  .faq-grid{grid-template-columns:1fr}
+  .ft-g{grid-template-columns:1fr 1fr;gap:2.5rem}
+  .wf-row{grid-template-columns:60px 1fr;gap:1.5rem}
+  .wf-line::before{left:29px}
+}
+@media(max-width:768px){
+  nav,nav.stuck{padding:1rem 1.5rem}
+  .nav-links{display:none}
+  .nav-back{display:none}
+  .nav-mob{display:flex}
+  .hero-left{padding:7rem 1.5rem 2.5rem}
+  .hero-badge{margin-bottom:1.5rem}
+  .hero-ctas{flex-direction:column;align-items:flex-start;gap:1.2rem}
+  .trust-strip{gap:1.2rem}
+  .ts-i{flex-direction:column;align-items:flex-start;gap:.3rem}
+  .sp,.cta-band{padding:4.5rem 1.5rem}
+  footer{padding:2.5rem 1.5rem 1.5rem}
+  .why-grid,.inc-grid{grid-template-columns:1fr}
+  .res-grid{grid-template-columns:1fr 1fr}
+  .ft-g{grid-template-columns:1fr}
+  .cmp-h,.cmp-r{grid-template-columns:1.5fr 1fr 1fr;font-size:.7rem}
+  .cmp-hc:nth-child(4),.cmp-c:nth-child(4){display:none}
+  .cmp-c{padding:.8rem 1rem}
+  .pkg-grid{max-width:100%}
+  .pk{padding:2rem 1.5rem}
+  .wf-row{grid-template-columns:50px 1fr;gap:1rem;padding:1.8rem 0}
+  .wf-line::before{left:24px}
+  .wf-tags{gap:.35rem}
+  .tc-grid{grid-template-columns:1fr}
+  .faq-grid{grid-template-columns:1fr}
+  .ft-g{grid-template-columns:1fr}
+  .ft-bot{flex-direction:column;gap:.5rem;text-align:center}
+  .cta-btns{flex-direction:column;align-items:center}
+  .nav-cta{padding:.5rem 1rem;font-size:.62rem}
+  .sh2{font-size:clamp(1.8rem,6vw,3rem)}
+}
+@media(max-width:480px){
+  nav,nav.stuck{padding:.9rem 1.2rem}
+  .sp,.cta-band{padding:3.5rem 1.2rem}
+  footer{padding:2rem 1.2rem 1.2rem}
+  .hero-left{padding:6rem 1.2rem 2rem}
+  .res-grid{grid-template-columns:1fr}
+  .why-grid,.inc-grid,.pkg-grid,.tc-grid,.faq-grid{grid-template-columns:1fr}
+  .inc-c{padding:1.8rem 1.5rem}
+  .pk{padding:1.8rem 1.2rem}
+  .wc{padding:2rem 1.5rem}
+  .trust-strip{flex-direction:column;gap:1rem}
+  .cmp-h,.cmp-r{grid-template-columns:1.2fr 1fr}
+  .cmp-hc:nth-child(3),.cmp-hc:nth-child(4),.cmp-c:nth-child(3),.cmp-c:nth-child(4){display:none}
+  .wf-row{grid-template-columns:40px 1fr;gap:.8rem}
+  .wf-line::before{left:19px}
+  .ft-g{gap:2rem}
+}
+</style>
+</head>
+<body>
+<div id="noise"></div><div class="grid-bg"></div>
+<div class="cur" id="cur"></div><div class="cur-o" id="curO"></div>
+
+<nav id="nav">
+  <a href="frameup-website.html" class="logo"><b>FRAME</b>UP</a>
+  <div class="nav-links">
+    <a href="#why">Why Monthly</a><a href="#included">Included</a>
+    <a href="#packages">Packages</a><a href="#workflow">Workflow</a><a href="#faq">FAQ</a>
+  </div>
+  <div class="nav-r">
+    <a href="frameup-website.html" class="nav-back">← Home</a>
+    <a href="#packages" class="nav-cta">Choose a Plan</a>
+    <div class="nav-mob" id="navMob" onclick="toggleMob()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+<div class="mob-menu" id="mobMenu">
+  <a href="#why" onclick="toggleMob()">Why Monthly</a>
+  <a href="#included" onclick="toggleMob()">Included</a>
+  <a href="#packages" onclick="toggleMob()">Packages</a>
+  <a href="#workflow" onclick="toggleMob()">Workflow</a>
+  <a href="#faq" onclick="toggleMob()">FAQ</a>
+  <a href="#packages" class="mob-cta nav-cta" onclick="toggleMob()">Choose a Plan</a>
+</div>
+
+<section class="hero s">
+  <div class="hero-glow"></div>
+  <div class="hero-left">
+    <div class="hero-badge"><div class="hb-icon">📅</div><div class="hb-text">Monthly Packages</div><div class="hb-sep"></div><div class="hb-sub">Consistent Growth</div></div>
+    <h1 class="h1">
+      <span class="la">Content that</span>
+      <span class="lb">Grows<br>Every</span>
+      <span class="lc">Single Month.</span>
+    </h1>
+    <p class="hero-desc">Stop posting randomly. Start growing consistently. Our monthly content packages give you a full team — strategist, scriptwriter, editor — producing professional Reels and Shorts for your brand on autopilot, every month.</p>
+    <div class="hero-ctas">
+      <a href="#packages" class="btn-em">View Packages <span>→</span></a>
+      <a href="#workflow" class="btn-g"><span class="btn-gr">📅</span> See How It Works</a>
+    </div>
+    <div class="trust-strip">
+      <div class="ts-i"><span class="ts-ico">✅</span><div><div class="ts-t">No Contracts</div><div class="ts-s">Cancel anytime</div></div></div>
+      <div class="ts-i"><span class="ts-ico">⚡</span><div><div class="ts-t">5-Day Delivery</div><div class="ts-s">Per piece</div></div></div>
+      <div class="ts-i"><span class="ts-ico">🔄</span><div><div class="ts-t">Unlimited Revisions</div><div class="ts-s">Growth & Elite</div></div></div>
+      <div class="ts-i"><span class="ts-ico">🎯</span><div><div class="ts-t">Dedicated Team</div><div class="ts-s">Yours every month</div></div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="cal-stage">
+      <div class="cal-badge"><div class="cb-v">25+</div><div class="cb-l">Videos/Month (Elite)</div></div>
+      <div class="cal">
+        <div class="cal-h"><div class="cal-m">March 2025 — Content Calendar</div></div>
+        <div class="cal-dh-row"><div class="cdh">Su</div><div class="cdh">Mo</div><div class="cdh">Tu</div><div class="cdh">We</div><div class="cdh">Th</div><div class="cdh">Fr</div><div class="cdh">Sa</div></div>
+        <div class="cal-grid">
+          <div class="cc other"><span class="n">23</span></div><div class="cc other"><span class="n">24</span></div><div class="cc other"><span class="n">25</span></div><div class="cc other"><span class="n">26</span></div><div class="cc other"><span class="n">27</span></div><div class="cc other"><span class="n">28</span></div><div class="cc has r"><span class="n">1</span></div>
+          <div class="cc"><span class="n">2</span></div><div class="cc"><span class="n">3</span></div><div class="cc has sh"><span class="n">4</span></div><div class="cc"><span class="n">5</span></div><div class="cc has r"><span class="n">6</span></div><div class="cc"><span class="n">7</span></div><div class="cc today"><span class="n">8</span></div>
+          <div class="cc"><span class="n">9</span></div><div class="cc"><span class="n">10</span></div><div class="cc has sh"><span class="n">11</span></div><div class="cc"><span class="n">12</span></div><div class="cc has f"><span class="n">13</span></div><div class="cc"><span class="n">14</span></div><div class="cc"><span class="n">15</span></div>
+          <div class="cc has r"><span class="n">16</span></div><div class="cc"><span class="n">17</span></div><div class="cc"><span class="n">18</span></div><div class="cc has sh"><span class="n">19</span></div><div class="cc"><span class="n">20</span></div><div class="cc"><span class="n">21</span></div><div class="cc"><span class="n">22</span></div>
+          <div class="cc has r"><span class="n">23</span></div><div class="cc"><span class="n">24</span></div><div class="cc"><span class="n">25</span></div><div class="cc has sh"><span class="n">26</span></div><div class="cc"><span class="n">27</span></div><div class="cc has r"><span class="n">28</span></div><div class="cc"><span class="n">29</span></div>
+          <div class="cc"><span class="n">30</span></div><div class="cc"><span class="n">31</span></div><div class="cc other"><span class="n">1</span></div><div class="cc other"><span class="n">2</span></div><div class="cc other"><span class="n">3</span></div><div class="cc other"><span class="n">4</span></div><div class="cc other"><span class="n">5</span></div>
+        </div>
+      </div>
+      <div class="del-panel">
+        <div class="del-h"><div class="del-dot"></div><div class="del-title-t">Upcoming Deliveries</div></div>
+        <div class="del-i"><span class="del-em">🍽️</span><div class="del-inf"><div class="del-n">Spice Garden — Menu Reel</div><div class="del-d">Due Mar 11 · In Review</div></div><span class="dp dp-r">Reel</span></div>
+        <div class="del-i"><span class="del-em">💎</span><div class="del-inf"><div class="del-n">Aurelia — Wedding Collection Short</div><div class="del-d">Due Mar 13 · Editing</div></div><span class="dp dp-s">Short</span></div>
+        <div class="del-i"><span class="del-em">🏋️</span><div class="del-inf"><div class="del-n">IronCore — Brand Film</div><div class="del-d">Due Mar 16 · Filming</div></div><span class="dp dp-f">Film</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker"><div class="tt"><span class="ti">Consistent Content<span class="ts"></span></span><span class="ti">Monthly Strategy<span class="ts"></span></span><span class="ti">Dedicated Creative Team<span class="ts"></span></span><span class="ti">Instagram Reels<span class="ts"></span></span><span class="ti">YouTube Shorts<span class="ts"></span></span><span class="ti">Content Calendar<span class="ts"></span></span><span class="ti">Analytics Reports<span class="ts"></span></span><span class="ti">No Contracts<span class="ts"></span></span><span class="ti">Unlimited Revisions<span class="ts"></span></span><span class="ti">Cancel Anytime<span class="ts"></span></span><span class="ti">Consistent Content<span class="ts"></span></span><span class="ti">Monthly Strategy<span class="ts"></span></span><span class="ti">Dedicated Creative Team<span class="ts"></span></span><span class="ti">Instagram Reels<span class="ts"></span></span><span class="ti">YouTube Shorts<span class="ts"></span></span><span class="ti">Content Calendar<span class="ts"></span></span><span class="ti">Analytics Reports<span class="ts"></span></span><span class="ti">No Contracts<span class="ts"></span></span><span class="ti">Unlimited Revisions<span class="ts"></span></span><span class="ti">Cancel Anytime<span class="ts"></span></span></div></div>
+
+<!-- WHY MONTHLY -->
+<section class="s sp" id="why">
+  <div class="r"><div class="sl"><div class="sll"></div><div class="slt">Why Monthly</div></div><h2 class="sh2">Consistency is What <em>Grows</em> Brands.<br>Not One-Off Posts.</h2></div>
+  <div class="why-grid">
+    <div class="wc r"><div class="wc-n">01</div><span class="wc-ico">📈</span><div class="wc-t">The Algorithm Rewards Consistency</div><div class="wc-d">Instagram and YouTube actively push accounts that post regularly. Brands posting 3–4 Reels per week see 10x the reach of brands posting sporadically. Monthly packages ensure you never miss a beat.</div><div class="wc-bar"></div></div>
+    <div class="wc r d1"><div class="wc-n">02</div><span class="wc-ico">🧠</span><div class="wc-t">Your Team Knows Your Brand</div><div class="wc-d">Your dedicated creative team learns your brand voice, visual style, and audience over time. This compound knowledge means each month's content gets better, sharper, and more effective than the last.</div><div class="wc-bar"></div></div>
+    <div class="wc r d2"><div class="wc-n">03</div><span class="wc-ico">💰</span><div class="wc-t">Better Value, Better Results</div><div class="wc-d">Monthly packages deliver 30–40% more value per piece of content than one-off commissions — plus strategy, analytics, and planning are all included at no extra charge.</div><div class="wc-bar"></div></div>
+    <div class="wc r"><div class="wc-n">04</div><span class="wc-ico">🚀</span><div class="wc-t">Growth is a Long Game</div><div class="wc-d">Sustainable growth — the kind that fills your calendar 6 months ahead — comes from showing up consistently. Monthly packages are how brands go from unknown to category leaders.</div><div class="wc-bar"></div></div>
+    <div class="wc r d1"><div class="wc-n">05</div><span class="wc-ico">⏰</span><div class="wc-t">Get Your Time Back</div><div class="wc-d">Stop spending evenings worrying about what to post. We handle the entire content operation — strategy, scripting, filming, editing, and delivery — so you focus on running your business.</div><div class="wc-bar"></div></div>
+    <div class="wc r d2"><div class="wc-n">06</div><span class="wc-ico">📊</span><div class="wc-t">Data-Driven Improvement</div><div class="wc-d">Every month we analyse what's working and refine your strategy. Growth and Elite clients see performance improve consistently month-over-month as we optimise based on real data.</div><div class="wc-bar"></div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- INCLUDED -->
+<section class="s sp" id="included" style="background:var(--deep)">
+  <div class="r"><div class="sl"><div class="sll"></div><div class="slt">What's Included Every Month</div></div><h2 class="sh2">Everything Your Brand Needs.<br><em>Done For You.</em></h2></div>
+  <div class="inc-grid">
+    <div class="inc-c r"><div class="inc-ico">🎯</div><div class="inc-t">Monthly Strategy Session</div><div class="inc-d">30-min call with your creative director to review performance, plan content themes, and stay ahead of platform trends.</div><div class="inc-l"><div class="il">Performance review from last month</div><div class="il">Content themes & angles for this month</div><div class="il">Platform algorithm updates</div></div></div>
+    <div class="inc-c r d1"><div class="inc-ico">✍️</div><div class="inc-t">Full Script & Creative Development</div><div class="inc-d">Every piece of content is scripted with a scroll-stopping hook, storyboard, and caption — you approve before production begins.</div><div class="inc-l"><div class="il">Scroll-stopping hooks for every video</div><div class="il">Shot list & storyboard for approval</div><div class="il">Caption & CTA writing</div></div></div>
+    <div class="inc-c r"><div class="inc-ico">🎬</div><div class="inc-t">Professional Production & Editing</div><div class="inc-d">Cinematic color grading, trending audio, motion graphics, captions, and platform-optimised formatting for every video.</div><div class="inc-l"><div class="il">4K color-graded editing</div><div class="il">Motion graphics & text animations</div><div class="il">Licensed trending audio</div></div></div>
+    <div class="inc-c r d1"><div class="inc-ico">📦</div><div class="inc-t">Full Delivery Kit Per Video</div><div class="inc-d">Each video arrives with caption, hashtags, and best posting time — ready to publish with zero extra effort from you.</div><div class="inc-l"><div class="il">Platform-optimised video file</div><div class="il">Caption, hashtags & description</div><div class="il">Best posting time recommendation</div></div></div>
+    <div class="inc-c r"><div class="inc-ico">📊</div><div class="inc-t">Monthly Analytics Report</div><div class="inc-d">Clear monthly report showing views, reach, follower growth, and top performers — with action items for next month.</div><div class="inc-l"><div class="il">Views, reach, saves & shares data</div><div class="il">Follower growth attribution</div><div class="il">Top performer analysis</div></div></div>
+    <div class="inc-c r d1"><div class="inc-ico">🔄</div><div class="inc-t">Unlimited Revisions (Growth & Elite)</div><div class="inc-d">We don't consider a video done until you love it. Unlimited rounds, no extra charges, 24-hr turnaround on revisions.</div><div class="inc-l"><div class="il">Unlimited edit rounds per video</div><div class="il">No extra fees for revisions</div><div class="il">24-hr revision turnaround</div></div></div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section class="s sp" id="packages">
+  <div class="r" style="text-align:center"><div class="sl" style="justify-content:center"><div class="sll"></div><div class="slt">Monthly Plans</div><div class="sll"></div></div><h2 class="sh2">Choose Your <em>Growth Plan</em></h2><p style="color:var(--muted);max-width:420px;margin:.8rem auto 0;font-size:.88rem;line-height:1.8">All plans include a free onboarding strategy session. No contracts.</p></div>
+  <div class="pkg-toggle r">
+    <span class="ptl on" id="tl1">Monthly Billing</span>
+    <div class="pt-sw" id="ptSw" onclick="toggleB()"><div class="pt-kn"></div></div>
+    <span class="ptl" id="tl2">Annual Billing</span>
+    <span class="save-t" id="savB" style="display:none">Save 25%</span>
+  </div>
+  <div class="pkg-grid">
+    <div class="pk r">
+      <div class="pk-name">Starter</div>
+      <div class="pk-pr"><span class="pk-cur">₹</span><span class="pk-amt" id="a1">14,999</span></div>
+      <div class="pk-per">/month</div>
+      <div class="pk-desc">4 pieces of content/month. Perfect for small businesses building their social presence.</div>
+      <div class="pk-plat"><span class="pp ig">📷 Instagram</span><span class="pp">OR</span><span class="pp yt">▶ YouTube</span></div>
+      <ul class="pk-fl">
+        <li class="ck">4 Reels or Shorts/month</li>
+        <li class="ck">Monthly strategy call (30 min)</li>
+        <li class="ck">Script + storyboard per video</li>
+        <li class="ck">Full edit + captions + audio</li>
+        <li class="ck">Full delivery kit per video</li>
+        <li class="ck">2 revision rounds per video</li>
+        <li class="ck">7-day delivery per piece</li>
+        <li class="dim">Dedicated creative director</li>
+        <li class="dim">Monthly analytics report</li>
+        <li class="dim">Multi-platform content</li>
+      </ul>
+      <a href="#contact" class="pk-cta">Get Started →</a>
+      <div class="pk-cnt">4 videos/mo</div>
+    </div>
+    <div class="pk feat r d1">
+      <div class="pk-pop">Most Popular</div>
+      <div class="pk-name">Growth</div>
+      <div class="pk-pr"><span class="pk-cur">₹</span><span class="pk-amt" id="a2">29,999</span></div>
+      <div class="pk-per">/month</div>
+      <div class="pk-desc">12 pieces across 2 platforms. For brands serious about consistent social media growth.</div>
+      <div class="pk-plat"><span class="pp ig">📷 Instagram</span><span class="pp yt">▶ YouTube</span></div>
+      <ul class="pk-fl">
+        <li class="ck">12 Reels + Shorts/month</li>
+        <li class="ck">Monthly strategy call (60 min)</li>
+        <li class="ck">Script + motion graphics</li>
+        <li class="ck">Full edit + brand captions + audio</li>
+        <li class="ck">Full delivery kit + posting schedule</li>
+        <li class="ck">Unlimited revisions</li>
+        <li class="ck">5-day delivery per piece</li>
+        <li class="ck">Dedicated creative director</li>
+        <li class="ck">Monthly analytics report</li>
+        <li class="dim">TikTok + Stories included</li>
+      </ul>
+      <a href="#contact" class="pk-cta">Get Started →</a>
+      <div class="pk-cnt">12 videos/mo</div>
+    </div>
+    <div class="pk r d2">
+      <div class="pk-name">Elite</div>
+      <div class="pk-pr"><span class="pk-cur">₹</span><span class="pk-amt" id="a3">59,999</span></div>
+      <div class="pk-per">/month</div>
+      <div class="pk-desc">25+ pieces across all platforms. Full-scale social media domination for established brands.</div>
+      <div class="pk-plat"><span class="pp ig">📷 Instagram</span><span class="pp yt">▶ YouTube</span><span class="pp tt">♪ TikTok</span></div>
+      <ul class="pk-fl">
+        <li class="ck">25+ pieces/month</li>
+        <li class="ck">Weekly strategy call (30 min)</li>
+        <li class="ck">Custom motion graphics & brand kit</li>
+        <li class="ck">All formats + Stories + Carousels</li>
+        <li class="ck">Full delivery kit + auto-schedule</li>
+        <li class="ck">Unlimited revisions (24-hr)</li>
+        <li class="ck">3-day delivery per piece</li>
+        <li class="ck">Senior creative director</li>
+        <li class="ck">Weekly analytics + strategy reports</li>
+        <li class="ck">Priority 24/7 support</li>
+      </ul>
+      <a href="#contact" class="pk-cta">Get Started →</a>
+      <div class="pk-cnt">25+ videos/mo</div>
+    </div>
+  </div>
+  <p class="r" style="text-align:center;color:var(--muted);font-size:.78rem;margin-top:2rem">Need something custom? <a href="#contact" style="color:var(--em);text-decoration:none;font-weight:700">Build a bespoke plan →</a></p>
+</section>
+
+<!-- WORKFLOW -->
+<section class="s sp" id="workflow" style="background:var(--deep);position:relative;overflow:hidden">
+  <div style="position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(0,200,150,.05) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none"></div>
+  <div class="r" style="text-align:center"><div class="sl" style="justify-content:center"><div class="sll"></div><div class="slt">Monthly Workflow</div><div class="sll"></div></div><h2 class="sh2">What Happens <em>Every Month</em></h2></div>
+  <div class="wf-line r">
+    <div class="wf-row"><div class="wf-dot-wrap"><div class="wf-dot"><div class="wf-dot-i"></div></div><div class="wf-wl">WEEK 1</div></div><div><div class="wf-cat">Strategy & Planning</div><div class="wf-t">Monthly Strategy Call + Content Calendar</div><div class="wf-d">We kick off every month with a strategy call — reviewing last month's analytics, identifying upcoming trends, and building a full content calendar with posting dates, topics, and formats for all your platforms.</div><div class="wf-tags"><span class="wf-tag">Content calendar</span><span class="wf-tag">Performance review</span><span class="wf-tag">Trend research</span></div></div></div>
+    <div class="wf-row"><div class="wf-dot-wrap"><div class="wf-dot"><div class="wf-dot-i"></div></div><div class="wf-wl">WEEK 2</div></div><div><div class="wf-cat">Creative Development</div><div class="wf-t">Scripting, Storyboarding & Brief Approval</div><div class="wf-d">Your creative director writes all scripts, hooks, and storyboards for this month's content batch. You review and approve each creative brief before a single frame is filmed or edited — keeping you in control without the heavy lifting.</div><div class="wf-tags"><span class="wf-tag">All scripts written</span><span class="wf-tag">Storyboards</span><span class="wf-tag">Hook frameworks</span><span class="wf-tag">Caption drafts</span></div></div></div>
+    <div class="wf-row"><div class="wf-dot-wrap"><div class="wf-dot"><div class="wf-dot-i"></div></div><div class="wf-wl">WEEK 3</div></div><div><div class="wf-cat">Production & Editing</div><div class="wf-t">Filming, Editing & Internal Quality Review</div><div class="wf-d">Production begins. All footage is filmed (or received from you), professionally edited with 4K color grading, motion graphics, trending audio, and captions. Each video passes our internal quality review before it reaches you — no rough cuts, ever.</div><div class="wf-tags"><span class="wf-tag">4K editing</span><span class="wf-tag">Color grading</span><span class="wf-tag">Motion graphics</span><span class="wf-tag">Audio sync</span></div></div></div>
+    <div class="wf-row"><div class="wf-dot-wrap"><div class="wf-dot"><div class="wf-dot-i"></div></div><div class="wf-wl">WEEK 4</div></div><div><div class="wf-cat">Delivery & Reporting</div><div class="wf-t">Final Delivery, Analytics Report & Next Month Preview</div><div class="wf-d">All final videos delivered with full posting kits. Your monthly analytics report lands in your inbox. And we start thinking about next month — reviewing what's trending, what beat this month's numbers, and how to grow even faster.</div><div class="wf-tags"><span class="wf-tag">Final exports</span><span class="wf-tag">Full posting kits</span><span class="wf-tag">Analytics report</span><span class="wf-tag">Next month preview</span></div></div></div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="s sp" id="results">
+  <div class="r" style="text-align:center"><div class="sl" style="justify-content:center"><div class="sll"></div><div class="slt">Client Results</div><div class="sll"></div></div><h2 class="sh2">What <em>Consistent Content</em> Does</h2></div>
+  <div class="res-grid">
+    <div class="rc r"><span class="rc-ico">📈</span><div class="rc-v">400%</div><div class="rc-t">Avg. Follower Growth</div><div class="rc-d">Average follower increase across all monthly clients within 3 months.</div></div>
+    <div class="rc r d1"><span class="rc-ico">🔄</span><div class="rc-v">92%</div><div class="rc-t">Client Retention Rate</div><div class="rc-d">Of monthly plan clients renew every month — because results keep compounding.</div></div>
+    <div class="rc r d2"><span class="rc-ico">⏰</span><div class="rc-v">15hrs</div><div class="rc-t">Time Saved Per Month</div><div class="rc-d">Average hours our clients reclaim per month by letting us run their content operation.</div></div>
+    <div class="rc r d3"><span class="rc-ico">💰</span><div class="rc-v">8x</div><div class="rc-t">Average ROI</div><div class="rc-d">Monthly clients average 8x return on content investment within 6 months.</div></div>
+  </div>
+</section>
+
+<!-- COMPARE -->
+<section class="s sp" style="background:var(--deep)" id="compare">
+  <div class="r"><div class="sl"><div class="sll"></div><div class="slt">One-Off vs Monthly</div></div><h2 class="sh2">Why Monthly Always <em>Wins</em></h2></div>
+  <div class="cmp r">
+    <div class="cmp-h"><div class="cmp-hc">Feature</div><div class="cmp-hc hl">Monthly Package ✓</div><div class="cmp-hc">One-Off Project</div><div class="cmp-hc">DIY Content</div></div>
+    <div class="cmp-r"><div class="cmp-c ft">Consistent posting schedule</div><div class="cmp-c y">✓ Every week</div><div class="cmp-c n">✗ Gaps between</div><div class="cmp-c m">Sometimes</div></div>
+    <div class="cmp-r"><div class="cmp-c ft">Algorithm momentum</div><div class="cmp-c y">✓ Compounds monthly</div><div class="cmp-c n">✗ Resets each time</div><div class="cmp-c n">✗ Irregular</div></div>
+    <div class="cmp-r"><div class="cmp-c ft">Dedicated creative team</div><div class="cmp-c y">✓ Knows your brand</div><div class="cmp-c m">New team each time</div><div class="cmp-c n">✗ Just you</div></div>
+    <div class="cmp-r"><div class="cmp-c ft">Strategy & analytics</div><div class="cmp-c y">✓ Every month</div><div class="cmp-c n">✗ Not included</div><div class="cmp-c n">✗ Manual</div></div>
+    <div class="cmp-r"><div class="cmp-c ft">Content improvement over time</div><div class="cmp-c y">✓ Data-driven iteration</div><div class="cmp-c n">✗ Starts fresh</div><div class="cmp-c m">Maybe</div></div>
+    <div class="cmp-r"><div class="cmp-c ft">Cost per piece of content</div><div class="cmp-c y">✓ 30–40% lower</div><div class="cmp-c n">Full price each time</div><div class="cmp-c m">Your time = real cost</div></div>
+    <div class="cmp-r"><div class="cmp-c ft">Your time required</div><div class="cmp-c y">✓ ~1 hour/month</div><div class="cmp-c m">3–5 hrs per project</div><div class="cmp-c n">✗ 15+ hrs/month</div></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="s sp" id="testimonials">
+  <div class="r" style="text-align:center"><div class="sl" style="justify-content:center"><div class="sll"></div><div class="slt">Client Stories</div><div class="sll"></div></div><h2 class="sh2">Monthly Clients. <em>Real Growth.</em></h2></div>
+  <div class="tc-grid">
+    <div class="tc r"><div class="tc-q">"</div><div class="tc-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div><p class="tc-tx">The monthly package is the best business decision I've made this year. I handed over the content operation to FrameUp and now I just focus on cooking. My restaurant's social media has never looked better.</p><div class="tc-au"><div class="tc-av" style="background:linear-gradient(135deg,#1a0900,#2d1500)">👨‍🍳</div><div><div class="tc-n">Rajesh Mehta</div><div class="tc-b">Spice Garden, Pune — Growth Plan</div></div></div><div class="tc-res"><span>📊</span><span class="tc-rt"><b>27,000 followers</b> in 5 months. Fully booked every weekend.</span></div></div>
+    <div class="tc r d1"><div class="tc-q">"</div><div class="tc-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div><p class="tc-tx">I was posting twice a week before. Now FrameUp posts for me daily and the quality is 10x better. My gym sign-ups tripled. The monthly plan pays for itself in the first week every single month.</p><div class="tc-au"><div class="tc-av" style="background:linear-gradient(135deg,#021200,#052200)">💪</div><div><div class="tc-n">Siddharth Nair</div><div class="tc-b">IronCore Fitness, Chennai — Elite Plan</div></div></div><div class="tc-res"><span>💰</span><span class="tc-rt">Elite ROI: <b>membership revenue tripled</b> in 60 days</span></div></div>
+    <div class="tc r d2"><div class="tc-q">"</div><div class="tc-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div><p class="tc-tx">The monthly analytics report alone is worth the subscription. Knowing exactly which content drives walk-ins has transformed how we think about our marketing spend completely.</p><div class="tc-au"><div class="tc-av" style="background:linear-gradient(135deg,#0f0d00,#1d1a00)">👩‍💼</div><div><div class="tc-n">Priya Sharma</div><div class="tc-b">Aurelia Jewellery, Mumbai — Growth Plan</div></div></div><div class="tc-res"><span>📈</span><span class="tc-rt"><b>+180% walk-in traffic</b> from social media in 3 months</span></div></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="s sp" id="faq" style="background:var(--deep)">
+  <div class="r" style="text-align:center"><div class="sl" style="justify-content:center"><div class="sll"></div><div class="slt">FAQ</div><div class="sll"></div></div><h2 class="sh2">Monthly Package <em>Questions Answered</em></h2></div>
+  <div class="faq-grid r">
+    <div class="fi"><div class="fq" onclick="tF(this)"><span class="fq-t">Can I cancel my subscription anytime?</span><span class="f-ico">+</span></div><div class="fa"><div class="fa-i">Yes — cancel with 15 days' notice before your next billing date. No contracts, no cancellation fees, no penalties. 92% of our clients stay because the results speak for themselves.</div></div></div>
+    <div class="fi"><div class="fq" onclick="tF(this)"><span class="fq-t">What happens in the first month?</span><span class="f-ico">+</span></div><div class="fa"><div class="fa-i">We start with a 60-min onboarding call to learn your brand — visual style, audience, goals, competitors, and tone. We build your brand kit and creative brief. Month 1 includes slightly fewer videos while we set up properly. From Month 2, you're at full capacity.</div></div></div>
+    <div class="fi"><div class="fq" onclick="tF(this)"><span class="fq-t">How involved do I need to be each month?</span><span class="f-ico">+</span></div><div class="fa"><div class="fa-i">Most clients spend about 1 hour per month — a strategy call and reviewing content briefs. After that, we handle everything. Some clients prefer more creative input; we adapt fully to your preference and availability.</div></div></div>
+    <div class="fi"><div class="fq" onclick="tF(this)"><span class="fq-t">Can I upgrade or downgrade my plan?</span><span class="f-ico">+</span></div><div class="fa"><div class="fa-i">Yes. Upgrade anytime — we pro-rate the difference. Downgrading takes effect from your next billing cycle. We recommend trying Growth for 2 months before evaluating. It's our most popular plan for a reason.</div></div></div>
+    <div class="fi"><div class="fq" onclick="tF(this)"><span class="fq-t">Do you post directly to our social accounts?</span><span class="f-ico">+</span></div><div class="fa"><div class="fa-i">We deliver final content with full posting kits and you post them yourself — so you retain full control of your accounts. Elite clients can opt into our managed posting service via a secure scheduling tool.</div></div></div>
+    <div class="fi"><div class="fq" onclick="tF(this)"><span class="fq-t">Can unused content roll over to next month?</span><span class="f-ico">+</span></div><div class="fa"><div class="fa-i">Yes — unused videos carry forward to the following month. This rarely happens as we plan the full content calendar at the start of each month and stick to it. But flexibility is always there.</div></div></div>
+    <div class="fi"><div class="fq" onclick="tF(this)"><span class="fq-t">Is there a minimum commitment period?</span><span class="f-ico">+</span></div><div class="fa"><div class="fa-i">No minimum on monthly billing. Annual billing (saving 25%) requires a 12-month commitment paid upfront. We recommend starting monthly to see results first, then switching to annual — which clients always do.</div></div></div>
+    <div class="fi"><div class="fq" onclick="tF(this)"><span class="fq-t">What if I need more content in a particular month?</span><span class="f-ico">+</span></div><div class="fa"><div class="fa-i">You can add top-up videos at any time at a reduced per-video rate (not the one-off price). For seasonal spikes like Diwali or Christmas, we recommend upgrading your plan for 1–2 months, then returning to your regular plan.</div></div></div>
+  </div>
+</section>
+
+<section class="cta-band s" id="contact">
+  <div class="cta-glow"></div>
+  <div class="sl r" style="justify-content:center"><div class="sll"></div><div class="slt">Start Growing This Month</div><div class="sll"></div></div>
+  <h2 class="r">Stop Posting Randomly.<br>Start <i>Growing</i> Consistently.</h2>
+  <p class="r">Pick a plan, book your free strategy call, and start receiving professional content within 7 days. Your audience is waiting — let's not make them wait any longer.</p>
+  <div class="cta-btns r">
+    <a href="/cdn-cgi/l/email-protection#5a323f3636351a3c283b373f2f2a74292e2f3e3335" class="btn-em">Choose a Package <span>→</span></a>
+    <a href="frameup-website.html" class="cta-out">← Back to FrameUp</a>
+  </div>
+</section>
+
+<footer>
+  <div class="ft-g">
+    <div class="ft-brand"><div class="ft-logo"><b>FRAME</b>UP</div><p>Monthly content packages that grow your social presence consistently, every single month.</p><div class="ft-pill">📅 Monthly Content Specialists</div></div>
+    <div class="ft-col"><h5>Plans</h5><ul><li><a href="#">Starter — ₹14,999/mo</a></li><li><a href="#">Growth — ₹29,999/mo</a></li><li><a href="#">Elite — ₹59,999/mo</a></li><li><a href="#">Annual (Save 25%)</a></li></ul></div>
+    <div class="ft-col"><h5>Services</h5><ul><li><a href="instagram-reels.html">Instagram Reels →</a></li><li><a href="youtube-shorts.html">YouTube Shorts →</a></li><li><a href="brand-films.html">Brand Films →</a></li><li><a href="frameup-website.html">All Services →</a></li></ul></div>
+    <div class="ft-col"><h5>Company</h5><ul><li><a href="frameup-website.html">← Home</a></li><li><a href="#">Portfolio</a></li><li><a href="#">About Us</a></li><li><a href="#">Contact</a></li></ul></div>
+  </div>
+  <div class="ft-bot"><p>© 2024 FrameUp Studio — Monthly Content Packages</p><a href="frameup-website.html" class="ft-back">← Back to Main Site</a></div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+let mx=0,my=0,ox=0,oy=0;
+const cur=document.getElementById('cur'),curO=document.getElementById('curO');
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.cssText=`left:${mx-4}px;top:${my-4}px`});
+setInterval(()=>{ox+=(mx-ox)*.1;oy+=(my-oy)*.1;curO.style.cssText=`left:${ox-18}px;top:${oy-18}px`},10);
+document.querySelectorAll('a,button,.pk,.wc,.inc-c,.wf-row').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.transform='scale(2.5)';curO.style.width='50px';curO.style.height='50px';curO.style.borderColor='var(--em)'});
+  el.addEventListener('mouseleave',()=>{cur.style.transform='scale(1)';curO.style.width='36px';curO.style.height='36px';curO.style.borderColor='rgba(0,200,150,.4)'});
+});
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('stuck',scrollY>80));
+const obs=new IntersectionObserver(e=>e.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');obs.unobserve(e.target)}}),{threshold:.07,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.r,.rl,.rr').forEach(el=>obs.observe(el));
+const prices={m:[14999,29999,59999],a:[11249,22499,44999]};let ann=false;
+function toggleB(){
+  ann=!ann;
+  document.getElementById('ptSw').classList.toggle('on',ann);
+  document.getElementById('tl1').classList.toggle('on',!ann);
+  document.getElementById('tl2').classList.toggle('on',ann);
+  document.getElementById('savB').style.display=ann?'inline':'none';
+  const p=ann?prices.a:prices.m;
+  ['a1','a2','a3'].forEach((id,i)=>{
+    const el=document.getElementById(id);
+    el.style.transition='all .3s';el.style.opacity='0';el.style.transform='translateY(-8px)';
+    setTimeout(()=>{el.textContent=p[i].toLocaleString('en-IN');el.style.opacity='1';el.style.transform='';},200);
+  });
+}
+function tF(el){const it=el.parentElement,was=it.classList.contains('open');document.querySelectorAll('.fi.open').forEach(i=>i.classList.remove('open'));if(!was)it.classList.add('open');}
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const t=docum
+function toggleMob(){document.getElementById('navMob').classList.toggle('open');document.getElementById('mobMenu').classList.toggle('open');document.body.style.overflow=document.getElementById('mobMenu').classList.contains('open')?'hidden':'';}
+</script></body></html>

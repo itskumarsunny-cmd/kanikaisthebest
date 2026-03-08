@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us — FrameUp Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600;1,700&family=Syne:wght@400;500;600;700;800&family=Syne+Mono&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--ink:#06050A;--deep:#09080E;--panel:#0D0B14;--card:#11101A;--card2:#15131F;--am:#FFB900;--am2:#FFD060;--am3:#CC9500;--am-glow:rgba(255,185,0,.15);--am-dim:rgba(255,185,0,.07);--am-border:rgba(255,185,0,.16);--am-bh:rgba(255,185,0,.45);--am-grad:linear-gradient(135deg,#CC9500 0%,#FFB900 60%,#FFD060 100%);--am-g2:linear-gradient(135deg,rgba(255,185,0,.09) 0%,rgba(255,208,96,.04) 50%,transparent 100%);--text:#F2EFF8;--muted:#6A6278;--muted2:#9A96AD;--white:#FAF8FF}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--text);font-family:'Syne',sans-serif;overflow-x:hidden;cursor:none}
+body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at center,transparent 45%,rgba(6,5,10,.7) 100%);pointer-events:none;z-index:990}
+.noise{position:fixed;inset:0;pointer-events:none;z-index:989;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")}
+.gb{position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(rgba(255,185,0,.015) 1px,transparent 1px),linear-gradient(90deg,rgba(255,185,0,.015) 1px,transparent 1px);background-size:80px 80px}
+.cur{width:8px;height:8px;background:var(--am);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transition:transform .12s;mix-blend-mode:screen;top:0;left:0}
+.curO{width:36px;height:36px;border:1px solid rgba(255,185,0,.4);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transition:width .3s,height .3s,border-color .3s;top:0;left:0}
+nav{position:fixed;top:0;left:0;right:0;z-index:800;padding:1.5rem 5%;display:flex;align-items:center;justify-content:space-between;transition:all .5s}
+nav.sc{padding:1rem 5%;background:rgba(6,5,10,.96);border-bottom:1px solid var(--am-border);backdrop-filter:blur(14px)}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;letter-spacing:.25em;color:var(--white);text-decoration:none}
+.logo b{font-weight:700;color:var(--am)}
+.nl{display:flex;gap:2.2rem}
+.nl a{font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);text-decoration:none;font-weight:600;transition:color .3s}
+.nl a:hover,.nl a.act{color:var(--text)}
+.nr{display:flex;align-items:center;gap:1rem}
+.nb{font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-decoration:none;font-weight:600;transition:color .3s}
+.nb:hover{color:var(--am)}
+.nc{padding:.6rem 1.4rem;font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;font-weight:800;text-decoration:none;background:var(--am-grad);color:var(--ink);font-family:'Syne',sans-serif;transition:all .3s}
+.nc:hover{transform:translateY(-1px);box-shadow:0 8px 30px rgba(255,185,0,.35)}
+.bur{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none}
+.bur span{width:22px;height:2px;background:var(--muted2);display:block;transition:all .3s}
+.mm{display:none;position:fixed;inset:0;background:rgba(6,5,10,.98);z-index:700;flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;backdrop-filter:blur(20px)}
+.mm.op{display:flex}
+.mm a{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:700;font-style:italic;color:var(--muted2);text-decoration:none;transition:color .3s;letter-spacing:-.02em}
+.mm a:hover{color:var(--am)}
+.mmX{position:absolute;top:2rem;right:2rem;font-size:1.5rem;color:var(--muted);cursor:pointer;background:none;border:none;font-family:'Syne',sans-serif}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:flex-end;padding:0 5% 8rem;position:relative;overflow:hidden}
+.hGlow{position:absolute;width:900px;height:700px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,185,0,.07) 0%,transparent 70%);top:-200px;right:-200px;pointer-events:none;animation:gp 8s ease-in-out infinite}
+@keyframes gp{0%,100%{transform:scale(1)}50%{transform:scale(1.1);opacity:.7}}
+.hc{position:relative;z-index:2;max-width:900px}
+.hLabel{font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--am);font-weight:700;margin-bottom:1.2rem;display:flex;align-items:center;gap:.8rem;animation:fu .8s ease both}
+.hLabel::before{content:'';width:28px;height:1px;background:var(--am-grad);opacity:.8}
+.hh1{font-family:'Cormorant Garamond',serif;line-height:.88;margin-bottom:2.5rem;animation:fu .8s .15s ease both}
+.hh1 .l1{display:block;font-size:clamp(3.5rem,7vw,8rem);font-weight:300;color:var(--muted2)}
+.hh1 .l2{display:block;font-size:clamp(5rem,12vw,13rem);font-weight:700;font-style:italic;color:var(--am);line-height:.85;letter-spacing:-.02em}
+.hh1 .l3{display:block;font-size:clamp(1.8rem,3.5vw,4rem);font-weight:700;color:var(--text);letter-spacing:.06em;text-transform:uppercase}
+.hBrief{max-width:420px;font-size:.9rem;color:var(--muted);line-height:1.9;animation:fu .8s .3s ease both}
+.hMeta{position:absolute;bottom:8rem;right:5%;z-index:2;display:flex;flex-direction:column;gap:1.5rem;animation:fu .8s .45s ease both}
+.hmS{text-align:right}
+.hmV{font-family:'Cormorant Garamond',serif;font-size:3.2rem;font-weight:700;color:var(--am);line-height:1}
+.hmL{font-size:.55rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.hDiv{height:1px;background:var(--am-border);width:50px;margin-left:auto}
+
+/* SECTIONS */
+.sp{position:relative;z-index:5}
+.p9{padding:9rem 5%}
+.sl{display:flex;align-items:center;gap:1rem;margin-bottom:1rem}
+.sln{height:1px;width:28px;background:var(--am-grad);opacity:.7}
+.st{font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:var(--am);font-weight:700}
+.sh2{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,4vw,3.8rem);font-weight:700;line-height:1.05;font-style:italic}
+.sh2 em{font-style:normal;color:var(--am)}
+.div{height:1px;background:linear-gradient(to right,transparent,rgba(255,185,0,.18),transparent)}
+
+/* STORY */
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:8rem;align-items:start;margin-top:4rem}
+.sl2 p{font-size:.92rem;color:var(--muted);line-height:2;margin-bottom:1.5rem}
+.sl2 p em{color:var(--muted2);font-style:normal;font-weight:600}
+.ss{display:flex;align-items:flex-end;justify-content:space-between;padding:2rem 0;border-bottom:1px solid var(--am-border)}
+.ss:last-child{border-bottom:none}
+.ssV{font-family:'Cormorant Garamond',serif;font-size:4.5rem;font-weight:700;line-height:1;color:var(--am)}
+.ssL{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);max-width:160px;text-align:right;line-height:1.6}
+
+/* FOUNDERS */
+.fw{background:var(--deep);padding:9rem 5%}
+.fg{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:4rem}
+.fc{background:var(--panel);border:1px solid var(--am-border);overflow:hidden;position:relative;transition:all .4s}
+.fc:hover{border-color:var(--am-bh);transform:translateY(-7px)}
+.fc::before{content:'';position:absolute;inset:0;background:var(--am-g2);opacity:0;transition:opacity .4s}
+.fc:hover::before{opacity:1}
+.fcp{height:280px;display:flex;align-items:center;justify-content:center;font-size:5.5rem;border-bottom:1px solid var(--am-border);position:relative;overflow:hidden}
+.fcpb{position:absolute;inset:0;transition:transform .6s}
+.fc:hover .fcpb{transform:scale(1.06)}
+.fce{position:relative;z-index:1;transition:transform .4s;filter:drop-shadow(0 0 25px rgba(255,185,0,.3))}
+.fc:hover .fce{transform:scale(1.1)}
+.fcb{padding:2rem;position:relative;z-index:1}
+.fcn{font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:700;margin-bottom:.3rem;transition:color .3s}
+.fc:hover .fcn{color:var(--am)}
+.fcr{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--am);font-weight:700;margin-bottom:1.2rem}
+.fcbio{font-size:.8rem;color:var(--muted);line-height:1.8;margin-bottom:1.4rem}
+.fcex{font-family:'Syne Mono',monospace;font-size:.6rem;color:rgba(255,185,0,.45);letter-spacing:.08em}
+.fcbar{position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--am-grad);transform:scaleX(0);transform-origin:left;transition:transform .5s}
+.fc:hover .fcbar{transform:scaleX(1)}
+
+/* VALUES */
+.vg{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--am-border);margin-top:4rem}
+.vc{background:var(--panel);padding:3rem 2.5rem;position:relative;overflow:hidden;transition:all .4s}
+.vc:hover{background:var(--card2)}
+.vc::before{content:'';position:absolute;inset:0;background:var(--am-g2);opacity:0;transition:opacity .4s}
+.vc:hover::before{opacity:1}
+.vcN{font-family:'Cormorant Garamond',serif;font-size:7rem;font-weight:700;color:rgba(255,185,0,.04);position:absolute;top:-1rem;right:1.5rem;line-height:1;pointer-events:none;transition:color .4s}
+.vc:hover .vcN{color:rgba(255,185,0,.09)}
+.vci{font-size:2rem;margin-bottom:1.5rem;display:block;position:relative;z-index:1;transition:transform .3s}
+.vc:hover .vci{transform:scale(1.1) rotate(-8deg)}
+.vct{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;margin-bottom:.7rem;position:relative;z-index:1;transition:color .3s}
+.vc:hover .vct{color:var(--am)}
+.vcd{font-size:.83rem;color:var(--muted);line-height:1.85;position:relative;z-index:1}
+
+/* AWARDS */
+.aw{background:var(--deep);padding:7rem 5%}
+.awr{display:flex;gap:1px;background:var(--am-border);margin-top:4rem;flex-wrap:wrap}
+.ai{flex:1;min-width:140px;background:var(--panel);padding:2.5rem 1.5rem;text-align:center;transition:all .4s;position:relative;overflow:hidden}
+.ai:hover{background:var(--card2);transform:translateY(-4px)}
+.ai::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--am-grad);transform:scaleX(0);transform-origin:center;transition:transform .4s}
+.ai:hover::after{transform:scaleX(1)}
+.aiI{font-size:2rem;margin-bottom:.8rem;display:block}
+.aiV{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:700;color:var(--am);line-height:1;margin-bottom:.3rem}
+.aiL{font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+
+/* CULTURE */
+.cg{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:4rem}
+.cc{background:var(--panel);border:1px solid var(--am-border);padding:2.5rem 2rem;transition:all .4s;position:relative;overflow:hidden}
+.cc:hover{border-color:var(--am-bh);background:var(--card2);transform:translateY(-5px)}
+.cc::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--am-grad);transform:scaleX(0);transform-origin:left;transition:transform .5s}
+.cc:hover::after{transform:scaleX(1)}
+.ccI{font-size:2rem;margin-bottom:1.2rem;display:block;transition:transform .3s}
+.cc:hover .ccI{transform:scale(1.1) rotate(-8deg)}
+.ccT{font-size:.9rem;font-weight:700;margin-bottom:.6rem;transition:color .3s}
+.cc:hover .ccT{color:var(--am)}
+.ccD{font-size:.8rem;color:var(--muted);line-height:1.75}
+
+/* CTA */
+.cta{padding:10rem 5%;text-align:center;position:relative;overflow:hidden}
+.ctaG{position:absolute;width:800px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(255,185,0,.07) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.ctaH2{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,5vw,5.5rem);font-weight:700;line-height:1;margin-bottom:1.5rem;position:relative;z-index:1;font-style:italic}
+.ctaH2 em{font-style:normal;color:var(--am)}
+.ctaP{color:var(--muted);font-size:.9rem;margin-bottom:3.5rem;position:relative;z-index:1;max-width:400px;margin-left:auto;margin-right:auto;line-height:1.85}
+.ctaAct{display:flex;justify-content:center;gap:1.5rem;position:relative;z-index:1;flex-wrap:wrap}
+.btnA{padding:1.1rem 2.8rem;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:800;text-decoration:none;background:var(--am-grad);color:var(--ink);display:inline-flex;align-items:center;gap:.8rem;transition:all .3s;font-family:'Syne',sans-serif}
+.btnA:hover{transform:translateY(-3px);box-shadow:0 20px 50px rgba(255,185,0,.35)}
+.btnO{padding:1.1rem 2.5rem;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:800;text-decoration:none;border:1px solid var(--am-bh);color:var(--am);transition:all .3s;font-family:'Syne',sans-serif}
+.btnO:hover{background:var(--am-dim)}
+
+/* FOOTER */
+footer{background:var(--deep);border-top:1px solid var(--am-border);padding:4.5rem 5% 2.5rem}
+.fg2{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:4rem;padding-bottom:3rem;border-bottom:1px solid var(--am-border)}
+.fLogo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;letter-spacing:.25em;color:var(--white);margin-bottom:1rem}
+.fLogo b{font-weight:700;color:var(--am)}
+.fBrand p{font-size:.8rem;color:var(--muted);line-height:1.8;max-width:240px;margin-bottom:1.2rem}
+.fPill{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem .8rem;border:1px solid var(--am-border);font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;color:var(--am);font-weight:700}
+.fCol h5{font-size:.58rem;letter-spacing:.25em;text-transform:uppercase;color:var(--am);font-weight:700;margin-bottom:1.5rem}
+.fCol ul{list-style:none;display:flex;flex-direction:column;gap:.8rem}
+.fCol ul a{font-size:.8rem;color:var(--muted);text-decoration:none;transition:color .3s;display:flex;align-items:center;gap:.5rem}
+.fCol ul a::before{content:'';width:10px;height:1px;background:rgba(255,185,0,.22);flex:0 0 auto;transition:all .3s}
+.fCol ul a:hover{color:var(--text)}
+.fCol ul a:hover::before{width:16px;background:var(--am)}
+.fBot{display:flex;justify-content:space-between;align-items:center;padding-top:2rem;flex-wrap:wrap;gap:1rem}
+.fBot p,.fBot a{font-size:.7rem;color:var(--muted);text-decoration:none;transition:color .3s}
+.fBot a:hover{color:var(--am)}
+
+/* REVEAL */
+.r{opacity:0;transform:translateY(45px);transition:all .9s cubic-bezier(.16,1,.3,1)}.r.on{opacity:1;transform:translateY(0)}
+.rl{opacity:0;transform:translateX(-50px);transition:all .9s cubic-bezier(.16,1,.3,1)}.rl.on{opacity:1;transform:translateX(0)}
+.rr{opacity:0;transform:translateX(50px);transition:all .9s cubic-bezier(.16,1,.3,1)}.rr.on{opacity:1;transform:translateX(0)}
+.d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}
+@keyframes fu{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+@media(max-width:1100px){
+  nav,nav.sc{padding:1.2rem 4%}
+  .p9,.fw,.aw,.cta{padding-left:4%;padding-right:4%}
+  .hero{padding:0 4% 7rem}
+  footer{padding:3.5rem 4% 2rem}
+  .sg{grid-template-columns:1fr;gap:4rem}
+  .fg{grid-template-columns:repeat(2,1fr)}
+  .cg{grid-template-columns:repeat(2,1fr)}
+  .fg2{grid-template-columns:1fr 1fr;gap:2.5rem}
+}
+@media(max-width:768px){
+  .nl{display:none}.bur{display:flex}.hMeta{display:none}
+  .fg{grid-template-columns:1fr}.vg{grid-template-columns:1fr}.cg{grid-template-columns:1fr}
+  .awr{flex-direction:column}.fg2{grid-template-columns:1fr}.ctaAct{flex-direction:column;align-items:center}
+  .nr .nc{display:none}
+}
+</style>
+</head>
+<body>
+<div class="noise"></div><div class="gb"></div>
+<div class="cur" id="cur"></div><div class="curO" id="curO"></div>
+
+<nav id="nav">
+  <a href="frameup-website.html" class="logo"><b>FRAME</b>UP</a>
+  <div class="nl"><a href="about.html" class="act">About</a><a href="portfolio.html">Portfolio</a><a href="pricing.html">Pricing</a><a href="blog.html">Blog</a><a href="careers.html">Careers</a><a href="contact.html">Contact</a></div>
+  <div class="nr"><a href="frameup-website.html" class="nb">← Home</a><a href="contact.html" class="nc">Get Started</a><button class="bur" onclick="document.getElementById('mm').classList.add('op')"><span></span><span></span><span></span></button></div>
+</nav>
+<div class="mm" id="mm">
+  <button class="mmX" onclick="document.getElementById('mm').classList.remove('op')">✕</button>
+  <a href="about.html" onclick="document.getElementById('mm').classList.remove('op')">About</a>
+  <a href="portfolio.html" onclick="document.getElementById('mm').classList.remove('op')">Portfolio</a>
+  <a href="pricing.html" onclick="document.getElementById('mm').classList.remove('op')">Pricing</a>
+  <a href="blog.html" onclick="document.getElementById('mm').classList.remove('op')">Blog</a>
+  <a href="careers.html" onclick="document.getElementById('mm').classList.remove('op')">Careers</a>
+  <a href="contact.html" onclick="document.getElementById('mm').classList.remove('op')">Contact</a>
+</div>
+
+<section class="hero sp">
+  <div class="hGlow"></div>
+  <div style="position:absolute;top:9rem;right:5%;font-family:'Syne Mono',monospace;font-size:.6rem;color:rgba(255,185,0,.28);letter-spacing:.2em;writing-mode:vertical-rl;z-index:2">EST. 2020 · MUMBAI, INDIA</div>
+  <div class="hc">
+    <div class="hLabel">Our Story</div>
+    <h1 class="hh1"><span class="l1">We Are</span><span class="l2">FrameUp</span><span class="l3">Studio</span></h1>
+    <p class="hBrief">Born in Mumbai in 2020 with one camera and a belief: every Indian business deserves world-class video content. Today we're 40+ creators serving 500+ brands across India.</p>
+  </div>
+  <div class="hMeta">
+    <div class="hmS"><div class="hmV">500+</div><div class="hmL">Businesses Served</div></div>
+    <div class="hDiv"></div>
+    <div class="hmS"><div class="hmV">1B+</div><div class="hmL">Views Generated</div></div>
+    <div class="hDiv"></div>
+    <div class="hmS"><div class="hmV">4</div><div class="hmL">Cities in India</div></div>
+  </div>
+</section>
+
+<div class="div"></div>
+
+<section class="sp p9">
+  <div class="sg">
+    <div class="rl r">
+      <div class="sl"><div class="sln"></div><div class="st">Our Origin</div></div>
+      <h2 class="sh2" style="margin-bottom:2.5rem">Built by Creators.<br>For <em>Businesses.</em></h2>
+      <div class="sl2">
+        <p>FrameUp started with one camera, two founders, and a belief that <em>small Indian businesses deserve the same quality video content as global brands.</em></p>
+        <p>In 2020, Arjun Desai and Rhea Kapoor left their jobs — one at a Bollywood production house, one at a digital marketing agency — to build the video studio they wished existed for local businesses.</p>
+        <p>The first year was scrappy. They filmed salons, restaurants, and jewellers for ₹5,000 a video. The results were undeniable. Clients started getting 10x, 50x, even 100x the views they'd had before.</p>
+        <p>Word spread. <em>FrameUp became the name to know</em> in Mumbai's business community for video content that actually worked. By 2022 they had a team of 15. Today, 40+ creatives serve 500+ businesses across India.</p>
+        <p>The mission hasn't changed: <em>make your business impossible to ignore on video.</em></p>
+      </div>
+    </div>
+    <div class="rr r d1">
+      <div class="sl"><div class="sln"></div><div class="st">By the Numbers</div></div>
+      <h2 class="sh2" style="margin-bottom:2rem">Four Years.<br><em>Real Results.</em></h2>
+      <div class="ss"><div class="ssV">2020</div><div class="ssL">Founded in Mumbai by two creators with one camera and a big idea</div></div>
+      <div class="ss"><div class="ssV">500+</div><div class="ssL">Businesses served across India — solo founders to enterprise brands</div></div>
+      <div class="ss"><div class="ssV">40+</div><div class="ssL">Full-time creatives, directors, editors and strategists</div></div>
+      <div class="ss"><div class="ssV">1B+</div><div class="ssL">Views generated for clients across Instagram and YouTube</div></div>
+      <div class="ss"><div class="ssV">92%</div><div class="ssL">Client retention — the clearest sign our work actually works</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="div"></div>
+
+<section class="fw sp">
+  <div class="r" style="text-align:center">
+    <div class="sl" style="justify-content:center"><div class="sln"></div><div class="st">The Founders</div><div class="sln"></div></div>
+    <h2 class="sh2">The People <em>Behind the Camera</em></h2>
+    <p style="color:var(--muted);max-width:440px;margin:.8rem auto 0;font-size:.88rem;line-height:1.85">Three creatives who built something extraordinary from nothing.</p>
+  </div>
+  <div class="fg">
+    <div class="fc r">
+      <div class="fcp" style="background:linear-gradient(135deg,#0d0b00,#1a1500)"><div class="fcpb" style="background:radial-gradient(ellipse at 50% 70%,rgba(255,185,0,.1),transparent 60%)"></div><span class="fce">👨‍🎬</span></div>
+      <div class="fcb"><div class="fcn">Arjun Desai</div><div class="fcr">Co-Founder & Creative Director</div><div class="fcbio">Former Bollywood AD with 8 years in major Hindi film productions. Arjun brought cinematic storytelling to the commercial world and made it accessible to every business.</div><div class="fcex">8 yrs Bollywood · 500+ commercials directed</div></div>
+      <div class="fcbar"></div>
+    </div>
+    <div class="fc r d1">
+      <div class="fcp" style="background:linear-gradient(135deg,#0d0504,#1a0d00)"><div class="fcpb" style="background:radial-gradient(ellipse at 50% 70%,rgba(255,120,0,.08),transparent 60%)"></div><span class="fce">👩‍💼</span></div>
+      <div class="fcb"><div class="fcn">Rhea Kapoor</div><div class="fcr">Co-Founder & Strategy Director</div><div class="fcbio">Ex-Head of Social at a leading Mumbai digital agency. Rhea built the strategic brain of FrameUp — ensuring every piece of content drives measurable business results.</div><div class="fcex">10 yrs digital marketing · ₹50Cr+ ad spend managed</div></div>
+      <div class="fcbar"></div>
+    </div>
+    <div class="fc r d2">
+      <div class="fcp" style="background:linear-gradient(135deg,#040d12,#091820)"><div class="fcpb" style="background:radial-gradient(ellipse at 50% 70%,rgba(0,150,255,.07),transparent 60%)"></div><span class="fce">🎨</span></div>
+      <div class="fcb"><div class="fcn">Siddharth Rao</div><div class="fcr">Head of Production</div><div class="fcbio">Employee #3 who built FrameUp's entire production infrastructure — the equipment fleet, crew network, and the quality process that makes every video consistently excellent.</div><div class="fcex">15+ yrs cinematography · 4 national ad awards</div></div>
+      <div class="fcbar"></div>
+    </div>
+  </div>
+</section>
+
+<div class="div"></div>
+
+<section class="sp p9">
+  <div class="r" style="text-align:center">
+    <div class="sl" style="justify-content:center"><div class="sln"></div><div class="st">What We Stand For</div><div class="sln"></div></div>
+    <h2 class="sh2">Our <em>Core Values</em></h2>
+  </div>
+  <div class="vg">
+    <div class="vc r"><div class="vcN">01</div><span class="vci">🎯</span><div class="vct">Results First, Always</div><div class="vcd">Beautiful video that doesn't grow your business is just expensive art. Every creative decision is filtered through one question: will this make the client's phone ring?</div></div>
+    <div class="vc r d1"><div class="vcN">02</div><span class="vci">🤝</span><div class="vct">Partnership Over Transaction</div><div class="vcd">We're not a vendor. We're the creative partner your business needs but can't afford to hire full-time. We study your industry, learn your brand, and bring real opinions.</div></div>
+    <div class="vc r"><div class="vcN">03</div><span class="vci">⚡</span><div class="vct">Speed Without Compromise</div><div class="vcd">The best content is content that goes live. 48-hour turnarounds, 7-day project deliveries, monthly calendars before the month begins. Speed is a creative discipline.</div></div>
+    <div class="vc r d1"><div class="vcN">04</div><span class="vci">🌱</span><div class="vct">Growth Is Our Scoreboard</div><div class="vcd">We track follower counts, engagement rates, and revenue conversion. Our clients' growth is how we measure our own success — we report monthly and adjust constantly.</div></div>
+  </div>
+</section>
+
+<section class="aw sp">
+  <div class="r" style="text-align:center">
+    <div class="sl" style="justify-content:center"><div class="sln"></div><div class="st">Recognition</div><div class="sln"></div></div>
+    <h2 class="sh2">Four Years of <em>Impact</em></h2>
+  </div>
+  <div class="awr r">
+    <div class="ai"><span class="aiI">🏆</span><div class="aiV">3</div><div class="aiL">Industry Awards</div></div>
+    <div class="ai"><span class="aiI">⭐</span><div class="aiV">4.9</div><div class="aiL">Client Rating</div></div>
+    <div class="ai"><span class="aiI">📍</span><div class="aiV">4</div><div class="aiL">Cities in India</div></div>
+    <div class="ai"><span class="aiI">🎬</span><div class="aiV">5,000+</div><div class="aiL">Videos Produced</div></div>
+    <div class="ai"><span class="aiI">💰</span><div class="aiV">₹25Cr+</div><div class="aiL">Revenue for Clients</div></div>
+    <div class="ai"><span class="aiI">🔄</span><div class="aiV">92%</div><div class="aiL">Client Retention</div></div>
+  </div>
+</section>
+
+<div class="div"></div>
+
+<section class="sp p9">
+  <div class="r"><div class="sl"><div class="sln"></div><div class="st">Life at FrameUp</div></div><h2 class="sh2" style="margin-bottom:.8rem">The <em>Culture</em> We've Built</h2><p style="color:var(--muted);max-width:480px;font-size:.88rem;line-height:1.85;margin-top:.5rem">We hire people who make things on weekends — because passion here is the baseline, not the bar.</p></div>
+  <div class="cg">
+    <div class="cc r"><span class="ccI">🎬</span><div class="ccT">Creators First</div><div class="ccD">Every team member is a creator before they're an employee. Photographers, filmmakers, designers, writers. Obsession is assumed here, not screened for.</div></div>
+    <div class="cc r d1"><span class="ccI">📈</span><div class="ccT">Everyone Grows</div><div class="ccD">Personal development budget, mentorship, and clear promotion paths. 70% of our team has been promoted internally. Growth is the point, not the perk.</div></div>
+    <div class="cc r d2"><span class="ccI">🏠</span><div class="ccT">Hybrid & Flexible</div><div class="ccD">Our Mumbai studio is a second home for those who want it — and optional for those who don't. We measure output, not hours or attendance.</div></div>
+    <div class="cc r"><span class="ccI">🌟</span><div class="ccT">Radical Honesty</div><div class="ccD">We tell clients when their idea won't work. We tell each other when work isn't good enough. Kindly. Directly. Always constructively.</div></div>
+    <div class="cc r d1"><span class="ccI">🎉</span><div class="ccT">We Celebrate Results</div><div class="ccD">When a client video goes viral, the whole team gets the notification. When we hit targets, we celebrate together. Wins are always shared.</div></div>
+    <div class="cc r d2"><span class="ccI">🤔</span><div class="ccT">Relentless Curiosity</div><div class="ccD">Every Monday we share one piece of content that changed how we think about video. Curiosity is how we stay three steps ahead of every algorithm update.</div></div>
+  </div>
+</section>
+
+<section class="cta sp">
+  <div class="ctaG"></div>
+  <div class="sl r" style="justify-content:center"><div class="sln"></div><div class="st">Work With Us</div><div class="sln"></div></div>
+  <h2 class="ctaH2 r">Ready to Build<br>Something <em>Remarkable</em>?</h2>
+  <p class="ctaP r">Whether you're a business that wants world-class video, or a creator who wants to build it — we'd love to hear from you.</p>
+  <div class="ctaAct r"><a href="contact.html" class="btnA">Start a Project →</a><a href="careers.html" class="btnO">Join the Team →</a></div>
+</section>
+
+<footer>
+  <div class="fg2">
+    <div class="fBrand"><div class="fLogo"><b>FRAME</b>UP</div><p>India's leading video content studio — making businesses impossible to ignore since 2020.</p><div class="fPill">🎬 Mumbai · Delhi · Bangalore · Chennai</div></div>
+    <div class="fCol"><h5>Company</h5><ul><li><a href="about.html">About Us</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="careers.html">Careers</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div class="fCol"><h5>Services</h5><ul><li><a href="instagram-reels.html">Instagram Reels</a></li><li><a href="youtube-shorts.html">YouTube Shorts</a></li><li><a href="brand-films.html">Brand Films</a></li><li><a href="monthly-packages.html">Monthly Packages</a></li></ul></div>
+    <div class="fCol"><h5>Connect</h5><ul><li><a href="blog.html">Blog</a></li><li><a href="frameup-website.html">← Home</a></li></ul></div>
+  </div>
+  <div class="fBot"><p>© 2024 FrameUp Studio. All rights reserved.</p><a href="frameup-website.html">← Back to Main Site</a></div>
+</footer>
+
+<script>
+let mx=0,my=0,ox=0,oy=0;
+const cur=document.getElementById('cur'),curO=document.getElementById('curO');
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=(mx-4)+'px';cur.style.top=(my-4)+'px'});
+setInterval(()=>{ox+=(mx-ox)*.1;oy+=(my-oy)*.1;curO.style.left=(ox-18)+'px';curO.style.top=(oy-18)+'px'},10);
+document.querySelectorAll('a,button,.fc,.vc,.cc,.ai').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.transform='scale(2.5)';curO.style.width='52px';curO.style.height='52px';curO.style.borderColor='var(--am)'});
+  el.addEventListener('mouseleave',()=>{cur.style.transform='scale(1)';curO.style.width='36px';curO.style.height='36px';curO.style.borderColor='rgba(255,185,0,.4)'});
+});
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('sc',scrollY>60));
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');obs.unobserve(e.target)}}),{threshold:.07,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.r,.rl,.rr').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
